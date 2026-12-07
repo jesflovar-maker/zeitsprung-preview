@@ -1,0 +1,184 @@
+{
+ "id": "fundamente",
+ "order": 6,
+ "visible": true,
+ "kind": "muse",
+ "anchor": "fundamente",
+ "nav": {
+  "de": "Fundamente",
+  "en": "Foundations",
+  "es": "Cimientos"
+ },
+ "eyebrow": {
+  "de": "Fundamente · Boden · Sicherung",
+  "en": "Foundations · ground · stabilisation",
+  "es": "Cimientos · suelo · consolidación"
+ },
+ "title": {
+  "de": "Ein Tor auf weichem Grund",
+  "en": "A gate on soft ground",
+  "es": "Una puerta sobre suelo blando"
+ },
+ "text": {
+  "de": "Torf, Schlamm und ein Pfahlrost unter den Türmen – im Schnitt erklärt.",
+  "en": "Peat, mud and a pile grillage under the towers – explained in section.",
+  "es": "Turba, fango y un emparrillado de pilotes bajo las torres, explicado en sección."
+ },
+ "plates": [
+  {
+   "img": "../assets/holstentor/fundamente/HOL_FUNDAMENTE_01_CUTAWAY_MASTER.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Gründung auf Pfählen",
+    "en": "Founded on piles",
+    "es": "Cimentación sobre pilotes"
+   },
+   "text": {
+    "de": "Unter den Türmen stehen dichte Pfähle mit einem Rost aus zwei Balkenlagen; darunter 6 m Torf und Schlamm unter 7 m Aufschüttung.",
+    "en": "Beneath the towers stand dense piles with a grillage of two layers of beams; below lie 6 m of peat and mud under 7 m of fill.",
+    "es": "Bajo las torres hay pilotes densos con un emparrillado de dos capas de vigas; debajo, 6 m de turba y fango bajo 7 m de relleno."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0017 · CLM-0054",
+   "hotspots": [
+    {
+     "x": 0.25,
+     "y": 0.75,
+     "t": {
+      "de": "Pfähle",
+      "en": "Piles",
+      "es": "Pilotes"
+     },
+     "d": {
+      "de": "Dicht gesetzte Pfähle (CLM-0054); Zahl und Länge frei gestaltet.",
+      "en": "Densely set piles (CLM-0054); number and length freely designed.",
+      "es": "Pilotes densos (CLM-0054); número y longitud libres."
+     }
+    },
+    {
+     "x": 0.33,
+     "y": 0.66,
+     "t": {
+      "de": "Balkenrost",
+      "en": "Grillage",
+      "es": "Emparrillado"
+     },
+     "d": {
+      "de": "Zwei Balkenlagen über den Pfählen (CLM-0054).",
+      "en": "Two layers of beams above the piles (CLM-0054).",
+      "es": "Dos capas de vigas sobre los pilotes (CLM-0054)."
+     }
+    },
+    {
+     "x": 0.56,
+     "y": 0.8,
+     "t": {
+      "de": "Weicher Grund",
+      "en": "Soft ground",
+      "es": "Suelo blando"
+     },
+     "d": {
+      "de": "6 m Torf und Schlamm unter 7 m Aufschüttung (CLM-0017); Schichten frei.",
+      "en": "6 m of peat and mud under 7 m of fill (CLM-0017); layers freely drawn.",
+      "es": "6 m de turba y fango bajo 7 m de relleno (CLM-0017); capas libres."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "DER BODEN",
+    "en": "THE GROUND",
+    "es": "EL SUELO"
+   }
+  },
+  {
+   "img": "../assets/holstentor/fundamente/HOL_FUNDAMENTE_02_CAMERA_REVEAL.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Vom Grund zum Tor",
+    "en": "From the ground to the gate",
+    "es": "Del suelo a la puerta"
+   },
+   "text": {
+    "de": "Derselbe Schnitt aus anderer Sicht. Die beiden Bilder sind nicht geometrisch deckungsgleich; die Kamera ist frei geführt.",
+    "en": "The same section from another view. The two images are not geometrically identical; the camera is freely guided.",
+    "es": "El mismo corte desde otro punto de vista. Las dos imágenes no coinciden geométricamente; la cámara es libre."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0017 · CLM-0054",
+   "hotspots": [
+    {
+     "x": 0.26,
+     "y": 0.7,
+     "t": {
+      "de": "Rost unter dem Turm",
+      "en": "Grillage under the tower",
+      "es": "Emparrillado bajo la torre"
+     },
+     "d": {
+      "de": "Laut Quelle nur unter den Türmen gegründet (CLM-0017).",
+      "en": "According to the source, founded under the towers only (CLM-0017).",
+      "es": "Según la fuente, cimentado solo bajo las torres (CLM-0017)."
+     }
+    },
+    {
+     "x": 0.8,
+     "y": 0.8,
+     "t": {
+      "de": "Pfähle",
+      "en": "Piles",
+      "es": "Pilotes"
+     },
+     "d": {
+      "de": "Darstellung frei; nicht maßstäblich.",
+      "en": "Freely drawn; not to scale.",
+      "es": "Representación libre; sin escala."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.53,
+     "t": {
+      "de": "Durchfahrt",
+      "en": "Gateway",
+      "es": "Paso"
+     },
+     "d": {
+      "de": "Die beiden Bilder sind nicht deckungsgleich; Kamera frei geführt.",
+      "en": "The two images are not congruent; camera freely guided.",
+      "es": "Las dos imágenes no coinciden; cámara libre."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "DER BODEN",
+    "en": "THE GROUND",
+    "es": "EL SUELO"
+   }
+  }
+ ],
+ "sticky": true
+}

@@ -1,0 +1,63 @@
+ZEITSPRUNG vendored dependency — GSAP ScrollTrigger (Phase 3.5, Scroll-Driven Storytelling Layer)
+===================================================================================================
+
+File:      ScrollTrigger.js
+Source:    official npm package "gsap", version 3.15.0 (SAME package/version
+           already vendored as js/vendor/gsap/gsap.js — see PROVENANCE.txt).
+Origin:    https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz
+Extracted: package/dist/ScrollTrigger.js (UMD build, bundles GSAP's
+           Observer plugin internally — this is normal/expected for this
+           file, not a separate dependency).
+Verified:  package/package.json inside the SAME tarball reports
+           "version": "3.15.0" — confirmed to exactly match the already-
+           vendored gsap.js, per the task requirement that ScrollTrigger
+           must be pulled from the identical package/version.
+
+Loaded as: classic <script src="js/vendor/gsap/ScrollTrigger.js"></script>
+           (NOT type="module"), placed AFTER
+           <script src="js/vendor/gsap/gsap.js"></script> in the same
+           document — same simple, no-build-step vendoring pattern
+           already used for gsap.js and js/vendor/motion/motion.js.
+           On execution it auto-detects window.gsap (already present,
+           since it loads second) and self-registers via
+           `gsap.registerPlugin(ScrollTrigger)` internally (GSAP's own
+           UMD footer does this automatically). Per this task's explicit
+           instruction, js/scroll-story/scroll-story-engine.js ALSO calls
+           `gsap.registerPlugin(ScrollTrigger)` once, explicitly, at
+           module-init time — this is idempotent/safe per GSAP's own
+           documented behavior (repeated registerPlugin calls are a
+           no-op) and makes the dependency relationship explicit in the
+           one place that actually orchestrates scroll storytelling,
+           rather than relying only on the implicit auto-registration.
+
+Exposes:   window.ScrollTrigger (ScrollTrigger.create / .refresh /
+           .getAll / .kill, etc.) and (bundled, unused directly by
+           ZEITSPRUNG) window.Observer.
+
+Used for: js/scroll-story/scroll-story-engine.js — orchestration of
+NEW, additive scroll-chapter sections (Phase 3.5). This is a further
+extension of the SAME "separate animation concern" already described in
+PROVENANCE.txt: GSAP/ScrollTrigger is not owned by, and does not
+compete with, the Motion Layer V1 (js/motion-tokens.js / window.ZSMotion,
+which owns 2D DOM/scroll motion for EXISTING `.reveal`-class elements and
+any window.ZSMotion-driven element) nor with js/main.js's original
+IntersectionObserver `.reveal` system. See
+js/scroll-story/scroll-story-engine.js's own header comment for the full
+single-ownership boundary: ScrollTrigger, in this codebase, is only ever
+allowed to control brand-new DOM elements that belong to new scroll-
+chapter sections — never an existing `.reveal` or `window.ZSMotion`-
+animated element.
+
+ScrollTrigger tweens/scrubs respect prefers-reduced-motion using the
+exact same detection pattern already established in the Motion Layer and
+already reused by js/monument-3d/camera-controller.js:
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+This is a one-time, offline-vendored copy, extracted from the exact same
+tarball already used for gsap.js. There is no live CDN dependency and no
+build step. Do not overwrite with a different version without updating
+this note (and js/vendor/gsap/PROVENANCE.txt) together, so both files
+always report the same GSAP version.
+
+Fetched and vendored: 2026-08-23 (ZEITSPRUNG PHASE 3.5 — SCROLL-DRIVEN
+STORYTELLING LAYER task).

@@ -1,0 +1,36 @@
+/* HOLSTENTOR — monument-level style overrides (empty in F22: the page uses the CORE design unchanged). */
+
+/* ---------- ORDEN 036-P0 (candidate only) ---------- */
+/* fixed stage feel: no visible page scrollbar; wheel, touch and keyboard keep working */
+html, body{ scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar{ display: none; width: 0; height: 0; }
+/* documentary film inside a department (Entstehung film B, Zeitleiste film A) */
+.zt-dept-film{ margin: clamp(40px, 8vh, 84px) auto 0; }
+.kf + .zt-dept-film, .kf .zt-dept-film{ padding-bottom: clamp(24px, 6vh, 64px); }
+/* comparator: several pairs, documentary pair kept complete (3:4, no 9:16 crop) */
+.zt-cmp-title{ margin: clamp(36px, 7vh, 72px) auto 0; text-align: center; font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--z-gold, #d4af78); }
+.zt-cmp.zt-cmp--doc{ height: auto; width: min(calc(100vw - 32px), calc(78svh * 3 / 4), 660px); max-width: none; }
+/* museum 2.5D intro note */
+.museum__inner .zt-note{ margin-top: 10px; opacity: .72; }
+/* ---------- ORDEN 036-PREVIEW ---------- */
+.zt-hi__credits{ margin-top: 18px; }
+.zt-hi__credits li{ text-transform: none; letter-spacing: .02em; line-height: 1.5; max-width: 760px; }
+/* ---------- ORDEN 037 ---------- */
+#intro-gate{ display:none !important; } /* redundant: the index destination screen carries ERLEBNIS STARTEN (resources kept) */
+.preloader--line{ transition: opacity .3s; }
+/* ORDEN 039 — tighter, centred composition: less dead space between titles, images and descriptions; fluid type */
+.zt-dept{ padding: clamp(40px, 7vh, 84px) 0 clamp(24px, 4vh, 48px); }
+.zt-dept__title{ font-size: clamp(26px, 4.4vw, 46px); margin-bottom: 10px; }
+.zt-dept__text{ margin-bottom: 0; }
+.muse{ padding: clamp(40px, 7vh, 84px) 0 clamp(16px, 3vh, 36px); }
+.craft{ padding-top: clamp(40px, 7vh, 84px) !important; }
+.muse .craft__inner{ text-align:center; }
+.muse .craft__eyebrow, .muse .craft__inner > h3, .muse .craft__lead{ max-width: 760px; text-align:center; }
+.craft__inner > h3{ font-size: clamp(24px, 4.2vw, 42px); margin-bottom: 8px; }
+.craft__lead{ font-size: clamp(14.5px, 1.6vw, 17px); margin-bottom: 0; }
+.muse--sticky .muse__plates{ margin-top: clamp(8px, 1.6vh, 18px); }
+.zt-cmp{ margin-top: clamp(14px, 2.4vh, 24px); }
+.zt-cmp-title{ margin-top: clamp(18px, 3vh, 32px); }
+.zt-dept-film{ margin-top: clamp(18px, 3vh, 36px); }
+.ztf__head + *{ margin-top: clamp(10px, 2vh, 20px); }
+@media (max-width: 600px){ .muse .craft__lead, .zt-dept__text{ font-size: 14.5px; line-height: 1.55; } }

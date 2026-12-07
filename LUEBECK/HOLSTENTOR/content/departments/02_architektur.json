@@ -1,0 +1,198 @@
+{
+ "id": "architektur",
+ "order": 2,
+ "visible": true,
+ "kind": "muse",
+ "anchor": "architektur",
+ "nav": {
+  "de": "Architektur",
+  "en": "Architecture",
+  "es": "Arquitectura"
+ },
+ "eyebrow": {
+  "de": "Architektur · Material · Form",
+  "en": "Architecture · material · form",
+  "es": "Arquitectura · material · forma"
+ },
+ "title": {
+  "de": "Zwei Türme, ein Tor",
+  "en": "Two towers, one gate",
+  "es": "Dos torres, una puerta"
+ },
+ "text": {
+  "de": "Türme, Ziegel, Terrakotta und Dächer – Details direkt am Bild erklärt.",
+  "en": "Towers, brick, terracotta and roofs – details explained right on the image.",
+  "es": "Torres, ladrillo, terracota y cubiertas: detalles explicados sobre la imagen."
+ },
+ "plates": [
+  {
+   "img": "../assets/holstentor/architektur/HOL_ARCHITEKTUR_01_ZEITSPRUNG.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Türme, Ziegel, Dächer",
+    "en": "Towers, brick, roofs",
+    "es": "Torres, ladrillo, cubiertas"
+   },
+   "text": {
+    "de": "Zwei Rundtürme mit Kegeldächern, rote und schwarz glasierte Ziegel, Terrakottabänder. Das Bild ist eine interpretative Ansicht, kein Foto.",
+    "en": "Two round towers with conical roofs, red and black-glazed brick, terracotta bands. The image is an interpretive view, not a photograph.",
+    "es": "Dos torres circulares con cubiertas cónicas, ladrillo rojo y vidriado negro, bandas de terracota. Es una vista interpretativa, no una foto."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0014 · CLM-0016 · CNF-0001",
+   "hotspots": [
+    {
+     "x": 0.36,
+     "y": 0.17,
+     "t": {
+      "de": "Kegeldach",
+      "en": "Conical roof",
+      "es": "Cubierta cónica"
+     },
+     "d": {
+      "de": "Schiefer ist ab 1616 belegt (CLM-0016).",
+      "en": "Slate is documented from 1616 (CLM-0016).",
+      "es": "La pizarra consta desde 1616 (CLM-0016)."
+     }
+    },
+    {
+     "x": 0.3,
+     "y": 0.42,
+     "t": {
+      "de": "Rundturm",
+      "en": "Round tower",
+      "es": "Torre circular"
+     },
+     "d": {
+      "de": "Mauerstärke rund 3 m bis 3,50 m – die Quellen widersprechen sich (CNF-0001).",
+      "en": "Wall thickness about 3 m to 3.50 m – the sources conflict (CNF-0001).",
+      "es": "Muro de unos 3 m a 3,50 m: las fuentes se contradicen (CNF-0001)."
+     }
+    },
+    {
+     "x": 0.18,
+     "y": 0.62,
+     "t": {
+      "de": "Rot und Schwarz",
+      "en": "Red and black",
+      "es": "Rojo y negro"
+     },
+     "d": {
+      "de": "Rote und schwarz glasierte Ziegel, Terrakottabänder (CLM-0014).",
+      "en": "Red and black-glazed brick, terracotta bands (CLM-0014).",
+      "es": "Ladrillo rojo y vidriado negro, bandas de terracota (CLM-0014)."
+     }
+    },
+    {
+     "x": 0.77,
+     "y": 0.78,
+     "t": {
+      "de": "Durchfahrt",
+      "en": "Gateway",
+      "es": "Paso"
+     },
+     "d": {
+      "de": "Der Torweg führt zwischen den Türmen hindurch.",
+      "en": "The gateway runs between the towers.",
+      "es": "El paso discurre entre las torres."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "TÜRME · MATERIAL",
+    "en": "TOWERS · MATERIAL",
+    "es": "TORRES · MATERIAL"
+   }
+  },
+  {
+   "img": "../assets/holstentor/architektur/HOL_ARCHITEKTUR_02_QUERSCHNITT.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Holografischer Querschnitt",
+    "en": "Holographic section",
+    "es": "Corte holográfico"
+   },
+   "text": {
+    "de": "Ein Blick durch die Hülle. Treppen und Geschosse sind frei interpretiert; wie die Treppen ursprünglich verliefen, ist offen.",
+    "en": "A look through the shell. Stairs and storeys are freely interpreted; how the stairs originally ran is unresolved.",
+    "es": "Una mirada a través de la envolvente. Escaleras y plantas son libres; el trazado original de las escaleras no está resuelto."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0066 · CLM-0006",
+   "hotspots": [
+    {
+     "x": 0.36,
+     "y": 0.16,
+     "t": {
+      "de": "Turmhelm",
+      "en": "Tower roof",
+      "es": "Chapitel"
+     },
+     "d": {
+      "de": "Holz ab 1473 (Süden) und 1477 (Norden) gefällt (CLM-0006).",
+      "en": "Timber felled from 1473 (south) and 1477 (north) (CLM-0006).",
+      "es": "Madera talada desde 1473 (sur) y 1477 (norte) (CLM-0006)."
+     }
+    },
+    {
+     "x": 0.3,
+     "y": 0.55,
+     "t": {
+      "de": "Treppe",
+      "en": "Stair",
+      "es": "Escalera"
+     },
+     "d": {
+      "de": "Lage und Form der Treppen sind nicht geklärt (CLM-0066).",
+      "en": "Position and form of the stairs are unresolved (CLM-0066).",
+      "es": "Posición y forma de las escaleras no están resueltas (CLM-0066)."
+     }
+    },
+    {
+     "x": 0.62,
+     "y": 0.46,
+     "t": {
+      "de": "Geschosse",
+      "en": "Storeys",
+      "es": "Plantas"
+     },
+     "d": {
+      "de": "Zahl und Höhe der Ebenen im Bild schematisch.",
+      "en": "Number and height of the levels shown schematically.",
+      "es": "Número y altura de los niveles, esquemáticos."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "STRUKTUR",
+    "en": "STRUCTURE",
+    "es": "ESTRUCTURA"
+   }
+  }
+ ],
+ "sticky": true
+}

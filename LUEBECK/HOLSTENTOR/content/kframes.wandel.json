@@ -1,0 +1,262 @@
+{
+ "monument": "holstentor",
+ "asset_base": "../assets/holstentor/kframes",
+ "frames": [
+  {
+   "id": "kf10",
+   "code": "KF10",
+   "order": 1,
+   "asset": "KF10.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Der schlichte Giebel",
+    "en": "The plain gable",
+    "es": "El hastial sencillo"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "nach 1616 · vor 1863",
+    "en": "after 1616 · before 1863",
+    "es": "después de 1616 · antes de 1863"
+   },
+   "description": {
+    "de": "1616 wurde der Mittelgiebel der Feldseite sehr schlicht erneuert. Das Bild interpretiert diesen Zustand; es ist keine Darstellung von 1616. Das Vortor (1585–1853) ist nicht gezeigt.",
+    "en": "In 1616 the central gable of the Feldseite was rebuilt very plainly. The image interprets this state; it is not a depiction of 1616. The outer gate (1585–1853) is not shown.",
+    "es": "En 1616 el hastial central de la Feldseite se rehízo de forma muy sencilla. La imagen interpreta ese estado; no representa 1616. La antepuerta (1585–1853) no se muestra."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    }
+   ],
+   "source_text": "CLM-0025 · CLM-0026 · CLM-0021 · CLM-0023",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf10b",
+   "code": "KF10B",
+   "order": 2,
+   "asset": "KF10B.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Mit einer Stimme gerettet",
+    "en": "Saved by one vote",
+    "es": "Salvada por un voto"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1863 – 1871",
+    "en": "1863 – 1871",
+    "es": "1863 – 1871"
+   },
+   "description": {
+    "de": "1863 stimmt die Bürgerschaft mit 42 zu 41 für den Erhalt; die Restaurierung dauert bis 1871 (Beginn 1863 oder 1864).",
+    "en": "In 1863 the citizens' assembly votes 42 to 41 to keep the gate; restoration lasts until 1871 (start 1863 or 1864).",
+    "es": "En 1863 la asamblea vota 42 a 41 por conservarla; la restauración dura hasta 1871 (inicio 1863 o 1864)."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Quellen widersprechen sich",
+     "en": "Sources conflict",
+     "es": "Conflicto de fuentes"
+    }
+   ],
+   "source_text": "CLM-0028 · CLM-0029 · CLM-0031 · CNF-0005",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf11",
+   "code": "KF11",
+   "order": 3,
+   "asset": "KF11.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Die Inschriften",
+    "en": "The inscriptions",
+    "es": "Las inscripciones"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1871",
+    "en": "1871",
+    "es": "1871"
+   },
+   "description": {
+    "de": "Seit 1871: CONCORDIA DOMI FORIS PAX auf der Feldseite, 1477 · S.P.Q.L. · 1871 auf der Stadtseite.",
+    "en": "Since 1871: CONCORDIA DOMI FORIS PAX on the Feldseite, 1477 · S.P.Q.L. · 1871 on the Stadtseite.",
+    "es": "Desde 1871: CONCORDIA DOMI FORIS PAX en la Feldseite, 1477 · S.P.Q.L. · 1871 en la Stadtseite."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "source_text": "CLM-0032 · CLM-0033",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf12",
+   "code": "KF12",
+   "order": 4,
+   "asset": "KF12.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Gesichert",
+    "en": "Secured",
+    "es": "Asegurada"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1933 / 34",
+    "en": "1933 / 34",
+    "es": "1933 / 34"
+   },
+   "description": {
+    "de": "Stahlbetonringe sichern die Türme; bis zu 2,5 m Aufschüttung werden abgetragen und der Granitsockel wird wieder sichtbar.",
+    "en": "Reinforced-concrete rings secure the towers; up to 2.5 m of fill is removed and the granite plinth is exposed again.",
+    "es": "Anillos de hormigón armado aseguran las torres; se retiran hasta 2,5 m de relleno y el zócalo de granito vuelve a verse."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "source_text": "CLM-0034 · CLM-0035",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf13",
+   "code": "KF13",
+   "order": 5,
+   "asset": "KF13.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Erneuert",
+    "en": "Renewed",
+    "es": "Renovada"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "2005 / 06",
+    "en": "2005 / 06",
+    "es": "2005 / 06"
+   },
+   "description": {
+    "de": "Große Instandsetzung von Fassaden, Terrakotta und Dächern. Gerüst und Fahnen im Bild sind frei gestaltet.",
+    "en": "Major repair of façades, terracotta and roofs. Scaffold and flags shown are freely designed.",
+    "es": "Gran restauración de fachadas, terracotas y cubiertas. Andamio y banderas son libres."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "source_text": "CLM-0038",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf14",
+   "code": "KF14",
+   "order": 6,
+   "asset": "KF14.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Das Tor heute",
+    "en": "The gate today",
+    "es": "La puerta hoy"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "Heute",
+    "en": "Today",
+    "es": "Hoy"
+   },
+   "description": {
+    "de": "Museum seit 1950. Die Umgebung im Bild ist idealisiert, nicht die heutige Stadtsituation.",
+    "en": "A museum since 1950. The surroundings shown are idealised, not today's city setting.",
+    "es": "Museo desde 1950. El entorno de la imagen está idealizado; no es la situación urbana actual."
+   },
+   "evidence_labels": [
+    {
+     "de": "KI-Interpretation · kein Beleg",
+     "en": "AI interpretation · not evidence",
+     "es": "Interpretación IA · no evidencia"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "source_text": "CLM-0037",
+   "note": null,
+   "fit": "cover"
+  }
+ ]
+}

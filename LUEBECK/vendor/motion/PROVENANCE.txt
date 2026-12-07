@@ -1,0 +1,23 @@
+ZEITSPRUNG vendored dependency — Motion Layer V1
+=================================================
+
+File:      motion.js
+Source:    official npm package "motion", version 13.1.1
+Origin:    https://registry.npmjs.org/motion/-/motion-13.1.1.tgz
+Extracted: package/dist/motion.js (self-contained UMD build, no external
+           imports — NOT package/dist/es/index.mjs, which re-exports
+           from the separate "framer-motion" package via a bare
+           specifier and cannot run as a plain <script> without a
+           bundler).
+Size:      139,701 bytes (matches published npm tarball exactly).
+Loaded as: classic <script src="js/vendor/motion/motion.js"></script>
+           (NOT type="module" — this is a UMD bundle, so a plain
+           script tag attaches window.Motion directly).
+Exposes:   window.Motion.animate / .stagger / .scroll / .spring /
+           .timeline / .inView / etc.
+
+This is a one-time, offline-vendored copy. There is no live CDN
+dependency and no build step. Do not overwrite with a different
+version without updating this note.
+
+Fetched and vendored: 2026-08-22 (ZEITSPRUNG_MOTION_LAYER_V1 task).

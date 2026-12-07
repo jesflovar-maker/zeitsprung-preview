@@ -1,0 +1,72 @@
+ZEITSPRUNG vendored dependency — Three.js (3D Museum Experience, Phase 1)
+==========================================================================
+
+Package:   three
+Version:   0.185.1
+Source:    https://registry.npmjs.org/three/-/three-0.185.1.tgz
+Fetched:   2026-08-23 (ZEITSPRUNG 3D MUSEUM EXPERIENCE — PHASE 1 task)
+
+Vendored files (extracted verbatim from the npm tarball, no modification):
+
+  build/three.module.js
+    - package/build/three.module.js
+    - Real native ESM. Has ONE relative import:
+        import { ... } from './three.core.js'
+      three.core.js MUST stay vendored alongside it in this same folder
+      or that import breaks.
+
+  build/three.core.js
+    - package/build/three.core.js
+    - Companion core module required by three.module.js (see above).
+
+  examples/jsm/loaders/GLTFLoader.js
+    - package/examples/jsm/loaders/GLTFLoader.js
+    - Imports three core via the bare specifier 'three' (resolved by the
+      browser-native <script type="importmap"> declared in index.html
+      and steinerne-bruecke.html — see below), plus two relative imports:
+        import { toTrianglesDrawMode } from '../utils/BufferGeometryUtils.js';
+        import { clone } from '../utils/SkeletonUtils.js';
+      Both are vendored below preserving the same relative folder layout.
+
+  examples/jsm/utils/BufferGeometryUtils.js
+    - package/examples/jsm/utils/BufferGeometryUtils.js
+    - Required by GLTFLoader.js (see above).
+
+  examples/jsm/utils/SkeletonUtils.js
+    - package/examples/jsm/utils/SkeletonUtils.js
+    - Required by GLTFLoader.js (see above).
+
+  examples/jsm/controls/OrbitControls.js
+    - package/examples/jsm/controls/OrbitControls.js
+    - Imports three core via the bare specifier 'three' (import map).
+
+Import map (declared once in <head>, before any module script that uses
+Three.js, in both index.html and steinerne-bruecke.html):
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/build/three.module.js",
+        "three/addons/": "./js/vendor/three/examples/jsm/"
+      }
+    }
+    </script>
+
+This is the officially documented bundler-free way to consume Three.js +
+examples/jsm addons directly in the browser. All ZEITSPRUNG 3D code
+(js/monument-3d/*.js) is loaded as <script type="module"> and imports via
+the bare "three" / "three/addons/..." specifiers, resolved natively by
+the browser — no bundler, no build step, consistent with the rest of this
+vanilla HTML/CSS/JS project.
+
+NOT vendored in Phase 1 (deliberately out of scope — see Phase 1 report):
+  - examples/jsm/loaders/DRACOLoader.js
+  - examples/jsm/libs/meshopt_decoder.module.js (MeshoptDecoder)
+  - examples/jsm/loaders/KTX2Loader.js
+  No compressed GLB exists yet to test against; these belong to Phase 3
+  (performance / compression). A comment in js/monument-3d/glb-loader.js
+  marks exactly where they would be wired in.
+
+This is a one-time, offline-vendored copy. There is no live CDN
+dependency and no build step. Do not overwrite with a different version
+without updating this note.

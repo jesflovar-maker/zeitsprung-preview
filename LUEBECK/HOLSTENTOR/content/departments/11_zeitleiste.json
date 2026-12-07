@@ -1,0 +1,730 @@
+{
+ "id": "zeitleiste",
+ "order": 11,
+ "visible": true,
+ "kind": "timeline",
+ "anchor": "zeitleiste",
+ "nav": {
+  "de": "Zeitleiste",
+  "en": "Timeline",
+  "es": "Cronología"
+ },
+ "eyebrow": {
+  "de": "ZEITLEISTE",
+  "en": "TIMELINE",
+  "es": "CRONOLOGÍA"
+ },
+ "title": {
+  "de": "1366 bis heute",
+  "en": "1366 to today",
+  "es": "De 1366 a hoy"
+ },
+ "text": {
+  "de": "Jedes Datum mit Beleg und Einordnung.",
+  "en": "Every date with its evidence and classification.",
+  "es": "Cada fecha con su evidencia y su clasificación."
+ },
+ "entries": [
+  {
+   "y": "1366",
+   "t": {
+    "de": "Zwei Holstentore werden genannt; das ältere ist verschwunden.",
+    "en": "Two Holstentore are named; the older one is lost.",
+    "es": "Se nombran dos Holstentore; el antiguo ha desaparecido."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0042"
+  },
+  {
+   "y": "1464",
+   "t": {
+    "de": "Johann Broling vermacht 4 000 Mark für ein neues Tor.",
+    "en": "Johann Broling bequeaths 4,000 marks for a new gate.",
+    "es": "Johann Broling lega 4.000 marcos para una nueva puerta."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0002"
+  },
+  {
+   "y": "1464 / 1466",
+   "t": {
+    "de": "Baubeginn: Museum 1464, Eickhölter 1466.",
+    "en": "Start of works: museum 1464, Eickhölter 1466.",
+    "es": "Inicio de obra: museo 1464, Eickhölter 1466."
+   },
+   "c": "cnf",
+   "chip": {
+    "de": "Quellen widersprechen sich",
+    "en": "Sources conflict",
+    "es": "Conflicto de fuentes"
+   },
+   "ref": "CLM-0001 · CLM-0071 · CNF-0010"
+  },
+  {
+   "y": "1469 · 1470",
+   "t": {
+    "de": "Grundsteine von Nord- und Südturm.",
+    "en": "Foundation stones of north and south tower.",
+    "es": "Primeras piedras de las torres norte y sur."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0004"
+  },
+  {
+   "y": "1473 · 1477",
+   "t": {
+    "de": "Fälldaten des Turmholzes (Dendrochronologie).",
+    "en": "Felling dates of the tower timber (dendrochronology).",
+    "es": "Fechas de tala de la madera de las torres (dendrocronología)."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0006"
+  },
+  {
+   "y": "1477 / 1478",
+   "t": {
+    "de": "Fertigstellung; die Stadtseite nennt 1477.",
+    "en": "Completion; the Stadtseite says 1477.",
+    "es": "Terminación; la Stadtseite dice 1477."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0005"
+  },
+  {
+   "y": "1585 – 1853",
+   "t": {
+    "de": "Ein Vortor verdeckt die Feldseite.",
+    "en": "An outer gate hides the Feldseite.",
+    "es": "Una antepuerta oculta la Feldseite."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0021 · CLM-0023"
+  },
+  {
+   "y": "1616",
+   "t": {
+    "de": "Neuer, glatter Westgiebel.",
+    "en": "New, plain west gable.",
+    "es": "Nuevo gablete oeste liso."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0025"
+  },
+  {
+   "y": "1863",
+   "t": {
+    "de": "Erhalt mit einer Stimme Mehrheit.",
+    "en": "Kept by a majority of one vote.",
+    "es": "Se conserva por un voto de diferencia."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0029"
+  },
+  {
+   "y": "1863 – 1871",
+   "t": {
+    "de": "Restaurierung, neuer Stufengiebel (Beginn 1863 oder 1864).",
+    "en": "Restoration, new stepped gable (start 1863 or 1864).",
+    "es": "Restauración y nuevo gablete escalonado (inicio 1863 o 1864)."
+   },
+   "c": "cnf",
+   "chip": {
+    "de": "Quellen widersprechen sich",
+    "en": "Sources conflict",
+    "es": "Conflicto de fuentes"
+   },
+   "ref": "CLM-0031 · CNF-0005"
+  },
+  {
+   "y": "1871",
+   "t": {
+    "de": "Inschriften auf beiden Seiten.",
+    "en": "Inscriptions on both sides.",
+    "es": "Inscripciones en ambas caras."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0032 · CLM-0033"
+  },
+  {
+   "y": "1933 / 34",
+   "t": {
+    "de": "Stahlbetonringe sichern die Türme.",
+    "en": "Concrete rings secure the towers.",
+    "es": "Anillos de hormigón aseguran las torres."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0034"
+  },
+  {
+   "y": "1950",
+   "t": {
+    "de": "Museum für Stadtgeschichte.",
+    "en": "Museum of city history.",
+    "es": "Museo de historia de la ciudad."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0037"
+  },
+  {
+   "y": "2005 / 06",
+   "t": {
+    "de": "Große Instandsetzung.",
+    "en": "Major repair.",
+    "es": "Gran restauración."
+   },
+   "c": "doc",
+   "chip": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   },
+   "ref": "CLM-0038"
+  },
+  {
+   "y": "2026",
+   "t": {
+    "de": "ZEITSPRUNG: Rekonstruktion im Netz der Belege.",
+    "en": "ZEITSPRUNG: reconstruction within the evidence.",
+    "es": "ZEITSPRUNG: reconstrucción dentro de las evidencias."
+   },
+   "c": "ill",
+   "chip": {
+    "de": "Illustrative Visualisierung",
+    "en": "Illustrative visualisation",
+    "es": "Visualización ilustrativa"
+   },
+   "ref": "—"
+  }
+ ],
+ "film": {
+  "src": "../assets/holstentor/video/HOL_A_HISTORICAL_TIMELINE.mp4",
+  "poster": "../assets/holstentor/kframes/KF01.webp",
+  "duration": 57.833,
+  "eyebrow": {
+   "de": "FILM · ZEITLEISTE",
+   "en": "FILM · TIMELINE",
+   "es": "PELÍCULA · CRONOLOGÍA"
+  },
+  "title": {
+   "de": "Fünf Jahrhunderte in einer Minute",
+   "en": "Five centuries in one minute",
+   "es": "Cinco siglos en un minuto"
+  },
+  "text": {
+   "de": "Interpretative Rekonstruktion, KI-gestützt · Prototyp, keine Dokumentation · ohne Ton",
+   "en": "Interpretive reconstruction, AI-assisted · prototype, not documentation · no sound",
+   "es": "Reconstrucción interpretativa asistida por IA · prototipo, no documentación · sin sonido"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "1464 / 1466",
+     "en": "1464 / 1466",
+     "es": "1464 / 1466"
+    },
+    "t": {
+     "de": "Der Bauplatz",
+     "en": "The building site",
+     "es": "El solar"
+    },
+    "d": {
+     "de": "Johann Broling vermacht 1464 viertausend Mark für ein neues Tor. Ob der Bau 1464 oder 1466 beginnt, ist umstritten. Gelände und Arbeiter sind frei gestaltet.",
+     "en": "In 1464 Johann Broling bequeaths 4,000 marks for a new gate. Whether building began in 1464 or 1466 is disputed. Site and workers are freely designed.",
+     "es": "En 1464 Johann Broling lega 4.000 marcos para una nueva puerta. Si la obra empieza en 1464 o en 1466 está en discusión. Terreno y obreros son libres."
+    },
+    "chip": {
+     "de": "1464 / 1466",
+     "en": "1464 / 1466",
+     "es": "1464 / 1466"
+    }
+   },
+   {
+    "at": 5.25,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "Datum offen",
+     "en": "Date unknown",
+     "es": "Fecha abierta"
+    },
+    "t": {
+     "de": "Gründung im Moor",
+     "en": "Founding on soft ground",
+     "es": "Cimentación en suelo blando"
+    },
+    "d": {
+     "de": "Die Türme stehen auf einem Holzrost über Pfählen in weichem Grund. Wann und wie gegründet wurde, ist nicht im Einzelnen überliefert.",
+     "en": "The towers stand on a timber grillage over piles in soft ground. When and how the foundations were laid is not recorded in detail.",
+     "es": "Las torres se apoyan en un emparrillado de madera sobre pilotes en suelo blando. Cuándo y cómo se cimentó no está documentado en detalle."
+    },
+    "chip": {
+     "de": "Datum offen",
+     "en": "Date unknown",
+     "es": "Fecha abierta"
+    }
+   },
+   {
+    "at": 9.042,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "1469 · 1470",
+     "en": "1469 · 1470",
+     "es": "1469 · 1470"
+    },
+    "t": {
+     "de": "Die Grundsteine",
+     "en": "The foundation stones",
+     "es": "Las primeras piedras"
+    },
+    "d": {
+     "de": "Grundsteinlegung von Nord- und Südturm. Gerüste und Arbeitsabläufe im Bild sind Interpretation.",
+     "en": "Foundation stones of the north and south towers. Scaffolds and work processes shown are interpretation.",
+     "es": "Primeras piedras de las torres norte y sur. Andamios y trabajos son interpretación."
+    },
+    "chip": {
+     "de": "1469 · 1470",
+     "en": "1469 · 1470",
+     "es": "1469 · 1470"
+    }
+   },
+   {
+    "at": 13.833,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "1470er",
+     "en": "1470s",
+     "es": "década de 1470"
+    },
+    "t": {
+     "de": "Die Mauern wachsen",
+     "en": "The walls rise",
+     "es": "Los muros crecen"
+    },
+    "d": {
+     "de": "Rote und schwarz glasierte Ziegel sind belegt; Baufortschritt und Lehrbogen im Bild sind Interpretation.",
+     "en": "Red and black-glazed brick is documented; the progress and the arch centring shown are interpretation.",
+     "es": "El ladrillo rojo y vidriado negro está documentado; el avance y la cimbra son interpretación."
+    },
+    "chip": {
+     "de": "1470er",
+     "en": "1470s",
+     "es": "década de 1470"
+    }
+   },
+   {
+    "at": 18.417,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "1470er",
+     "en": "1470s",
+     "es": "década de 1470"
+    },
+    "t": {
+     "de": "Die Türme im Rohbau",
+     "en": "The towers in shell",
+     "es": "Las torres en obra gruesa"
+    },
+    "d": {
+     "de": "Ein Zwischenstand ohne eigene Quelle: eine plausible Abfolge, keine dokumentierte Bauphase.",
+     "en": "An intermediate state without its own source: a plausible sequence, not a documented phase.",
+     "es": "Un estado intermedio sin fuente propia: una secuencia plausible, no una fase documentada."
+    },
+    "chip": {
+     "de": "1470er",
+     "en": "1470s",
+     "es": "década de 1470"
+    }
+   },
+   {
+    "at": 23.0,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "ab 1473",
+     "en": "from 1473",
+     "es": "desde 1473"
+    },
+    "t": {
+     "de": "Das Dachwerk",
+     "en": "The roof timbers",
+     "es": "La armadura de cubierta"
+    },
+    "d": {
+     "de": "Das Holz der Turmhelme wurde ab 1473 gefällt (Dendrochronologie). Gerüst und Kran sind Interpretation.",
+     "en": "The timber of the tower roofs was felled from 1473 (dendrochronology). Scaffold and crane are interpretation.",
+     "es": "La madera de los chapiteles se taló desde 1473 (dendrocronología). Andamio y grúa son interpretación."
+    },
+    "chip": {
+     "de": "ab 1473",
+     "en": "from 1473",
+     "es": "desde 1473"
+    }
+   },
+   {
+    "at": 26.792,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "bis 1477/78",
+     "en": "until 1477/78",
+     "es": "hasta 1477/78"
+    },
+    "t": {
+     "de": "Dächer und Giebel",
+     "en": "Roofs and gables",
+     "es": "Cubiertas y hastiales"
+    },
+    "d": {
+     "de": "Schiefer ist am Holstentor erst ab 1616 belegt. Deckung und Giebelform der Bauzeit sind hier Hypothese.",
+     "en": "Slate is only documented at the Holstentor from 1616. Roofing and gable form of the building period are hypothesis here.",
+     "es": "La pizarra solo está documentada desde 1616. Cubierta y hastial de la época de obra son hipótesis."
+    },
+    "chip": {
+     "de": "bis 1477/78",
+     "en": "until 1477/78",
+     "es": "hasta 1477/78"
+    }
+   },
+   {
+    "at": 31.208,
+    "k": {
+     "de": "BAUZEIT",
+     "en": "CONSTRUCTION",
+     "es": "CONSTRUCCIÓN"
+    },
+    "s": {
+     "de": "1477/78 → nach 1616",
+     "en": "1477/78 → after 1616",
+     "es": "1477/78 → después de 1616"
+    },
+    "t": {
+     "de": "Vollendet – dann ein Zeitsprung",
+     "en": "Completed – then a time jump",
+     "es": "Terminada; después, un salto"
+    },
+    "d": {
+     "de": "Schnitt über anderthalb Jahrhunderte: Das Vortor (1585–1853) wird hier übersprungen und separat vorbereitet.",
+     "en": "A cut across one and a half centuries: the outer gate (1585–1853) is skipped here and prepared separately.",
+     "es": "Un corte de siglo y medio: la antepuerta (1585–1853) se omite aquí y se prepara aparte."
+    },
+    "chip": {
+     "de": "Zeitsprung",
+     "en": "Time jump",
+     "es": "Salto"
+    }
+   },
+   {
+    "at": 32.208,
+    "k": {
+     "de": "WANDEL",
+     "en": "CHANGE",
+     "es": "TRANSFORMACIÓN"
+    },
+    "s": {
+     "de": "nach 1616 · vor 1863",
+     "en": "after 1616 · before 1863",
+     "es": "después de 1616 · antes de 1863"
+    },
+    "t": {
+     "de": "Der schlichte Giebel",
+     "en": "The plain gable",
+     "es": "El hastial sencillo"
+    },
+    "d": {
+     "de": "1616 wurde der Mittelgiebel der Feldseite sehr schlicht erneuert. Das Bild interpretiert diesen Zustand; es ist keine Darstellung von 1616. Das Vortor (1585–1853) ist nicht gezeigt.",
+     "en": "In 1616 the central gable of the Feldseite was rebuilt very plainly. The image interprets this state; it is not a depiction of 1616. The outer gate (1585–1853) is not shown.",
+     "es": "En 1616 el hastial central de la Feldseite se rehízo de forma muy sencilla. La imagen interpreta ese estado; no representa 1616. La antepuerta (1585–1853) no se muestra."
+    },
+    "chip": {
+     "de": "nach 1616 · vor 1863",
+     "en": "after 1616 · before 1863",
+     "es": "después de 1616 · antes de 1863"
+    }
+   },
+   {
+    "at": 37.75,
+    "k": {
+     "de": "WANDEL",
+     "en": "CHANGE",
+     "es": "TRANSFORMACIÓN"
+    },
+    "s": {
+     "de": "1863 – 1871",
+     "en": "1863 – 1871",
+     "es": "1863 – 1871"
+    },
+    "t": {
+     "de": "Mit einer Stimme gerettet",
+     "en": "Saved by one vote",
+     "es": "Salvada por un voto"
+    },
+    "d": {
+     "de": "1863 stimmt die Bürgerschaft mit 42 zu 41 für den Erhalt; die Restaurierung dauert bis 1871 (Beginn 1863 oder 1864).",
+     "en": "In 1863 the citizens' assembly votes 42 to 41 to keep the gate; restoration lasts until 1871 (start 1863 or 1864).",
+     "es": "En 1863 la asamblea vota 42 a 41 por conservarla; la restauración dura hasta 1871 (inicio 1863 o 1864)."
+    },
+    "chip": {
+     "de": "1863 – 1871",
+     "en": "1863 – 1871",
+     "es": "1863 – 1871"
+    }
+   },
+   {
+    "at": 41.75,
+    "k": {
+     "de": "WANDEL",
+     "en": "CHANGE",
+     "es": "TRANSFORMACIÓN"
+    },
+    "s": {
+     "de": "1871",
+     "en": "1871",
+     "es": "1871"
+    },
+    "t": {
+     "de": "Die Inschriften",
+     "en": "The inscriptions",
+     "es": "Las inscripciones"
+    },
+    "d": {
+     "de": "Seit 1871: CONCORDIA DOMI FORIS PAX auf der Feldseite, 1477 · S.P.Q.L. · 1871 auf der Stadtseite.",
+     "en": "Since 1871: CONCORDIA DOMI FORIS PAX on the Feldseite, 1477 · S.P.Q.L. · 1871 on the Stadtseite.",
+     "es": "Desde 1871: CONCORDIA DOMI FORIS PAX en la Feldseite, 1477 · S.P.Q.L. · 1871 en la Stadtseite."
+    },
+    "chip": {
+     "de": "1871",
+     "en": "1871",
+     "es": "1871"
+    }
+   },
+   {
+    "at": 45.75,
+    "k": {
+     "de": "WANDEL",
+     "en": "CHANGE",
+     "es": "TRANSFORMACIÓN"
+    },
+    "s": {
+     "de": "1933 / 34",
+     "en": "1933 / 34",
+     "es": "1933 / 34"
+    },
+    "t": {
+     "de": "Gesichert",
+     "en": "Secured",
+     "es": "Asegurada"
+    },
+    "d": {
+     "de": "Stahlbetonringe sichern die Türme; bis zu 2,5 m Aufschüttung werden abgetragen und der Granitsockel wird wieder sichtbar.",
+     "en": "Reinforced-concrete rings secure the towers; up to 2.5 m of fill is removed and the granite plinth is exposed again.",
+     "es": "Anillos de hormigón armado aseguran las torres; se retiran hasta 2,5 m de relleno y el zócalo de granito vuelve a verse."
+    },
+    "chip": {
+     "de": "1933 / 34",
+     "en": "1933 / 34",
+     "es": "1933 / 34"
+    }
+   },
+   {
+    "at": 50.333,
+    "k": {
+     "de": "WANDEL",
+     "en": "CHANGE",
+     "es": "TRANSFORMACIÓN"
+    },
+    "s": {
+     "de": "2005 / 06",
+     "en": "2005 / 06",
+     "es": "2005 / 06"
+    },
+    "t": {
+     "de": "Erneuert",
+     "en": "Renewed",
+     "es": "Renovada"
+    },
+    "d": {
+     "de": "Große Instandsetzung von Fassaden, Terrakotta und Dächern. Gerüst und Fahnen im Bild sind frei gestaltet.",
+     "en": "Major repair of façades, terracotta and roofs. Scaffold and flags shown are freely designed.",
+     "es": "Gran restauración de fachadas, terracotas y cubiertas. Andamio y banderas son libres."
+    },
+    "chip": {
+     "de": "2005 / 06",
+     "en": "2005 / 06",
+     "es": "2005 / 06"
+    }
+   },
+   {
+    "at": 54.833,
+    "k": {
+     "de": "HEUTE",
+     "en": "TODAY",
+     "es": "HOY"
+    },
+    "s": {
+     "de": "Heute",
+     "en": "Today",
+     "es": "Hoy"
+    },
+    "t": {
+     "de": "Das Tor heute",
+     "en": "The gate today",
+     "es": "La puerta hoy"
+    },
+    "d": {
+     "de": "Museum seit 1950. Die Umgebung im Bild ist idealisiert, nicht die heutige Stadtsituation.",
+     "en": "A museum since 1950. The surroundings shown are idealised, not today's city setting.",
+     "es": "Museo desde 1950. El entorno de la imagen está idealizado; no es la situación urbana actual."
+    },
+    "chip": {
+     "de": "Heute",
+     "en": "Today",
+     "es": "Hoy"
+    }
+   }
+  ]
+ },
+ "trailer": {
+  "src": "../assets/holstentor/video/HOL_C_CINEMATIC_TRAILER_SND.mp4",
+  "poster": "../assets/holstentor/video/seek/ch01.webp",
+  "duration": 37.25,
+  "eyebrow": {
+   "de": "TRAILER",
+   "en": "TRAILER",
+   "es": "TRÁILER"
+  },
+  "title": {
+   "de": "Holstentor · Trailer",
+   "en": "Holstentor · trailer",
+   "es": "Holstentor · tráiler"
+  },
+  "text": {
+   "de": "Interpretative Rekonstruktion, KI-gestützt · ohne Ton",
+   "en": "Interpretive reconstruction, AI-assisted · no sound",
+   "es": "Reconstrucción interpretativa asistida por IA · sin sonido"
+  },
+  "start_s": 2.625
+ },
+ "epochs": [
+  {
+   "k": {
+    "de": "Bauzeit",
+    "en": "Construction",
+    "es": "Construcción"
+   },
+   "to": 1500,
+   "d": {
+    "de": "Vom ersten Tor bis zur Vollendung",
+    "en": "From the first gate to completion",
+    "es": "De la primera puerta a la terminación"
+   }
+  },
+  {
+   "k": {
+    "de": "Wandel",
+    "en": "Change",
+    "es": "Transformación"
+   },
+   "to": 2010,
+   "d": {
+    "de": "Vortor, Giebel, Rettung und Sicherung",
+    "en": "Outer gate, gable, rescue and stabilisation",
+    "es": "Antepuerta, hastial, salvación y consolidación"
+   }
+  },
+  {
+   "k": {
+    "de": "Heute",
+    "en": "Today",
+    "es": "Hoy"
+   },
+   "to": 9999,
+   "d": {
+    "de": "Das Tor als Rekonstruktion im Netz",
+    "en": "The gate as a reconstruction online",
+    "es": "La puerta como reconstrucción en la red"
+   }
+  }
+ ]
+}

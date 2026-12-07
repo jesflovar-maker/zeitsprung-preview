@@ -1,0 +1,17 @@
+{
+ "monument": "holstentor",
+ "departments": [
+  "01_intro.json",
+  "02_architektur.json",
+  "03_entstehung.json",
+  "04_wandel.json",
+  "05_gestern-heute.json",
+  "06_fundamente.json",
+  "07_innenraeume.json",
+  "08_museum.json",
+  "09_handwerk.json",
+  "10_motion.json",
+  "11_zeitleiste.json",
+  "12_quellen.json"
+ ]
+}

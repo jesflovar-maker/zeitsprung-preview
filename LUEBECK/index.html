@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>ZEITSPRUNG — Lübeck</title>
+<meta name="description" content="ZEITSPRUNG — Geschichte sehen, nicht nur lesen. Interaktive Zeitreise durch Lübeck (F22 preview).">
+<meta name="robots" content="noindex, nofollow">
+<!-- ORBIT DECISION GATE (2026-11-12): until an ACTIVE monument is explicitly chosen in the orbit selector, everything
+     below the selector is not rendered, so the page physically ends at the orbit (nothing can be scrolled past).
+     Fail-safe: if the selector script never reports ready, the lock is released after 9 s. No JS = never locked. -->
+<script>document.documentElement.classList.add("zt-gate-locked");setTimeout(function(){if(!window.__ztGateReady)document.documentElement.classList.remove("zt-gate-locked")},9000);</script>
+
+<!-- PHASE 2.7 — MAIN INDEX. Replaces the previous 16-line meta-refresh stub
+     that redirected straight into STEINERNE_BRUECKE/index.html. This is now
+     the real ZEITSPRUNG landing: hero -> vision/mission/objective ->
+     config-driven monument gallery (see monuments.config.json) -> footer.
+     Reuses, rather than forks: STEINERNE_BRUECKE/css/style.css's design
+     tokens (copied into css/index.css, see that file's header note),
+     js/zt-audio.js (the SAME Phase 2.4A audio bus the bridge uses), and
+     STEINERNE_BRUECKE/js/zt-typography.js (the SAME reusable typography
+     module, via its own real-time engine adapter in js/index-main.js). -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/index.css?v=41a">
+<link rel="stylesheet" href="css/zt-assistant.css">
+<link rel="stylesheet" href="css/index-hauptmenu.css?v=41a">
+<link rel="stylesheet" href="css/zs-glass.css">
+<link rel="stylesheet" href="css/zt-typography.css?v=20261124a">
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="navbar__brand" data-i18n="navBrand">ZEITSPRUNG</span>
+  <div class="navbar__right">
+    <div class="navbar__lang" role="group" aria-label="Language">
+      <button type="button" class="langbtn" data-lang="de">DE</button>
+      <button type="button" class="langbtn" data-lang="en">EN</button>
+      <button type="button" class="langbtn" data-lang="es">ES</button>
+    </div>
+    <button id="navSoundToggle" type="button" class="navbar__sound" aria-pressed="false" aria-label="Sound">♪</button>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO                                                          -->
+<!-- ============================================================ -->
+<!-- ORDEN 038: static hero removed — the orbital Index is the first screen. -->
+
+<!-- ============================================================ -->
+<!-- VISION / MISSION / OBJECTIVE — PHASE 2.7C.1 architecture,        -->
+<!-- PHASE 2.7C.4 media: three full-bleed vertical scroll chapters,   -->
+<!-- each with its OWN dedicated sticky-background media layer (own   -->
+<!-- vision/mission/objective loop, see js/index-main.js              -->
+<!-- wireThesisMedia() for the crossfade + deferred-load reasoning —  -->
+<!-- the project-level intro flyover previously shared across all     -->
+<!-- three chapters is no longer used here, see js/index-main.js's    -->
+<!-- own LEGACY_REFERENCE_ONLY note on that asset). Natural scroll     -->
+<!-- only, no pin/scrub — each chapter's heading reveals via the SAME -->
+<!-- ZT_REVEAL_CHAR/ZT_REVEAL_LINE choreography as the hero title,    -->
+<!-- fired once via a light IntersectionObserver                     -->
+<!-- (buildBeatReveal() in js/index-main.js), mirroring the restraint -->
+<!-- already used by kframes-gallery.js's own text choreography.      -->
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- MONUMENT SELECTOR (internal name: "Hauptmenü" — never a public   -->
+<!-- title). 2026-11-11 final index hierarchy:                        -->
+<!--   01 cinematic intro  ->  02 THIS: five portrait monument cards  -->
+<!--   + ONE stage with the selected monument's FULL timeline film    -->
+<!--   + "Erlebnis starten"  ->  03 Vision / Mission / Objective      -->
+<!--   ->  04 route map, gallery, guide.                              -->
+<!-- Built by js/index-hauptmenu.js from monuments.config.json.       -->
+<!-- ============================================================ -->
+<section id="hauptmenu" class="hm" aria-labelledby="hmLine">
+  <h1 class="zt-sr">ZEITSPRUNG · Lübeck</h1>
+  <div class="hm__inner">
+    <div class="hm__gate" id="hmGate">
+      <p class="hm__line" id="hmLine" data-i18n="hmLine">Ein Tor. Eine Zeitreise.</p>
+      <span class="hm__rule" aria-hidden="true"></span>
+      <div class="hm__cards" id="hmCards" role="tablist"></div>
+    </div>
+    <div class="hm__stage zs-glass zs-glass-floating zs-glass--still" id="hmStage" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="thesis-wrap" aria-label="About ZEITSPRUNG">
+  <!-- PHASE 2.7C.4 — three dedicated media layers (one per chapter), stacked
+       in the SAME sticky .thesis-media box, crossfading via opacity as the
+       visitor scrolls between chapters (js/index-main.js wireThesisMedia()).
+       Each layer keeps the exact poster/video pair structure the single
+       shared layer used to have; only the outer .thesis-media__layer wrapper
+       is new (see css/index.css). -->
+  <div class="thesis-media" aria-hidden="true">
+    <div class="thesis-media__layer thesis-media__layer--vision" id="thesisLayerVision">
+      <img class="thesis-media__poster" alt="" draggable="false">
+      <video class="thesis-media__video" muted playsinline loop preload="none"></video>
+    </div>
+    <div class="thesis-media__layer thesis-media__layer--mission" id="thesisLayerMission">
+      <img class="thesis-media__poster" alt="" draggable="false">
+      <video class="thesis-media__video" muted playsinline loop preload="none"></video>
+    </div>
+    <div class="thesis-media__layer thesis-media__layer--objective" id="thesisLayerObjective">
+      <img class="thesis-media__poster" alt="" draggable="false">
+      <video class="thesis-media__video" muted playsinline loop preload="none"></video>
+    </div>
+    <div class="thesis-media__scrim"></div>
+  </div>
+  <div class="thesis-chapters">
+    <article class="thesis-chapter" id="visionBeat">
+      <p class="thesis-chapter__eyebrow" data-reveal="eyebrow" data-i18n="visionEyebrow">VISION</p>
+      <h2 class="thesis-chapter__title" id="visionTitle" data-reveal="title" data-i18n="visionTitle">Lübecks Erbe sichtbar machen</h2>
+      <p class="thesis-chapter__text" data-reveal="line" data-i18n="visionText">ZEITSPRUNG macht das kulturelle Erbe Lübecks sichtbar, erlebbar, verständlich und historisch verantwortungsvoll — direkt im Browser, ohne App.</p>
+    </article>
+    <article class="thesis-chapter" id="missionBeat">
+      <p class="thesis-chapter__eyebrow" data-reveal="eyebrow" data-i18n="missionEyebrow">MISSION</p>
+      <h2 class="thesis-chapter__title" id="missionTitle" data-reveal="title" data-i18n="missionTitle">Tourismus, Kultur und Bildung verbinden</h2>
+      <p class="thesis-chapter__text" data-reveal="line" data-i18n="missionText">Verborgene historische Schichten sichtbar machen, statische Informationen in Erlebnisse verwandeln — für Reisende, Einwohner, Schulen und Forschende.</p>
+    </article>
+    <article class="thesis-chapter" id="objectiveBeat">
+      <p class="thesis-chapter__eyebrow" data-reveal="eyebrow" data-i18n="objectiveEyebrow">AUFGABE</p>
+      <h2 class="thesis-chapter__title" id="objectiveTitle" data-reveal="title" data-i18n="objectiveTitle">Geschichte zeigen statt nur beschreiben</h2>
+      <p class="thesis-chapter__text" data-reveal="line" data-i18n="objectiveText">Wo Texttafeln nicht zeigen können, wie sich ein Bauwerk durch die Zeit verändert hat, macht ZEITSPRUNG diese verborgene Tiefe interaktiv erfahrbar.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- RUTA INTERACTIVA — major chapter title beat (PHASE 2.7C.1),      -->
+<!-- same typographic scale/reveal as the hero "ZEITSPRUNG" wordmark. -->
+<!-- Copy is UNCHANGED (galleryEyebrow/galleryTitle/gallerySubtitle/  -->
+<!-- galleryText in js/index-i18n.js) — presentation only.            -->
+<!-- ============================================================ -->
+<section class="route-title-chapter" aria-label="ZEITSPRUNG route">
+  <div class="route-title-chapter__inner" id="galleryHeadBeat">
+    <p class="route-title-chapter__eyebrow" data-reveal="eyebrow" data-i18n="galleryEyebrow">DIE MONUMENTE</p>
+    <h2 class="route-title-chapter__title" id="galleryTitle" data-reveal="title" data-i18n="galleryTitle">INTERAKTIVE ROUTE</h2>
+    <p class="route-title-chapter__subtitle" data-reveal="line" data-i18n="gallerySubtitle">Ein Ort, eine Zeitreise</p>
+    <p class="route-title-chapter__text" data-reveal="line" data-i18n="galleryText">Wähle ein Monument, um seine Geschichte zu entdecken.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- INTERACTIVE ROUTE MAP — PHASE 2.7C.1: lightweight DOM pin-map,   -->
+<!-- data joined from STEINERNE_BRUECKE_V1/routes/regensburg-main-    -->
+<!-- route.json (layoutPosition/era, schematic — see js/route-map.js) -->
+<!-- and monuments.config.json (name/status/enabled, single source of -->
+<!-- truth already used by js/gallery.js). Selecting a pin drives the -->
+<!-- existing monument gallery below via its own selection API.       -->
+<!-- ============================================================ -->
+<section class="route-map-section" hidden aria-label="ZEITSPRUNG interactive map">
+  <div id="routeMapRoot" class="route-map"></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MONUMENT GALLERY (config-driven — see monuments.config.json)  -->
+<!-- ============================================================ -->
+<section class="gallery-section" aria-label="ZEITSPRUNG monuments">
+  <div id="galleryRoot" class="gallery" tabindex="0" aria-roledescription="carousel"></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- AI GUIDE — new INDEX entry point for the Bruckmandl AI guide     -->
+<!-- character, linking into the Bruckmandl module already published  -->
+<!-- inside the Steinerne Brücke experience (#bruckmandl). First       -->
+<!-- version: a static navigational card only, built from the SAME     -->
+<!-- approved transparent PNG asset the Bruckmandl module itself uses   -->
+<!-- (assets/steinerne-bruecke/bruckmandl/ai/), via the SAME             -->
+<!-- STEINERNE_BRUCKMANDL_ASSET_BASE path constant (js/zt-paths.js) —     -->
+<!-- no second asset copy. No chatbot, no AI response logic, no backend,  -->
+<!-- no state machine — see js/index-main.js wireAiGuideCard() for the     -->
+<!-- full scope note. Does NOT modify the Bruckmandl module itself.        -->
+<!-- ============================================================ -->
+<section class="ai-guide-section" hidden aria-label="ZEITSPRUNG AI Guide">
+  <a class="ai-guide" id="aiGuideCard" href="#">
+    <div class="ai-guide__media">
+      <img id="aiGuideImg" class="ai-guide__img" alt="" draggable="false">
+    </div>
+    <div class="ai-guide__text">
+      <p class="ai-guide__eyebrow" data-i18n="aiGuideLabel">KI-GUIDE</p>
+      <h3 class="ai-guide__name" data-i18n="aiGuideName"></h3>
+      <p class="ai-guide__tagline" data-i18n="aiGuideTagline">Dein digitaler Begleiter durch ZEITSPRUNG</p>
+    </div>
+  </a>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="site-footer">
+  <p class="site-footer__text" data-i18n="footerText">Weitere Monumente von ZEITSPRUNG folgen in Kürze.</p>
+  <p class="site-footer__city" data-i18n="footerCity">LÜBECK</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- GLOBAL BRUCKMANDL ASSISTANT — persistent, immediately visible   -->
+<!-- on INDEX load (bottom-center, fixed). NOT the same thing as the -->
+<!-- editorial "AI GUIDE · BRUCKMANDL" card above (which stays as an -->
+<!-- introduction and is untouched by this feature) — this bar is    -->
+<!-- the PRIMARY conversational entry point: a real text input,      -->
+<!-- mapped locally (js/bruckmandl-guide-core.js, closed demo, no     -->
+<!-- external AI) to the same 8 canonical topics already answered     -->
+<!-- inside STEINERNE_BRUECKE/#bruckmandl. Empty host, JS-populated —  -->
+<!-- see js/index-main.js wireGlobalBruckmandlAssistant(). Only        -->
+<!-- activated on INDEX for this phase (§13 of the brief) — no other    -->
+<!-- monument page is touched. -->
+<!-- ============================================================ -->
+<!-- 2026-11-11 BRUCKMANDL_ASSISTANT_PATTERN_V1: the former fixed input bar (#bruckmandlBar) is no longer
+     rendered; the assistant is now the small floating icon built by js/zt-assistant-fab.js (see below). -->
+
+<script src="vendor/gsap/gsap.js"></script>
+<!-- PHASE — HERO BUILD SCROLL EXPERIENCE (ZEITSPRUNG DESIGN REVISION +
+     ZEITSPRUNG MOTION REVISION, owner-approved). ScrollTrigger added to
+     THIS page for the first time — same version/CDN as
+     STEINERNE_BRUECKE/index.html's own gsap+ScrollTrigger pair, so no new
+     library or version is introduced project-wide, only reused on a second
+     page. Lenis (also used by Steinerne) is deliberately NOT added here —
+     this page has no other pinned/scrubbed section, so native scroll is
+     sufficient and stays within "no new animation libraries." -->
+<script src="vendor/gsap/ScrollTrigger.js"></script>
+<script type="module" src="js/index-main.js?v=41a"></script>
+<script type="module" src="js/index-hauptmenu.js?v=41a"></script>
+<!-- F22: floating assistant (zt-assistant-fab.js) disabled — guide off, no AI worker. -->
+<script type="module" src="js/zt-analytics-core.js?v=41a"></script>
+</body>
+</html>

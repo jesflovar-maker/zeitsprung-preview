@@ -1,0 +1,223 @@
+/* ZEITSPRUNG UNIVERSAL CORE — css/zt-muse.css (ORDEN 037)
+   Museographic plates (zt-muse.js) · cinematic cover on the monument stage · Quellen card grid + panel ·
+   global sound button. Palette: deep blue / black / gold. Transitions 300–400 ms. */
+:root{ --mz-gold:#d4af78; --mz-gold-2:#e6cf9f; --mz-ink:#f1ebe1; --mz-blue:#0b1424; --mz-glass:rgba(10,16,28,.62); --mz-line:rgba(212,175,120,.55); --mz-t:.36s; }
+
+/* ---------- muse plates ---------- */
+.muse{ position:relative; padding: clamp(64px, 10vh, 120px) 0 clamp(40px, 6vh, 80px); background: radial-gradient(120% 80% at 50% 40%, #0d1626 0%, #07090d 70%); }
+.muse .craft__inner{ max-width: 860px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.muse__plates{ display:flex; flex-direction:column; gap: clamp(28px, 6vh, 72px); margin-top: clamp(24px, 5vh, 56px); }
+.muse__plate{ position:relative; min-height: min(100svh, 1080px); display:flex; align-items:center; justify-content:center; padding: clamp(20px, 4vh, 48px) clamp(16px, 3vw, 56px); }
+.muse__stage{ position:relative; z-index:1; width:100%; max-width:1480px; display:grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto 1fr; grid-template-areas: "intro fig r" "l fig r"; column-gap: clamp(28px, 4vw, 72px); row-gap: 18px; align-items:start; }
+.muse__intro{ grid-area:intro; justify-self:end; max-width: 380px; padding: 18px 20px; border-radius: 14px; }
+.muse__col{ display:flex; flex-direction:column; gap: 14px; }
+.muse__col--l{ grid-area:l; align-items:flex-end; align-self:center; }
+.muse__col--r{ grid-area:r; align-items:flex-start; align-self:center; }
+.muse__fig{ grid-area:fig; position:relative; margin:0; height: min(80svh, 1000px); aspect-ratio: var(--ar, 9 / 16); border-radius: 6px; overflow:visible; }
+.muse__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(212,175,120,.18); }
+.zs-glass.muse__intro, .zs-glass.muse__box, .muse__intro, .muse__box{ background: var(--mz-glass); -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%); border: 1px solid rgba(212,175,120,.22); }
+.muse__count{ font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing:.24em; color: rgba(241,235,225,.5); margin:0 0 10px; }
+.muse__eyebrow{ font: 500 10px/1.4 "IBM Plex Mono", monospace; letter-spacing:.22em; text-transform:uppercase; color: var(--mz-gold); margin:0 0 8px; }
+.muse__title{ font: 400 clamp(24px, 2.4vw, 34px)/1.12 "Cormorant Garamond", serif; color: var(--mz-ink); margin:0 0 10px; }
+.muse__text{ font: 300 15px/1.6 Inter, sans-serif; color: rgba(241,235,225,.86); margin:0 0 12px; }
+.muse__ev{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+.muse__chip{ font: 500 9.5px/1 "IBM Plex Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color: var(--mz-gold-2); border:1px solid rgba(212,175,120,.4); border-radius: 999px; padding: 6px 9px; }
+.muse__ref{ font: 400 10.5px/1.4 "IBM Plex Mono", monospace; color: rgba(241,235,225,.45); margin:0; }
+.muse__box{ position:relative; width: min(300px, 100%); padding: 12px 14px 12px 44px; border-radius: 12px; cursor:default; transition: border-color var(--mz-t), background var(--mz-t), transform var(--mz-t), opacity var(--mz-t); }
+.muse__box-n, .muse__hot-n{ font: 600 11px/1 "IBM Plex Mono", monospace; color:#0b0c10; }
+.muse__box-n{ position:absolute; left:12px; top:12px; width:22px; height:22px; border-radius:50%; background: var(--mz-gold); display:flex; align-items:center; justify-content:center; }
+.muse__box-t{ display:block; font: 500 13px/1.3 Inter, sans-serif; color: var(--mz-ink); margin-bottom:4px; }
+.muse__box-d{ font: 300 13px/1.5 Inter, sans-serif; color: rgba(241,235,225,.78); margin:0; }
+.muse__box.is-hot{ border-color: rgba(230,207,159,.75); background: rgba(16,24,40,.78); transform: translateY(-2px); }
+.muse__hot{ position:absolute; z-index:2; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; border:0; padding:0; cursor:pointer; background: var(--mz-gold); box-shadow: 0 0 0 4px rgba(212,175,120,.22), 0 4px 14px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; transition: transform var(--mz-t), box-shadow var(--mz-t); }
+.muse__hot::before{ content:""; position:absolute; inset:-9px; border-radius:50%; border:1px solid rgba(230,207,159,.6); animation: muse-pulse 2.6s ease-out infinite; }
+.muse__hot:hover, .muse__hot.is-hot, .muse__hot:focus-visible{ transform: scale(1.18); box-shadow: 0 0 0 6px rgba(212,175,120,.32), 0 4px 18px rgba(0,0,0,.55); outline:none; }
+@keyframes muse-pulse{ 0%{ transform:scale(.6); opacity:.9 } 100%{ transform:scale(1.5); opacity:0 } }
+.muse__lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+.muse__line{ fill:none; stroke: var(--mz-line); stroke-width:1.2; stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); transition: stroke-dashoffset .4s ease-out var(--d, .3s), stroke var(--mz-t); }
+.muse__line.is-hot{ stroke: var(--mz-gold-2); stroke-width:1.6; }
+/* progressive reveal */
+.muse__intro, .muse__box, .muse__hot{ opacity:0; }
+.muse__intro{ transform: translateY(14px); transition: opacity var(--mz-t) ease-out, transform var(--mz-t) ease-out; }
+.muse__box{ transform: translateY(10px); transition-delay: var(--d, .2s); }
+.muse__hot{ transition: opacity var(--mz-t) ease-out .15s, transform var(--mz-t), box-shadow var(--mz-t); }
+.muse__img{ opacity:0; transition: opacity .38s ease-out; }
+.muse__plate.is-in .muse__img{ opacity:1; }
+.muse__plate.is-in .muse__intro, .muse__plate.is-in .muse__box{ opacity:1; transform:none; }
+.muse__plate.is-in .muse__hot{ opacity:1; }
+.muse__plate.is-in .muse__line{ stroke-dashoffset: 0; }
+.muse__plate.is-in .muse__box.is-hot{ transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce){ .muse__intro, .muse__box, .muse__hot, .muse__img, .muse__line{ transition:none !important; } .muse__hot::before{ animation:none; } }
+/* mobile: monument stays visible, boxes below in two columns, numbers link them */
+@media (max-width: 899px){
+  .muse__plate{ min-height:auto; padding: 18px 14px; }
+  .muse__stage{ grid-template-columns: 1fr 1fr; grid-template-rows:auto; grid-template-areas: "fig fig" "intro intro" "l r"; column-gap:10px; row-gap:12px; }
+  .muse__fig{ justify-self:center; height: min(62svh, 640px); max-width: 100%; }
+  .muse__intro{ justify-self:stretch; max-width:none; padding: 14px 16px; }
+  .muse__col--l, .muse__col--r{ align-items:stretch; align-self:start; gap:10px; }
+  .muse__box{ width:auto; padding: 10px 10px 10px 38px; }
+  .muse__box-n{ left:9px; top:10px; }
+  .muse__box-d{ font-size:12.5px; }
+  .muse__lines{ display:none; }
+  .muse__hot{ width:26px; height:26px; margin:-13px 0 0 -13px; }
+}
+
+/* ---------- cinematic cover on the monument stage (loop: monument → hologram → exploded → back) ---------- */
+.stage--cover .stage__bg-layer, .stage--cover .stage__dots{ display:none; }
+.stage--cover .stage__sticky{ height:100svh; height:100dvh; overflow:hidden; background: radial-gradient(110% 80% at 50% 50%, #0f1a2e 0%, #06080c 72%); }
+.stage__cover-bg{ position:absolute; inset:-40px; background-size:cover; background-position:center; filter: blur(42px) brightness(.32) saturate(1.1); transform: scale(1.1); z-index:0; }
+.stage__cover{ position:absolute; z-index:1; top:50%; left:50%; height:100%; max-height:100%; width:auto; aspect-ratio: 9 / 16; max-width:100%; transform: translate(-50%, -50%); object-fit: contain; background: transparent; }
+.stage--cover .stage__vignette{ z-index:2; pointer-events:none; }
+.stage--cover .stage__caption{ z-index:3; }
+/* caption: below the monument (over the dark plinth) by default; beside it only where the side band is wide enough */
+.stage--cover .stage__caption{ position:absolute; left:50%; right:auto; top:auto; bottom: clamp(18px, 4svh, 40px); transform: translateX(-50%); width: min(92vw, 560px); max-width:none; text-align:center; padding: 14px 18px; border-radius: 14px; background: linear-gradient(180deg, rgba(6,8,12,.0), rgba(6,8,12,.72) 38%); }
+.stage--cover .stage__caption .stage__title{ font-size: clamp(30px, 6vw, 52px); }
+.stage--cover .stage__caption .stage__text{ font-size: 14px; }
+@media (min-aspect-ratio: 5/4) and (min-width: 1100px){
+  .stage--cover .stage__caption{ left: clamp(28px, 4vw, 96px); bottom:auto; top:50%; transform: translateY(-50%); width: calc((100vw - 100dvh * 9 / 16) / 2 - clamp(56px, 8vw, 192px)); max-width: 440px; text-align:left; background:none; padding:0; }
+}
+
+/* ---------- Quellen: grouped interactive cards + panel ---------- */
+.qg{ max-width: 1240px; margin: clamp(28px, 5vh, 56px) auto 0; padding: 0 20px; }
+.qg__grid{ display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.qg__card{ position:relative; text-align:left; cursor:pointer; padding: 22px 22px 20px; border-radius: 14px; border:1px solid rgba(212,175,120,.24); background: linear-gradient(160deg, rgba(16,26,44,.8), rgba(8,10,16,.8)); color: var(--mz-ink); transition: transform var(--mz-t), border-color var(--mz-t), background var(--mz-t); min-height: 150px; display:flex; flex-direction:column; gap:8px; }
+.qg__card:hover, .qg__card:focus-visible{ transform: translateY(-3px); border-color: rgba(230,207,159,.7); outline:none; }
+.qg__n{ font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing:.22em; color: var(--mz-gold); }
+.qg__t{ font: 400 26px/1.1 "Cormorant Garamond", serif; margin:0; }
+.qg__p{ font: 300 13.5px/1.5 Inter, sans-serif; color: rgba(241,235,225,.74); margin:0; }
+.qg__more{ margin-top:auto; font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing:.2em; color: var(--mz-gold-2); text-transform:uppercase; }
+.qg__panel{ position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding: 20px; background: rgba(3,5,9,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity:0; pointer-events:none; transition: opacity var(--mz-t); }
+.qg__panel.is-open{ opacity:1; pointer-events:auto; }
+.qg__sheet{ position:relative; width: min(860px, 100%); max-height: 86svh; overflow:auto; border-radius: 16px; border:1px solid rgba(212,175,120,.3); background: linear-gradient(170deg, #0e1729, #07090e); padding: 28px clamp(18px, 3vw, 34px) 30px; transform: translateY(14px); transition: transform var(--mz-t); color: var(--mz-ink); }
+.qg__panel.is-open .qg__sheet{ transform:none; }
+.qg__close{ position:sticky; top:0; float:right; width:38px; height:38px; border-radius:50%; border:1px solid rgba(212,175,120,.4); background: rgba(10,14,22,.9); color: var(--mz-gold-2); font: 300 22px/1 Inter, sans-serif; cursor:pointer; }
+.qg__h{ font: 400 32px/1.1 "Cormorant Garamond", serif; margin: 0 0 6px; }
+.qg__lead{ font: 300 14px/1.5 Inter, sans-serif; color: rgba(241,235,225,.7); margin: 0 0 18px; }
+.qg__list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.qg__item{ padding: 14px 16px; border-radius: 12px; border:1px solid rgba(241,235,225,.1); background: rgba(255,255,255,.02); display:grid; grid-template-columns: auto 1fr; gap: 14px; align-items:start; }
+.qg__item:not(:has(img)){ grid-template-columns: 1fr; }
+.qg__thumb{ width: 92px; height: 120px; object-fit: cover; border-radius: 6px; }
+.qg__kind{ font: 500 9.5px/1 "IBM Plex Mono", monospace; letter-spacing:.18em; text-transform:uppercase; color: var(--mz-gold); margin:0 0 6px; }
+.qg__it{ font: 500 14.5px/1.35 Inter, sans-serif; margin:0 0 4px; }
+.qg__by{ font: 300 12.5px/1.45 Inter, sans-serif; color: rgba(241,235,225,.66); margin:0 0 4px; }
+.qg__a{ font: 500 11px/1 "IBM Plex Mono", monospace; color: var(--mz-gold-2); }
+.qg__open{ margin-top: 18px; font: 300 13px/1.5 Inter, sans-serif; color: rgba(241,235,225,.75); }
+@media (max-width: 899px){ .qg__grid{ grid-template-columns: 1fr 1fr; gap:10px; } .qg__card{ min-height: 130px; padding: 16px; } .qg__t{ font-size: 21px; } .qg__thumb{ width:72px; height:96px; } }
+@media (max-width: 480px){ .qg__grid{ grid-template-columns: 1fr; } }
+
+/* ---------- global sound button (monument page; the index reuses #navSoundToggle) ---------- */
+.zt-snd{ position:relative; flex:0 0 auto; width:34px; height:34px; margin-left:6px; border-radius:50%; border:1px solid rgba(241,235,225,.24); background:transparent; color:rgba(241,235,225,.62); font:400 15px/1 serif; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:color .2s, border-color .2s, background .2s; }
+.zt-snd::before{ content:""; position:absolute; inset:-5px; }
+.zt-snd:hover{ border-color: rgba(212,175,120,.6); color: var(--mz-gold-2); }
+.zt-snd.is-on{ border-color: rgba(212,175,120,.75); color: var(--mz-gold-2); background: rgba(212,175,120,.1); }
+.zt-snd:not(.is-on)::after{ content:""; position:absolute; width:20px; height:1.4px; background: currentColor; transform: rotate(-40deg); }
+/* cover on portrait / narrow screens: monument on top (complete, not cropped), caption in the free band below it */
+@media (max-aspect-ratio: 5/4), (max-width: 1099px){
+  .stage__cover{ top: calc(var(--zt-scene-top, 56px) + 6px); height: calc(100% - var(--zt-scene-top, 56px) - 236px); transform: translateX(-50%); }
+  .stage--cover .stage__caption{ bottom: 40px; background:none; padding: 0 16px; }
+  .stage--cover .stage__caption .stage__title{ font-size: clamp(28px, 7vw, 44px); margin: 2px 0 4px; }
+  .stage--cover .stage__caption .stage__text{ font-size: 13px; line-height: 1.45; margin: 0 0 4px; }
+  .stage--cover ~ .scroll-hint, .scroll-hint{ bottom: 10px; }
+}
+/* ==========================================================================================
+   ORDEN 038 — global sticky scrollytelling (zt-muse.js, d.sticky). One sticky viewport below the nav;
+   plates stacked; only the active plate is visible; short crossfade (260 ms, museum 200 ms); transform/opacity only.
+   ========================================================================================== */
+.muse--sticky{ --mz-t:.26s; --mz-x:.26s; padding-bottom: 0; }
+.muse--sticky.muse--fast{ --mz-x:.2s; }
+.muse--sticky .muse__plates{ display:block; margin-top: clamp(16px, 3vh, 36px); }
+.muse__track{ position:relative; }
+.muse__view{ position:sticky; top: var(--zt-nav-h, 56px); height: calc(100svh - var(--zt-nav-h, 56px)); overflow:hidden; contain: layout paint; }
+.muse--sticky .muse__plate{ position:absolute; inset:0; min-height:0; padding: clamp(10px, 2vh, 22px) clamp(56px, 5vw, 96px) clamp(10px, 2vh, 22px) clamp(16px, 3vw, 56px);
+  opacity:0; visibility:hidden; transition: opacity var(--mz-x) ease, visibility 0s linear var(--mz-x); will-change: opacity; }
+.muse--sticky .muse__plate.is-active{ opacity:1; visibility:visible; transition: opacity var(--mz-x) ease, visibility 0s; z-index:1; }
+.muse--sticky .muse__stage{ height:100%; grid-template-rows: auto minmax(0,1fr); align-content:center; }
+.muse--sticky .muse__fig{ height: min(calc(100svh - var(--zt-nav-h, 56px) - clamp(20px, 4vh, 44px)), 1000px); align-self:center; grid-row: 1 / span 2; }
+.muse--sticky .muse__intro{ max-width: 400px; }
+.muse--sticky .muse__col{ min-height:0; }
+/* every activation replays the short reveal (boxes, hotspots, lines) */
+.muse--sticky .muse__plate:not(.is-active) .muse__intro{ opacity:0; transform: translateY(10px); }
+.muse--sticky .muse__plate:not(.is-active) .muse__box{ opacity:0; transform: translateY(8px); }
+.muse--sticky .muse__plate:not(.is-active) .muse__hot{ opacity:0; }
+.muse--sticky .muse__plate:not(.is-active) .muse__line{ stroke-dashoffset: var(--len, 600); transition:none; }
+.muse--sticky .muse__img{ transition: none; }
+.muse--sticky .muse__plate.is-in .muse__img{ opacity:1; }
+.muse--sticky .muse__box{ transition: opacity var(--mz-t) ease-out var(--d,.1s), transform var(--mz-t) ease-out var(--d,.1s), border-color var(--mz-t), background var(--mz-t); }
+.muse--sticky .muse__line{ transition: stroke-dashoffset .32s ease-out var(--d,.12s), stroke var(--mz-t); }
+/* progress rail */
+.muse__rail{ position:absolute; z-index:3; right: clamp(10px, 1.6vw, 24px); top:50%; transform: translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; padding: 12px 8px; border-radius: 999px; background: rgba(6,9,15,.55); border:1px solid rgba(212,175,120,.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.muse__rail-n{ font: 500 9.5px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; color: var(--mz-gold-2); writing-mode: vertical-rl; transform: rotate(180deg); margin-bottom: 4px; }
+.muse__rail-dot{ width:10px; height:10px; padding:0; border-radius:50%; border:1px solid rgba(230,207,159,.7); background: transparent; cursor:pointer; transition: transform .2s, background .2s; }
+.muse__rail-dot::after{ content:""; position:absolute; inset:-8px; }
+.muse__rail-dot{ position:relative; }
+.muse__rail-dot.is-on{ background: var(--mz-gold); transform: scale(1.25); }
+.muse__rail-dot:focus-visible{ outline: 2px solid var(--mz-gold-2); outline-offset: 3px; }
+/* short desktop heights: tighter text so nothing is cut */
+@media (min-width: 900px) and (max-height: 820px){
+  .muse--sticky .muse__title{ font-size: clamp(22px, 2vw, 28px); }
+  .muse--sticky .muse__text{ font-size: 14px; line-height:1.5; }
+  .muse--sticky .muse__box{ padding: 9px 12px 9px 40px; } .muse--sticky .muse__box-d{ font-size:12.5px; }
+}
+@media (min-width: 900px) and (max-width: 1180px){
+  .muse--sticky .muse__stage{ column-gap: 22px; }
+  .muse--sticky .muse__intro, .muse--sticky .muse__box{ max-width: 280px; }
+}
+/* mobile sticky: image centred on top, compact intro + numbered boxes below (descriptions open on tap) */
+@media (max-width: 899px){
+  .muse--sticky .muse__plate{ padding: 8px 40px 8px 12px; overflow-y:auto; scrollbar-width:none; display:block; }
+  .muse--sticky .muse__plate::-webkit-scrollbar{ display:none; }
+  .muse--sticky .muse__stage{ height:auto; grid-template-rows:auto; row-gap: 8px; align-content:start; }
+  .muse--sticky .muse__fig{ grid-row:auto; height: min(46svh, 520px); }
+  .muse--sticky .muse__intro{ padding: 10px 12px; }
+  .muse--sticky .muse__count{ margin-bottom:6px; }
+  .muse--sticky .muse__title{ font-size: 21px; margin-bottom:6px; }
+  .muse--sticky .muse__text{ font-size: 13.5px; line-height:1.48; margin-bottom:8px; }
+  .muse--sticky .muse__chip{ font-size: 8.5px; padding: 5px 7px; }
+  .muse--sticky .muse__box{ padding: 8px 8px 8px 34px; cursor:pointer; }
+  .muse--sticky .muse__box-n{ left:7px; top:8px; width:20px; height:20px; }
+  .muse--sticky .muse__box-t{ margin:2px 0 0; font-size:12.5px; }
+  .muse--sticky .muse__box-d{ display:none; margin-top:4px; }
+  .muse--sticky .muse__box.is-open .muse__box-d{ display:block; }
+  .muse__rail{ right: 6px; gap: 8px; padding: 10px 6px; }
+  .muse__rail-dot{ width:8px; height:8px; }
+}
+@media (prefers-reduced-motion: reduce){ .muse--sticky .muse__plate, .muse--sticky .muse__plate.is-active{ transition:none; } }
+@media (max-width: 899px){
+  .muse--sticky .muse__col{ display: contents; }
+  .muse--sticky .muse__fig{ order:-2; } .muse--sticky .muse__intro{ order:-1; }
+  .muse--sticky .muse__box{ order: var(--o, 0); align-self:start; }
+  .muse--sticky .muse__stage{ grid-template-areas: none; grid-template-columns: 1fr 1fr; }
+  .muse--sticky .muse__fig, .muse--sticky .muse__intro{ grid-column: 1 / -1; }
+  .muse--sticky .muse__fig{ height: min(48svh, 540px); }
+}
+@media (max-width: 899px) and (max-height: 820px){ .muse--sticky .muse__fig{ height: 43svh; } .muse--sticky .muse__text{ font-size:13px; } }
+@media (max-width: 899px){ .muse--sticky .muse__fig, .muse--sticky .muse__intro{ grid-area: auto; grid-column: 1 / -1; } .muse--sticky .muse__box{ grid-area: auto; } }
+/* ---------- ORDEN 039 — chronology: interactive cards grouped by epoch (museographic box style) ---------- */
+.ztc{ max-width: 1180px; margin: clamp(18px, 3vh, 32px) auto 0; padding: 0 clamp(14px, 3vw, 28px); }
+.ztc__tabs{ position: sticky; top: calc(var(--zt-nav-h, 60px) + 8px); z-index: 4; display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.ztc__tab{ font: 500 10.5px/1 "IBM Plex Mono", monospace; letter-spacing:.18em; text-transform:uppercase; color: var(--mz-gold-2); background: rgba(6,9,15,.72); border:1px solid rgba(212,175,120,.4); border-radius:999px; padding: 9px 14px; cursor:pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ztc__tab:hover, .ztc__tab:focus-visible{ background: rgba(212,175,120,.16); outline:none; }
+.ztc__group{ scroll-margin-top: calc(var(--zt-nav-h, 60px) + 64px); margin: 0 0 clamp(18px, 3vh, 30px); }
+.ztc__head{ display:grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; border-bottom: 1px solid rgba(212,175,120,.28); padding-bottom: 8px; margin-bottom: 12px; text-align:left; }
+.ztc__k{ font: 400 clamp(22px, 2.6vw, 32px)/1.1 "Cormorant Garamond", serif; color: var(--mz-ink); margin:0; }
+.ztc__range{ font: 500 10.5px/1 "IBM Plex Mono", monospace; letter-spacing:.16em; color: var(--mz-gold); margin:0; }
+.ztc__d{ grid-column: 1 / -1; font: 300 13.5px/1.45 Inter, sans-serif; color: rgba(241,235,225,.7); margin: 4px 0 0; }
+.ztc__grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ztc__card{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; padding: 14px 14px 12px; border-radius: 12px; color: var(--mz-ink); cursor:pointer;
+  background: var(--mz-glass); border: 1px solid rgba(212,175,120,.22); transition: border-color .2s, background .2s, transform .2s; font: inherit; }
+.ztc__card:hover, .ztc__card:focus-visible, .ztc__card[aria-expanded="true"]{ border-color: rgba(230,207,159,.7); background: rgba(16,24,40,.82); outline:none; }
+.ztc__card:hover{ transform: translateY(-2px); }
+.ztc__y{ font: 600 12px/1 "IBM Plex Mono", monospace; letter-spacing:.06em; color:#0b0c10; background: var(--mz-gold); border-radius: 999px; padding: 5px 9px; }
+.ztc__t{ font: 400 14.5px/1.45 Inter, sans-serif; color: var(--mz-ink); }
+.ztc__chip{ font: 500 9px/1 "IBM Plex Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color: var(--mz-gold-2); border:1px solid rgba(212,175,120,.4); border-radius:999px; padding: 5px 8px; }
+.ztc__chip[data-c="cnf"], .ztc__chip[data-c="hyp"], .ztc__chip[data-c="off"]{ color:#e6b27a; border-color: rgba(230,178,122,.55); }
+.ztc__chip[data-c="ill"]{ color:#9fc3e6; border-color: rgba(159,195,230,.5); }
+.ztc__ref{ font: 400 10.5px/1.4 "IBM Plex Mono", monospace; color: rgba(241,235,225,.5); max-height:0; overflow:hidden; opacity:0; transition: max-height .2s, opacity .2s; }
+.ztc__card[aria-expanded="true"] .ztc__ref, .ztc__card:focus-visible .ztc__ref{ max-height: 4em; opacity:1; }
+@media (max-width: 600px){ .ztc__grid{ grid-template-columns: 1fr 1fr; gap:8px; } .ztc__card{ padding: 11px 10px 10px; } .ztc__t{ font-size: 13px; } .ztc__y{ font-size:11px; } }
+@media (max-width: 380px){ .ztc__grid{ grid-template-columns: 1fr; } }
+/* ORDEN 039 — mobile GPU budget: no live backdrop blur on small screens (solid dark glass instead); pulses only on the active plate */
+@media (max-width: 899px){
+  .muse__intro, .muse__box, .zs-glass.muse__intro, .zs-glass.muse__box, .muse__rail, .ztc__card, .ztc__tab{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background: rgba(9,13,22,.92); }
+}
+.muse--sticky .muse__plate:not(.is-active) .muse__hot::before{ animation: none; }

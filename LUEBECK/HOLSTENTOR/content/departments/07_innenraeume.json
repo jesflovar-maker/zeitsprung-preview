@@ -1,0 +1,343 @@
+{
+ "id": "innenraeume",
+ "order": 7,
+ "visible": true,
+ "kind": "muse",
+ "anchor": "innenraeume",
+ "nav": {
+  "de": "Innenräume",
+  "en": "Interiors",
+  "es": "Interiores"
+ },
+ "eyebrow": {
+  "de": "Innenräume",
+  "en": "Interiors",
+  "es": "Interiores"
+ },
+ "title": {
+  "de": "Im Inneren des Tors",
+  "en": "Inside the gate",
+  "es": "Dentro de la puerta"
+ },
+ "text": {
+  "de": "Vier interpretative Rekonstruktionen. Fotografien von heute stehen in den Quellen.",
+  "en": "Four interpretive reconstructions. Present-day photographs are listed in the sources.",
+  "es": "Cuatro reconstrucciones interpretativas. Las fotografías actuales están en las fuentes."
+ },
+ "plates": [
+  {
+   "img": "../assets/holstentor/innenraeume/HOL_INNENRAUME_01_WENDELTREPPE.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Wendeltreppe",
+    "en": "Spiral stair",
+    "es": "Escalera de caracol"
+   },
+   "text": {
+    "de": "Schmale Treppen führen heute in den Türmen nach oben. Wie Treppen und Wege ursprünglich verliefen, ist offen.",
+    "en": "Narrow stairs lead up in the towers today. How stairs and routes originally ran is unresolved.",
+    "es": "Hoy suben escaleras estrechas por las torres. Cómo eran originalmente escaleras y recorridos no está resuelto."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0066",
+   "hotspots": [
+    {
+     "x": 0.45,
+     "y": 0.82,
+     "t": {
+      "de": "Stufen",
+      "en": "Steps",
+      "es": "Peldaños"
+     },
+     "d": {
+      "de": "Der ursprüngliche Treppenverlauf ist offen (CLM-0066).",
+      "en": "The original course of the stairs is unresolved (CLM-0066).",
+      "es": "El trazado original de la escalera no está resuelto (CLM-0066)."
+     }
+    },
+    {
+     "x": 0.47,
+     "y": 0.33,
+     "t": {
+      "de": "Lichtöffnung",
+      "en": "Window",
+      "es": "Vano"
+     },
+     "d": {
+      "de": "Form und Lage frei gestaltet.",
+      "en": "Form and position freely designed.",
+      "es": "Forma y posición libres."
+     }
+    },
+    {
+     "x": 0.16,
+     "y": 0.63,
+     "t": {
+      "de": "Handlauf",
+      "en": "Handrail",
+      "es": "Pasamanos"
+     },
+     "d": {
+      "de": "Frei gestaltetes Detail.",
+      "en": "Freely designed detail.",
+      "es": "Detalle libre."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "REKONSTRUKTION",
+    "en": "RECONSTRUCTION",
+    "es": "RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/innenraeume/HOL_INNENRAUME_02_GANG.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Gang",
+    "en": "Passage",
+    "es": "Pasillo"
+   },
+   "text": {
+    "de": "Ein gewölbter Gang als freie Interpretation. Ein so langer Flur ist am Holstentor nicht belegt.",
+    "en": "A vaulted passage as a free interpretation. Such a long corridor is not documented at the Holstentor.",
+    "es": "Un pasillo abovedado como interpretación libre. Un corredor tan largo no está documentado en el Holstentor."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    }
+   ],
+   "ref": "CLM-0066",
+   "hotspots": [
+    {
+     "x": 0.5,
+     "y": 0.13,
+     "t": {
+      "de": "Gewölbe",
+      "en": "Vault",
+      "es": "Bóveda"
+     },
+     "d": {
+      "de": "Freie Interpretation.",
+      "en": "Free interpretation.",
+      "es": "Interpretación libre."
+     }
+    },
+    {
+     "x": 0.12,
+     "y": 0.22,
+     "t": {
+      "de": "Laterne",
+      "en": "Lantern",
+      "es": "Farol"
+     },
+     "d": {
+      "de": "Licht frei gestaltet.",
+      "en": "Light freely designed.",
+      "es": "Luz libre."
+     }
+    },
+    {
+     "x": 0.52,
+     "y": 0.72,
+     "t": {
+      "de": "Langer Gang",
+      "en": "Long passage",
+      "es": "Pasillo largo"
+     },
+     "d": {
+      "de": "Ein so langer Gang ist am Holstentor nicht belegt.",
+      "en": "Such a long passage is not documented at the Holstentor.",
+      "es": "Un pasillo así no está documentado en el Holstentor."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "REKONSTRUKTION",
+    "en": "RECONSTRUCTION",
+    "es": "RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/innenraeume/HOL_INNENRAUME_03_TURMKAMMER.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Turmkammer",
+    "en": "Tower chamber",
+    "es": "Cámara de la torre"
+   },
+   "text": {
+    "de": "Ein Raum im Turm mit Fensternischen. Ausstattung, Boden und Licht sind frei gestaltet.",
+    "en": "A room in the tower with window niches. Furnishing, floor and light are freely designed.",
+    "es": "Una sala en la torre con nichos de ventana. Mobiliario, suelo y luz son libres."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0066",
+   "hotspots": [
+    {
+     "x": 0.2,
+     "y": 0.52,
+     "t": {
+      "de": "Fensternische",
+      "en": "Window niche",
+      "es": "Nicho de ventana"
+     },
+     "d": {
+      "de": "Nischen in der Turmmauer; Gestaltung frei.",
+      "en": "Niches in the tower wall; design free.",
+      "es": "Nichos en el muro de la torre; diseño libre."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.12,
+     "t": {
+      "de": "Balkendecke",
+      "en": "Beamed ceiling",
+      "es": "Techo de vigas"
+     },
+     "d": {
+      "de": "Konstruktion interpretiert.",
+      "en": "Structure interpreted.",
+      "es": "Estructura interpretada."
+     }
+    },
+    {
+     "x": 0.62,
+     "y": 0.86,
+     "t": {
+      "de": "Boden",
+      "en": "Floor",
+      "es": "Suelo"
+     },
+     "d": {
+      "de": "Boden und Licht frei gestaltet.",
+      "en": "Floor and light freely designed.",
+      "es": "Suelo y luz libres."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "REKONSTRUKTION",
+    "en": "RECONSTRUCTION",
+    "es": "RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/innenraeume/HOL_INNENRAUME_04_DACHSTUHL.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Dachstuhl",
+    "en": "Roof structure",
+    "es": "Armadura de cubierta"
+   },
+   "text": {
+    "de": "Das Turmholz wurde ab 1473 (Süden) und 1477 (Norden) gefällt. Die Konstruktion im Bild ist interpretiert.",
+    "en": "The tower timber was felled from 1473 (south) and 1477 (north). The structure shown is interpreted.",
+    "es": "La madera de las torres se taló desde 1473 (sur) y 1477 (norte). La estructura de la imagen es interpretada."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    }
+   ],
+   "ref": "CLM-0006",
+   "hotspots": [
+    {
+     "x": 0.72,
+     "y": 0.3,
+     "t": {
+      "de": "Sparren",
+      "en": "Rafters",
+      "es": "Pares"
+     },
+     "d": {
+      "de": "Turmholz ab 1473 (S) und 1477 (N) gefällt (CLM-0006).",
+      "en": "Tower timber felled from 1473 (S) and 1477 (N) (CLM-0006).",
+      "es": "Madera talada desde 1473 (S) y 1477 (N) (CLM-0006)."
+     }
+    },
+    {
+     "x": 0.49,
+     "y": 0.78,
+     "t": {
+      "de": "Mittelstütze",
+      "en": "King post",
+      "es": "Pendolón"
+     },
+     "d": {
+      "de": "Konstruktion im Bild interpretiert.",
+      "en": "Structure shown is interpreted.",
+      "es": "Estructura interpretada."
+     }
+    },
+    {
+     "x": 0.15,
+     "y": 0.2,
+     "t": {
+      "de": "Licht",
+      "en": "Light",
+      "es": "Luz"
+     },
+     "d": {
+      "de": "Gauben frei gestaltet.",
+      "en": "Dormers freely designed.",
+      "es": "Buhardas libres."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "REKONSTRUKTION",
+    "en": "RECONSTRUCTION",
+    "es": "RECONSTRUCCIÓN"
+   }
+  }
+ ],
+ "sticky": true
+}

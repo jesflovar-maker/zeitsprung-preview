@@ -1,0 +1,341 @@
+{
+ "id": "museum",
+ "order": 8,
+ "visible": true,
+ "kind": "muse",
+ "anchor": "museum",
+ "nav": {
+  "de": "Museum",
+  "en": "Museum",
+  "es": "Museo"
+ },
+ "eyebrow": {
+  "de": "Museum · Modell",
+  "en": "Museum · model",
+  "es": "Museo · maqueta"
+ },
+ "title": {
+  "de": "Das Tor als Modell",
+  "en": "The gate as a model",
+  "es": "La puerta como maqueta"
+ },
+ "text": {
+  "de": "Sechs Blicke auf das Tor als Museumsstück – von außen bis zum Schnitt. Keine Rundum-Animation: die Bilder sind einzelne Ansichten.",
+  "en": "Six views of the gate as a museum piece – from the outside to the section. No orbit animation: the images are separate views.",
+  "es": "Seis miradas a la puerta como pieza de museo, del exterior al corte. Sin órbita: las imágenes son vistas independientes."
+ },
+ "note": {
+  "de": "Interpretative Rekonstruktion, KI-gestützt · nicht vermessen · Innenräume, Grundriss und Gründung frei interpretiert",
+  "en": "Interpretive reconstruction, AI-assisted · not surveyed · interiors, plan and foundations freely interpreted",
+  "es": "Reconstrucción interpretativa asistida por IA · sin medición · interiores, planta y cimentación interpretados libremente"
+ },
+ "_f37_kind": "museum25d",
+ "sticky": true,
+ "fast": true,
+ "plates": [
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_FRONT_EXTERIOR.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Das Tor als Modell",
+    "en": "The gate as a model",
+    "es": "La puerta como maqueta"
+   },
+   "text": {
+    "de": "Frontale Ansicht als Museumsstück. Details vereinfacht.",
+    "en": "Frontal view as a museum piece. Details simplified.",
+    "es": "Vista frontal como pieza de museo. Detalles simplificados."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "t": {
+      "de": "Mittelgiebel",
+      "en": "Central gable",
+      "es": "Hastial central"
+     },
+     "d": {
+      "de": "Als Modell vereinfacht.",
+      "en": "Simplified as a model.",
+      "es": "Simplificado como maqueta."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.68,
+     "t": {
+      "de": "Durchfahrt",
+      "en": "Archway",
+      "es": "Paso"
+     },
+     "d": {
+      "de": "Der Torweg zwischen den Türmen.",
+      "en": "The gateway between the towers.",
+      "es": "El paso entre las torres."
+     }
+    }
+   ]
+  },
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_FRONT_STUDIO.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Dieselbe Front im Tageslicht",
+    "en": "The same front in daylight",
+    "es": "El mismo frente a la luz del día"
+   },
+   "text": {
+    "de": "Die Umgebung ist idealisiert, nicht die heutige Stadtsituation.",
+    "en": "The surroundings are idealised, not today's city setting.",
+    "es": "El entorno está idealizado; no es la situación urbana actual."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.22,
+     "y": 0.16,
+     "t": {
+      "de": "Turmhelm",
+      "en": "Spire",
+      "es": "Chapitel"
+     },
+     "d": {
+      "de": "Kegeldach des Turms als Modell.",
+      "en": "The tower's conical roof as a model.",
+      "es": "Cubierta cónica de la torre como maqueta."
+     }
+    },
+    {
+     "x": 0.25,
+     "y": 0.7,
+     "t": {
+      "de": "Sockel",
+      "en": "Plinth",
+      "es": "Zócalo"
+     },
+     "d": {
+      "de": "Umgebung idealisiert, nicht die heutige Stadt.",
+      "en": "Surroundings idealised, not today's city.",
+      "es": "Entorno idealizado, no la ciudad actual."
+     }
+    }
+   ]
+  },
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_HOLOGRAM.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Holografischer Schnitt",
+    "en": "Holographic section",
+    "es": "Corte holográfico"
+   },
+   "text": {
+    "de": "Räume, Treppen und Gründung als Lichtzeichnung – frei interpretiert, nicht nach Bauaufnahme.",
+    "en": "Rooms, stairs and foundations drawn in light – freely interpreted, not from a survey.",
+    "es": "Salas, escaleras y cimentación dibujadas con luz; interpretación libre, no levantamiento."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.25,
+     "y": 0.45,
+     "t": {
+      "de": "Geschosse",
+      "en": "Storeys",
+      "es": "Plantas"
+     },
+     "d": {
+      "de": "Räume und Treppen als Lichtzeichnung – frei interpretiert.",
+      "en": "Rooms and stairs drawn in light – freely interpreted.",
+      "es": "Salas y escaleras dibujadas en luz: interpretación libre."
+     }
+    },
+    {
+     "x": 0.25,
+     "y": 0.83,
+     "t": {
+      "de": "Gründung",
+      "en": "Foundations",
+      "es": "Cimentación"
+     },
+     "d": {
+      "de": "Pfahlrost im Schnitt – nicht nach Bauaufnahme.",
+      "en": "Pile grillage in section – not from a survey.",
+      "es": "Emparrillado en corte: no procede de un levantamiento."
+     }
+    }
+   ]
+  },
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_XRAY.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Hülle und Struktur",
+    "en": "Shell and structure",
+    "es": "Envolvente y estructura"
+   },
+   "text": {
+    "de": "Linien über der Fassade zeigen die Idee der Struktur, keine vermessene Geometrie.",
+    "en": "Lines over the façade show the idea of the structure, not surveyed geometry.",
+    "es": "Las líneas sobre la fachada muestran la idea de la estructura, no una geometría medida."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.14,
+     "y": 0.55,
+     "t": {
+      "de": "Strukturlinien",
+      "en": "Structure lines",
+      "es": "Líneas de estructura"
+     },
+     "d": {
+      "de": "Linien zeigen die Idee der Struktur, keine vermessene Geometrie.",
+      "en": "Lines show the idea of the structure, not surveyed geometry.",
+      "es": "Las líneas muestran la idea de la estructura, no una geometría medida."
+     }
+    }
+   ]
+  },
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_INTERIOR_TOP.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Grundriss als Modell",
+    "en": "Plan as a model",
+    "es": "Planta como maqueta"
+   },
+   "text": {
+    "de": "Draufsicht mit Räumen und Treppen. Die Raumaufteilung ist interpretiert, nicht nach gemessenem Plan.",
+    "en": "Plan view with rooms and stairs. The layout is interpreted, not from a measured plan.",
+    "es": "Vista en planta con salas y escaleras. La distribución es interpretada, no según un plano medido."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.5,
+     "y": 0.15,
+     "t": {
+      "de": "Turmgrundriss",
+      "en": "Tower plan",
+      "es": "Planta de la torre"
+     },
+     "d": {
+      "de": "Rundturm mit Treppe – Raumaufteilung interpretiert.",
+      "en": "Round tower with stair – layout interpreted.",
+      "es": "Torre circular con escalera: distribución interpretada."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "t": {
+      "de": "Mittelbau",
+      "en": "Central block",
+      "es": "Cuerpo central"
+     },
+     "d": {
+      "de": "Draufsicht als Modell, kein gemessener Plan.",
+      "en": "Top view as a model, not a measured plan.",
+      "es": "Vista superior como maqueta, no un plano medido."
+     }
+    }
+   ]
+  },
+  {
+   "img": "../assets/holstentor/museum/master/HOL_MUSEUM_EXPLODED.webp",
+   "w": 941,
+   "h": 1672,
+   "title": {
+    "de": "Geschosse und Gründung",
+    "en": "Floors and foundations",
+    "es": "Plantas y cimentación"
+   },
+   "text": {
+    "de": "Geschosse, Dachwerk und Pfahlrost auseinandergezogen. Zahl der Geschosse und Pfähle frei dargestellt.",
+    "en": "Floors, roof timbers and pile grillage pulled apart. Number of floors and piles freely shown.",
+    "es": "Plantas, armadura y emparrillado separados. Número de plantas y pilotes libres."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "hotspots": [
+    {
+     "x": 0.5,
+     "y": 0.27,
+     "t": {
+      "de": "Dachwerk",
+      "en": "Roof frame",
+      "es": "Armadura"
+     },
+     "d": {
+      "de": "Dachwerk auseinandergezogen dargestellt.",
+      "en": "Roof frame shown pulled apart.",
+      "es": "Armadura representada en despiece."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.88,
+     "t": {
+      "de": "Pfahlrost",
+      "en": "Pile grillage",
+      "es": "Emparrillado"
+     },
+     "d": {
+      "de": "Zahl der Pfähle frei dargestellt.",
+      "en": "Number of piles freely depicted.",
+      "es": "Número de pilotes representado libremente."
+     }
+    }
+   ]
+  }
+ ]
+}

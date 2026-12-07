@@ -1,0 +1,65 @@
+{
+ "id": "motion",
+ "order": 10,
+ "visible": false,
+ "kind": "media",
+ "anchor": "motion",
+ "hidden_reason": "ORDEN 021 retiró dron, FPV y vídeos Blender de la narrativa; preparado para que el propietario lo active (visible: true).",
+ "nav": {
+  "de": "Flug",
+  "en": "Flight",
+  "es": "Vuelo"
+ },
+ "title": {
+  "de": "In Bewegung",
+  "en": "In motion",
+  "es": "En movimiento"
+ },
+ "text": {
+  "de": "Kamerafahrten um das Arbeitsmodell · Blender",
+  "en": "Camera moves around the working model · Blender",
+  "es": "Movimientos de cámara alrededor del modelo · Blender"
+ },
+ "videos": [
+  {
+   "src": "../assets/holstentor/motion/DRON_VIRTUAL.mp4",
+   "title": {
+    "de": "Drohnenflug",
+    "en": "Drone flight",
+    "es": "Vuelo de dron"
+   },
+   "text": {
+    "de": "Spiralflug aus Südwesten · Blender",
+    "en": "Spiral descent from the south-west · Blender",
+    "es": "Descenso en espiral desde el suroeste · Blender"
+   },
+   "ev": [
+    {
+     "de": "Illustrative Visualisierung",
+     "en": "Illustrative visualisation",
+     "es": "Visualización ilustrativa"
+    }
+   ]
+  },
+  {
+   "src": "../assets/holstentor/motion/FPV_FELDSEITE.mp4",
+   "title": {
+    "de": "Anflug",
+    "en": "Approach",
+    "es": "Aproximación"
+   },
+   "text": {
+    "de": "Entlang der Achse zur Feldseite · Blender",
+    "en": "Along the axis to the Feldseite · Blender",
+    "es": "Por el eje hasta la Feldseite · Blender"
+   },
+   "ev": [
+    {
+     "de": "Illustrative Visualisierung",
+     "en": "Illustrative visualisation",
+     "es": "Visualización ilustrativa"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "_readme": "ORDEN 036-PREVIEW · Lübeck manifest for the original CORE museum 2D/2.5D engine. Six VISUAL_MASTER views as separate chapters (no simulated orbit). GLB never referenced. Previous F36-P0 views (B_MUS_*, C6/C7) stay in assets, not shown.",
+ "monument": "holstentor",
+ "sections": {},
+ "slots": [
+  {
+   "slot_id": "mus_ext",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_FRONT_EXTERIOR.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_FRONT_EXTERIOR.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  },
+  {
+   "slot_id": "mus_stu",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_FRONT_STUDIO.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_FRONT_STUDIO.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  },
+  {
+   "slot_id": "mus_holo",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_HOLOGRAM.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_HOLOGRAM.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  },
+  {
+   "slot_id": "mus_xray",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_XRAY.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_XRAY.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  },
+  {
+   "slot_id": "mus_top",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_INTERIOR_TOP.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_INTERIOR_TOP.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  },
+  {
+   "slot_id": "mus_expl",
+   "status": "READY",
+   "file_path": "museum/master/HOL_MUSEUM_EXPLODED.jpg",
+   "type": "image",
+   "preferred_fit": "contain_tall",
+   "orientation": "portrait",
+   "source": "00_INPUT/VISUAL_MASTER/07_MUSEUM/HOL_MUSEUM_EXPLODED.png",
+   "guardian": "PRELIMINAR (no independiente)"
+  }
+ ],
+ "chapter_script": [
+  {
+   "key": "v_ext",
+   "transitionIn": 0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_ext"
+   },
+   "labelKey": "lbMus_ext",
+   "subKey": "lbMus_ext",
+   "text": {
+    "primary": "mus_ext"
+   },
+   "dim": 0.5
+  },
+  {
+   "key": "v_stu",
+   "transitionIn": 1.0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_stu"
+   },
+   "labelKey": "lbMus_stu",
+   "subKey": "lbMus_stu",
+   "text": {
+    "primary": "mus_stu"
+   },
+   "dim": 0.5
+  },
+  {
+   "key": "v_holo",
+   "transitionIn": 1.0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_holo"
+   },
+   "labelKey": "lbMus_holo",
+   "subKey": "lbMus_holo",
+   "text": {
+    "primary": "mus_holo"
+   },
+   "dim": 0.5
+  },
+  {
+   "key": "v_xray",
+   "transitionIn": 1.0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_xray"
+   },
+   "labelKey": "lbMus_xray",
+   "subKey": "lbMus_xray",
+   "text": {
+    "primary": "mus_xray"
+   },
+   "dim": 0.5
+  },
+  {
+   "key": "v_top",
+   "transitionIn": 1.0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_top"
+   },
+   "labelKey": "lbMus_top",
+   "subKey": "lbMus_top",
+   "text": {
+    "primary": "mus_top"
+   },
+   "dim": 0.5
+  },
+  {
+   "key": "v_expl",
+   "transitionIn": 1.0,
+   "hold": 2.6,
+   "layer": {
+    "kind": "flat",
+    "slot": "mus_expl"
+   },
+   "labelKey": "lbMus_expl",
+   "subKey": "lbMus_expl",
+   "text": {
+    "primary": "mus_expl"
+   },
+   "dim": 0.5
+  }
+ ],
+ "labels": {
+  "lbMus_ext": {
+   "de": "MODELL",
+   "en": "MODEL",
+   "es": "MAQUETA"
+  },
+  "lbMus_stu": {
+   "de": "IM STADTRAUM",
+   "en": "IN THE CITY",
+   "es": "EN LA CIUDAD"
+  },
+  "lbMus_holo": {
+   "de": "HOLOGRAMM",
+   "en": "HOLOGRAM",
+   "es": "HOLOGRAMA"
+  },
+  "lbMus_xray": {
+   "de": "RÖNTGENBLICK",
+   "en": "X-RAY",
+   "es": "RAYOS X"
+  },
+  "lbMus_top": {
+   "de": "VON OBEN",
+   "en": "FROM ABOVE",
+   "es": "DESDE ARRIBA"
+  },
+  "lbMus_expl": {
+   "de": "ZERLEGT",
+   "en": "EXPLODED",
+   "es": "DESPIECE"
+  },
+  "museumEvidenceINTERPRETIVE": {
+   "de": "Interpretative Rekonstruktion · KI-gestützt",
+   "en": "Interpretive reconstruction · AI-assisted",
+   "es": "Reconstrucción interpretativa · asistida por IA"
+  },
+  "museumEvidenceILLUSTRATIVE": {
+   "de": "Illustrative Visualisierung",
+   "en": "Illustrative visualisation",
+   "es": "Visualización ilustrativa"
+  }
+ }
+}

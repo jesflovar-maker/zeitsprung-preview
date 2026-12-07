@@ -1,0 +1,423 @@
+{
+ "id": "handwerk",
+ "order": 9,
+ "visible": true,
+ "kind": "muse",
+ "anchor": "handwerk",
+ "nav": {
+  "de": "Handwerk",
+  "en": "Craft",
+  "es": "Oficios"
+ },
+ "eyebrow": {
+  "de": "Handwerk · Menschen · Bau",
+  "en": "Craft · people · building",
+  "es": "Oficios · personas · obra"
+ },
+ "title": {
+  "de": "Die Menschen hinter dem Tor",
+  "en": "The people behind the gate",
+  "es": "Las personas detrás de la puerta"
+ },
+ "text": {
+  "de": "Sechs Handwerke als interpretative Rekonstruktion – keine Personen vom Holstentor. Das Hausbuch-Blatt steht in den Quellen.",
+  "en": "Six crafts as interpretive reconstruction – no people from the Holstentor. The house-book page is listed in the sources.",
+  "es": "Seis oficios como reconstrucción interpretativa: no son personas del Holstentor. La hoja del Hausbuch está en las fuentes."
+ },
+ "plates": [
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_01_ZIEGEL.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Ziegel streichen",
+    "en": "Moulding bricks",
+    "es": "Moldear ladrillos"
+   },
+   "text": {
+    "de": "Lehm wird in Holzformen gestrichen. Format, Herkunft und Herstellung der Holstentor-Ziegel sind nicht überliefert.",
+    "en": "Clay is pressed into wooden moulds. Format, origin and manufacture of the Holstentor bricks are not recorded.",
+    "es": "El barro se moldea en gradillas de madera. Formato, procedencia y fabricación de los ladrillos del Holstentor no constan."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0082",
+   "hotspots": [
+    {
+     "x": 0.58,
+     "y": 0.59,
+     "t": {
+      "de": "Formling",
+      "en": "Clay piece",
+      "es": "Pieza de barro"
+     },
+     "d": {
+      "de": "Lehm wird von Hand geformt.",
+      "en": "Clay is shaped by hand.",
+      "es": "El barro se modela a mano."
+     }
+    },
+    {
+     "x": 0.88,
+     "y": 0.55,
+     "t": {
+      "de": "Werkzeug",
+      "en": "Tools",
+      "es": "Herramientas"
+     },
+     "d": {
+      "de": "Frei dargestellt.",
+      "en": "Freely shown.",
+      "es": "Representación libre."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_02_BRENNOFEN.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Im Brennofen",
+    "en": "At the kiln",
+    "es": "En el horno"
+   },
+   "text": {
+    "de": "Am Tor sind rote und schwarz glasierte Ziegel belegt; Ofen und Brand sind frei dargestellt.",
+    "en": "Red and black-glazed bricks are documented at the gate; kiln and firing are freely shown.",
+    "es": "En la puerta están documentados ladrillos rojos y vidriados negros; horno y cocción son libres."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0014 · CLM-0082",
+   "hotspots": [
+    {
+     "x": 0.62,
+     "y": 0.36,
+     "t": {
+      "de": "Brennofen",
+      "en": "Kiln",
+      "es": "Horno"
+     },
+     "d": {
+      "de": "Ofen und Brand frei dargestellt.",
+      "en": "Kiln and firing freely shown.",
+      "es": "Horno y cocción libres."
+     }
+    },
+    {
+     "x": 0.25,
+     "y": 0.72,
+     "t": {
+      "de": "Ziegel",
+      "en": "Bricks",
+      "es": "Ladrillos"
+     },
+     "d": {
+      "de": "Rote und schwarz glasierte Ziegel sind am Tor belegt (CLM-0014).",
+      "en": "Red and black-glazed bricks are documented at the gate (CLM-0014).",
+      "es": "Ladrillos rojos y vidriados negros documentados (CLM-0014)."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_03_MAUERWERK.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Mauern",
+    "en": "Bricklaying",
+    "es": "Albañilería"
+   },
+   "text": {
+    "de": "Gebaut unter Ratsbaumeister Hinrich Helmstede. Zahl der Maurer und Arbeitsweise sind nicht überliefert.",
+    "en": "Built under the city master builder Hinrich Helmstede. Number of masons and working methods are not recorded.",
+    "es": "Construida bajo el maestro de obras Hinrich Helmstede. Número de albañiles y métodos no constan."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0001 · CLM-0083",
+   "hotspots": [
+    {
+     "x": 0.45,
+     "y": 0.65,
+     "t": {
+      "de": "Kelle und Mörtel",
+      "en": "Trowel and mortar",
+      "es": "Paleta y mortero"
+     },
+     "d": {
+      "de": "Arbeitsweise nicht überliefert (CLM-0083).",
+      "en": "Working method not recorded (CLM-0083).",
+      "es": "Método de trabajo no consta (CLM-0083)."
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.88,
+     "t": {
+      "de": "Mauerverband",
+      "en": "Brick bond",
+      "es": "Aparejo"
+     },
+     "d": {
+      "de": "Ziegelformat nicht überliefert (CLM-0082).",
+      "en": "Brick format not recorded (CLM-0082).",
+      "es": "Formato del ladrillo no consta (CLM-0082)."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_04_TERRAKOTTA.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Terrakotta",
+    "en": "Terracotta",
+    "es": "Terracota"
+   },
+   "text": {
+    "de": "Zwei breite Terrakottabänder umziehen das Tor; Formen und Werkstatt im Bild sind interpretiert.",
+    "en": "Two broad terracotta bands run round the gate; moulds and workshop shown are interpreted.",
+    "es": "Dos anchas bandas de terracota rodean la puerta; moldes y taller son interpretados."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0014",
+   "hotspots": [
+    {
+     "x": 0.45,
+     "y": 0.58,
+     "t": {
+      "de": "Holzform",
+      "en": "Wooden mould",
+      "es": "Molde de madera"
+     },
+     "d": {
+      "de": "Formen interpretiert.",
+      "en": "Moulds interpreted.",
+      "es": "Moldes interpretados."
+     }
+    },
+    {
+     "x": 0.62,
+     "y": 0.82,
+     "t": {
+      "de": "Lehmkasten",
+      "en": "Clay trough",
+      "es": "Artesa de barro"
+     },
+     "d": {
+      "de": "Werkstatt frei gestaltet.",
+      "en": "Workshop freely designed.",
+      "es": "Taller libre."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_05_ZIMMERMANN.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Zimmermann",
+    "en": "Carpenter",
+    "es": "Carpintero"
+   },
+   "text": {
+    "de": "Das Holz der Turmhelme wurde ab 1473 gefällt (Dendrochronologie).",
+    "en": "The timber of the tower roofs was felled from 1473 (dendrochronology).",
+    "es": "La madera de los chapiteles se taló desde 1473 (dendrocronología)."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0006 · CLM-0083",
+   "hotspots": [
+    {
+     "x": 0.68,
+     "y": 0.6,
+     "t": {
+      "de": "Säge",
+      "en": "Saw",
+      "es": "Sierra"
+     },
+     "d": {
+      "de": "Werkzeug frei dargestellt.",
+      "en": "Tool freely shown.",
+      "es": "Herramienta libre."
+     }
+    },
+    {
+     "x": 0.8,
+     "y": 0.72,
+     "t": {
+      "de": "Balken",
+      "en": "Beam",
+      "es": "Viga"
+     },
+     "d": {
+      "de": "Holz der Turmhelme ab 1473 gefällt (CLM-0006).",
+      "en": "Timber of the tower roofs felled from 1473 (CLM-0006).",
+      "es": "Madera de los chapiteles talada desde 1473 (CLM-0006)."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  },
+  {
+   "img": "../assets/holstentor/handwerk/HOL_HANDWERK_06_DACHDECKER.webp",
+   "w": 1072,
+   "h": 1920,
+   "title": {
+    "de": "Dachdecker",
+    "en": "Roofer",
+    "es": "Tejador"
+   },
+   "text": {
+    "de": "Schiefer ist erst ab 1616 belegt; womit die Türme zur Bauzeit gedeckt waren, ist offen.",
+    "en": "Slate is only documented from 1616; what covered the towers in the building period is unresolved.",
+    "es": "La pizarra solo consta desde 1616; con qué se cubrieron las torres en la época de obra no está resuelto."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "ref": "CLM-0016",
+   "hotspots": [
+    {
+     "x": 0.85,
+     "y": 0.75,
+     "t": {
+      "de": "Schiefer",
+      "en": "Slate",
+      "es": "Pizarra"
+     },
+     "d": {
+      "de": "Erst ab 1616 belegt (CLM-0016) – hier Hypothese.",
+      "en": "Only documented from 1616 (CLM-0016) – a hypothesis here.",
+      "es": "Solo consta desde 1616 (CLM-0016): aquí, hipótesis."
+     }
+    },
+    {
+     "x": 0.86,
+     "y": 0.2,
+     "t": {
+      "de": "Dachwerk",
+      "en": "Roof timbers",
+      "es": "Armadura"
+     },
+     "d": {
+      "de": "Frei dargestellt.",
+      "en": "Freely shown.",
+      "es": "Representación libre."
+     }
+    }
+   ],
+   "eyebrow": {
+    "de": "HANDWERKE · REKONSTRUKTION",
+    "en": "CRAFTS · RECONSTRUCTION",
+    "es": "OFICIOS · RECONSTRUCCIÓN"
+   }
+  }
+ ],
+ "sticky": true
+}

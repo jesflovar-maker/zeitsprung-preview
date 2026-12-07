@@ -1,0 +1,120 @@
+{
+ "_readme": "ORDEN 036-PREVIEW · texts of the six museum views (DE/EN/ES). Interpretive reconstruction, AI-assisted, not surveyed.",
+ "monument": "holstentor",
+ "components": [
+  {
+   "id": "mus_ext",
+   "labels": {
+    "de": "Das Tor als Modell",
+    "en": "The gate as a model",
+    "es": "La puerta como maqueta"
+   },
+   "short_description": {
+    "de": "Frontale Ansicht als Museumsstück. Details vereinfacht.",
+    "en": "Frontal view as a museum piece. Details simplified.",
+    "es": "Vista frontal como pieza de museo. Detalles simplificados."
+   },
+   "extended_description": {
+    "de": "Frontale Ansicht als Museumsstück. Details vereinfacht.",
+    "en": "Frontal view as a museum piece. Details simplified.",
+    "es": "Vista frontal como pieza de museo. Detalles simplificados."
+   },
+   "evidence_status": "INTERPRETIVE"
+  },
+  {
+   "id": "mus_stu",
+   "labels": {
+    "de": "Dieselbe Front im Tageslicht",
+    "en": "The same front in daylight",
+    "es": "El mismo frente a la luz del día"
+   },
+   "short_description": {
+    "de": "Die Umgebung ist idealisiert, nicht die heutige Stadtsituation.",
+    "en": "The surroundings are idealised, not today's city setting.",
+    "es": "El entorno está idealizado; no es la situación urbana actual."
+   },
+   "extended_description": {
+    "de": "Die Umgebung ist idealisiert, nicht die heutige Stadtsituation.",
+    "en": "The surroundings are idealised, not today's city setting.",
+    "es": "El entorno está idealizado; no es la situación urbana actual."
+   },
+   "evidence_status": "INTERPRETIVE"
+  },
+  {
+   "id": "mus_holo",
+   "labels": {
+    "de": "Holografischer Schnitt",
+    "en": "Holographic section",
+    "es": "Corte holográfico"
+   },
+   "short_description": {
+    "de": "Räume, Treppen und Gründung als Lichtzeichnung – frei interpretiert, nicht nach Bauaufnahme.",
+    "en": "Rooms, stairs and foundations drawn in light – freely interpreted, not from a survey.",
+    "es": "Salas, escaleras y cimentación dibujadas con luz; interpretación libre, no levantamiento."
+   },
+   "extended_description": {
+    "de": "Räume, Treppen und Gründung als Lichtzeichnung – frei interpretiert, nicht nach Bauaufnahme.",
+    "en": "Rooms, stairs and foundations drawn in light – freely interpreted, not from a survey.",
+    "es": "Salas, escaleras y cimentación dibujadas con luz; interpretación libre, no levantamiento."
+   },
+   "evidence_status": "INTERPRETIVE"
+  },
+  {
+   "id": "mus_xray",
+   "labels": {
+    "de": "Hülle und Struktur",
+    "en": "Shell and structure",
+    "es": "Envolvente y estructura"
+   },
+   "short_description": {
+    "de": "Linien über der Fassade zeigen die Idee der Struktur, keine vermessene Geometrie.",
+    "en": "Lines over the façade show the idea of the structure, not surveyed geometry.",
+    "es": "Las líneas sobre la fachada muestran la idea de la estructura, no una geometría medida."
+   },
+   "extended_description": {
+    "de": "Linien über der Fassade zeigen die Idee der Struktur, keine vermessene Geometrie.",
+    "en": "Lines over the façade show the idea of the structure, not surveyed geometry.",
+    "es": "Las líneas sobre la fachada muestran la idea de la estructura, no una geometría medida."
+   },
+   "evidence_status": "INTERPRETIVE"
+  },
+  {
+   "id": "mus_top",
+   "labels": {
+    "de": "Grundriss als Modell",
+    "en": "Plan as a model",
+    "es": "Planta como maqueta"
+   },
+   "short_description": {
+    "de": "Draufsicht mit Räumen und Treppen. Die Raumaufteilung ist interpretiert, nicht nach gemessenem Plan.",
+    "en": "Plan view with rooms and stairs. The layout is interpreted, not from a measured plan.",
+    "es": "Vista en planta con salas y escaleras. La distribución es interpretada, no según un plano medido."
+   },
+   "extended_description": {
+    "de": "Draufsicht mit Räumen und Treppen. Die Raumaufteilung ist interpretiert, nicht nach gemessenem Plan.",
+    "en": "Plan view with rooms and stairs. The layout is interpreted, not from a measured plan.",
+    "es": "Vista en planta con salas y escaleras. La distribución es interpretada, no según un plano medido."
+   },
+   "evidence_status": "INTERPRETIVE"
+  },
+  {
+   "id": "mus_expl",
+   "labels": {
+    "de": "Geschosse und Gründung",
+    "en": "Floors and foundations",
+    "es": "Plantas y cimentación"
+   },
+   "short_description": {
+    "de": "Geschosse, Dachwerk und Pfahlrost auseinandergezogen. Zahl der Geschosse und Pfähle frei dargestellt.",
+    "en": "Floors, roof timbers and pile grillage pulled apart. Number of floors and piles freely shown.",
+    "es": "Plantas, armadura y emparrillado separados. Número de plantas y pilotes libres."
+   },
+   "extended_description": {
+    "de": "Geschosse, Dachwerk und Pfahlrost auseinandergezogen. Zahl der Geschosse und Pfähle frei dargestellt.",
+    "en": "Floors, roof timbers and pile grillage pulled apart. Number of floors and piles freely shown.",
+    "es": "Plantas, armadura y emparrillado separados. Número de plantas y pilotes libres."
+   },
+   "evidence_status": "INTERPRETIVE"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+ZEITSPRUNG vendored dependency — GSAP (3D Museum Experience, Phase 1)
+=======================================================================
+
+File:      gsap.js
+Source:    official npm package "gsap", version 3.15.0
+Origin:    https://registry.npmjs.org/gsap/-/gsap-3.15.0.tgz
+Extracted: package/dist/gsap.js (self-contained UMD build, no external
+           imports — attaches window.gsap directly).
+Loaded as: classic <script src="js/vendor/gsap/gsap.js"></script>
+           (NOT type="module" — same simple pattern as
+           js/vendor/motion/motion.js).
+Exposes:   window.gsap (gsap.to / .from / .fromTo / .timeline / etc.)
+
+Used for: 3D camera-preset transitions (js/monument-3d/camera-controller.js)
+and timeline-driven camera moves (js/monument-3d/timeline-3d.js). This is
+a SEPARATE animation concern from the existing Motion Layer V1
+(js/motion-tokens.js / window.ZSMotion), which continues to own all 2D
+DOM/scroll motion untouched. GSAP tweens for 3D camera choreography
+respect prefers-reduced-motion using the exact same detection pattern
+already established in the Motion Layer:
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+This is a one-time, offline-vendored copy. There is no live CDN
+dependency and no build step. Do not overwrite with a different version
+without updating this note.
+
+Fetched and vendored: 2026-08-23 (ZEITSPRUNG 3D MUSEUM EXPERIENCE —
+PHASE 1 task).

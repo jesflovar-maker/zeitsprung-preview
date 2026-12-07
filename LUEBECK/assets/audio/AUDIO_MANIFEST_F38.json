@@ -1,0 +1,44 @@
+{
+  "source_library": "ZEITSPRUNG global SFX (internal, ZEITSPRUNG_MASTER/03_ASSETS/AUDIO/SFX) — reused per ORDEN 038 §06; no UI reference to its origin",
+  "files": {
+    "amb_museum_loop.m4a": [
+      "ambience/exterior_city_subtle_01.wav",
+      "ambience/interior_stone_ambience_01.wav"
+    ],
+    "sfx_reveal.m4a": [
+      "transition/reveal_soft_01.wav"
+    ],
+    "sfx_whoosh.m4a": [
+      "transition/assembly_whoosh_01.wav"
+    ],
+    "sfx_tap.m4a": [
+      "stone/stone_impact_soft_01.wav"
+    ],
+    "HOL_C_CINEMATIC_TRAILER_SND.mp4 (audio track)": [
+      "ambience/construction_ambience_01.wav",
+      "ambience/exterior_city_subtle_01.wav",
+      "ambience/interior_stone_ambience_01.wav",
+      "transition/reveal_soft_01.wav",
+      "transition/assembly_whoosh_01.wav",
+      "stone/stone_impact_soft_01.wav"
+    ]
+  },
+  "trailer_sync_times_s": [
+    2.625,
+    5.6,
+    6.167,
+    8.75,
+    11.75,
+    14.958,
+    17.75,
+    20.3,
+    21.5,
+    24.875,
+    26.875,
+    28.458,
+    30.875,
+    34.042
+  ],
+  "licence_note": "No explicit licence document found in the source library; registry classifies them as FROZEN GLOBAL SFX of the ZEITSPRUNG platform (same owner). Rights review pending (Guardian).",
+  "declared_provenance": "Pixabay (Pixabay Content License) — declared by the owner in ORDEN 040–041; per-file references pending"
+}

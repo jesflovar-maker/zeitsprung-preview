@@ -1,0 +1,73 @@
+/* ZEITSPRUNG UNIVERSAL CORE — css/zt-monument-universal.css (F22, Lübeck 2026-12-04)
+   Additions needed to run the Steinerne-Brücke page pattern for ANY monument, using
+   only the design tokens of that pattern (--z-*, fonts). No restyling of existing classes.
+   - departments: [data-dept] sections, hidden ones stay in the DOM with [hidden]
+   - "contain" variants: material that is not 9:16 is shown whole, on the stage colour,
+     never cropped and never padded with a blurred copy (owner rule F22 §7)
+   - evidence chips / reconstruction notes (Heritage Intelligence classes)
+   - generic comparator (before/after) and timeline list for config-driven content */
+
+[data-dept][hidden]{ display:none !important; }
+
+/* stage layers: contain mode is set inline by monument-page.js (state.fit = "contain") */
+.stage__bg-layer[data-fit="contain"]{ background-color: var(--z-bg); background-repeat: no-repeat; }
+
+/* K-frames / story galleries: whole picture */
+.kf__img.kf__img--contain{ object-fit: contain; background: #0b0d10; }
+.craft__layer.craft__layer--contain{ object-fit: contain; background: #0b0d10; }
+
+/* evidence + notes inside the existing caption blocks */
+.craft__cap-ev, .zt-ev{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--z-gold); margin: 0 0 8px; }
+.craft__cap-note, .kf__cap-note, .zt-note{ font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; line-height: 1.45; color: var(--z-warn); margin: 8px 0 0; }
+.craft__cap-ref{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--z-ink-faint); margin: 8px 0 0; }
+.stage__ev{ display:block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--z-gold); margin-top: 10px; }
+.stage__ref{ display:block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: var(--z-ink-faint); margin-top: 4px; }
+.fact-card__ref{ display:block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; color: var(--z-ink-faint); margin-top: 6px; }
+
+/* department heading (reuses the .craft__inner rhythm) */
+.zt-dept{ position: relative; padding: clamp(72px, 12vh, 140px) 0 clamp(40px, 8vh, 90px); }
+.zt-dept__inner{ max-width: 760px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 28px); text-align: center; }
+.zt-dept__eyebrow{ font-family: var(--font-mono); font-size: 11px; letter-spacing: .26em; color: var(--z-gold); margin: 0 0 14px; text-transform: uppercase; }
+.zt-dept__title{ font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif); font-weight: 300; font-size: clamp(30px, 6vw, 52px); line-height: 1.08; margin: 0 0 14px; color: var(--z-ink); }
+.zt-dept__text{ font-size: clamp(14px, 3.6vw, 16px); line-height: 1.6; color: var(--z-ink-dim); margin: 0 auto; max-width: 560px; }
+
+/* comparator — before/after, scroll-driven divider + draggable knob (F20 behaviour kept) */
+.zt-cmp{ position: relative; margin: 34px auto 0; height: min(78svh, 860px); aspect-ratio: 9 / 16; max-width: calc(100vw - 32px); border: 1px solid var(--z-line); background: #0b0d10; overflow: hidden; touch-action: pan-y; user-select: none; }
+.zt-cmp img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.zt-cmp__after{ clip-path: inset(0 0 0 var(--cut, 50%)); }
+.zt-cmp__bar{ position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 1px; background: var(--z-gold); }
+.zt-cmp__knob{ position: absolute; top: 50%; left: var(--cut, 50%); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1px solid var(--z-gold); background: rgba(8,9,11,.72); color: var(--z-gold); display: grid; place-items: center; font: 600 13px var(--font-mono); cursor: ew-resize; }
+.zt-cmp__lab{ position: absolute; top: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--z-ink); background: rgba(8,9,11,.6); padding: 4px 8px; }
+.zt-cmp__lab--a{ left: 14px; } .zt-cmp__lab--b{ right: 14px; }
+.zt-cmp-meta{ max-width: 560px; margin: 16px auto 0; padding: 0 clamp(18px, 5vw, 28px); text-align: center; }
+
+/* 3D + film blocks inside departments */
+.zt-videos{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 980px; margin: 30px auto 0; padding: 0 clamp(18px, 5vw, 28px); }
+.zt-video{ margin: 0; }
+.zt-video video{ display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #0b0d10; border: 1px solid var(--z-line); }
+.zt-video figcaption{ margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--z-ink-dim); }
+.zt-video figcaption b{ display: block; color: var(--z-ink); font-weight: 600; font-size: 15px; }
+.threed-chapter .zt-note{ text-align: center; }
+
+/* timeline list */
+.zt-tl{ list-style: none; max-width: 760px; margin: 34px auto 0; padding: 0 clamp(18px, 5vw, 28px); }
+.zt-tl__item{ display: grid; grid-template-columns: minmax(96px, 128px) 1fr; gap: 6px 22px; padding: 18px 0; border-top: 1px solid var(--z-line); }
+.zt-tl__y{ font-family: var(--font-mono); font-size: 14px; letter-spacing: .06em; color: var(--z-gold); }
+.zt-tl__t{ font-size: 15.5px; line-height: 1.55; color: var(--z-ink); margin: 0; }
+.zt-tl__meta{ grid-column: 2; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--z-ink-faint); }
+.zt-tl__chip[data-c="cnf"], .zt-tl__chip[data-c="hyp"], .zt-tl__chip[data-c="off"]{ color: var(--z-warn); }
+@media (max-width: 560px){ .zt-tl__item{ grid-template-columns: 1fr; } .zt-tl__meta{ grid-column: 1; } }
+
+/* heritage intelligence summary above #quellen */
+.zt-hi{ max-width: 760px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 28px) 10px; }
+.zt-hi__stats{ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 26px 0 18px; }
+.zt-hi__stat{ border: 1px solid var(--z-line); padding: 14px 16px; }
+.zt-hi__stat b{ display: block; font-family: var(--font-mono); font-size: 22px; color: var(--z-ink); }
+.zt-hi__stat span{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--z-ink-faint); text-transform: uppercase; }
+.zt-hi__legend{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.zt-hi__legend li{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; border: 1px solid var(--z-line); padding: 5px 9px; color: var(--z-ink-dim); }
+
+/* navbar department links: scroll horizontally when many departments */
+.navbar__links{ overflow-x: auto; scrollbar-width: none; }
+.navbar__links::-webkit-scrollbar{ display: none; }
+.navbar__links button{ white-space: nowrap; }

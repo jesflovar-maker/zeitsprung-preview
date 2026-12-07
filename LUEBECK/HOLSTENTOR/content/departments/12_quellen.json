@@ -1,0 +1,449 @@
+{
+ "id": "quellen",
+ "order": 12,
+ "visible": true,
+ "kind": "sources",
+ "anchor": "quellen",
+ "nav": {
+  "de": "Quellen",
+  "en": "Sources",
+  "es": "Fuentes"
+ },
+ "stats": {
+  "sources_registered": 45,
+  "sources_public": 26,
+  "claims": 87,
+  "conflicts_open": 9
+ },
+ "evidence_legend": [
+  {
+   "c": "doc",
+   "t": {
+    "de": "Historisch belegt",
+    "en": "Historically documented",
+    "es": "Documentado"
+   }
+  },
+  {
+   "c": "rec",
+   "t": {
+    "de": "Rekonstruktion nach Quellen",
+    "en": "Reconstruction from sources",
+    "es": "Reconstrucción según fuentes"
+   }
+  },
+  {
+   "c": "ill",
+   "t": {
+    "de": "Illustrative Visualisierung",
+    "en": "Illustrative visualisation",
+    "es": "Visualización ilustrativa"
+   }
+  },
+  {
+   "c": "ki",
+   "t": {
+    "de": "KI-Interpretation · kein Beleg",
+    "en": "AI interpretation · not evidence",
+    "es": "Interpretación IA · no evidencia"
+   }
+  },
+  {
+   "c": "hyp",
+   "t": {
+    "de": "Hypothese",
+    "en": "Hypothesis",
+    "es": "Hipótesis"
+   }
+  },
+  {
+   "c": "off",
+   "t": {
+    "de": "Offen",
+    "en": "Unresolved",
+    "es": "No resuelto"
+   }
+  },
+  {
+   "c": "cnf",
+   "t": {
+    "de": "Quellen widersprechen sich",
+    "en": "Sources conflict",
+    "es": "Conflicto de fuentes"
+   }
+  }
+ ],
+ "note": {
+  "de": "Heritage Intelligence: jede Aussage hat eine CLM-Nummer, jeder Widerspruch eine CNF-Nummer. Bilder und Filme sind gekennzeichnet: Originalfoto, Illustration oder KI-gestützte Rekonstruktion. Museografischer Prototyp in Evaluierung – keine abschließend zertifizierte Darstellung.",
+  "en": "Heritage Intelligence: every statement has a CLM number, every conflict a CNF number. Images and films are labelled: original photo, illustration or AI-assisted reconstruction. Museographic prototype under evaluation – not a finally certified presentation.",
+  "es": "Heritage Intelligence: cada afirmación tiene un número CLM y cada contradicción un número CNF. Imágenes y películas están identificadas: foto original, ilustración o reconstrucción asistida por IA. Prototipo museográfico en evaluación – no es una presentación certificada definitivamente."
+ },
+ "credits": [
+  {
+   "t": {
+    "de": "Bildnachweis VISUAL MASTER 07.12.2026 (Index-Loop, Vergleich, Fundamente, Innenräume, Museum, Handwerk): KI-gestützte interpretative Rekonstruktionen, Material des Eigentümers. Status: vorläufig, nicht unabhängig geprüft.",
+    "en": "Image credits VISUAL MASTER 07.12.2026 (Index loop, comparison, foundations, interiors, museum, crafts): AI-assisted interpretive reconstructions, owner's material. Status: preliminary, not independently reviewed.",
+    "es": "Créditos VISUAL MASTER 07.12.2026 (bucle Index, comparación, cimientos, interiores, museo, oficios): reconstrucciones interpretativas asistidas por IA, material del propietario. Estado: preliminar, sin revisión independiente."
+   }
+  },
+  {
+   "t": {
+    "de": "K-Frames und Filme A · B · C: interpretative Rekonstruktion, KI-gestützt; vom Eigentümer visuell freigegeben, historische Prüfung ausstehend.",
+    "en": "K-frames and films A · B · C: interpretive reconstruction, AI-assisted; visually approved by the owner, historical review pending.",
+    "es": "K-frames y películas A · B · C: reconstrucción interpretativa asistida por IA; aprobación visual del propietario, revisión histórica pendiente."
+   }
+  },
+  {
+   "t": {
+    "de": "Fotografien: Christian Wolf (CC BY-SA 3.0 DE), Arne List (CC BY-SA 3.0), Asio otus (CC BY-SA 3.0), Roland.h.bueb (CC BY 3.0), Anaconda74 (CC0), Library of Congress (gemeinfrei), Hausbuch Mendel, Stadtbibliothek Nürnberg (gemeinfrei).",
+    "en": "Photographs: Christian Wolf (CC BY-SA 3.0 DE), Arne List (CC BY-SA 3.0), Asio otus (CC BY-SA 3.0), Roland.h.bueb (CC BY 3.0), Anaconda74 (CC0), Library of Congress (public domain), Mendel Hausbuch, Stadtbibliothek Nürnberg (public domain).",
+    "es": "Fotografías: Christian Wolf (CC BY-SA 3.0 DE), Arne List (CC BY-SA 3.0), Asio otus (CC BY-SA 3.0), Roland.h.bueb (CC BY 3.0), Anaconda74 (CC0), Library of Congress (dominio público), Hausbuch Mendel, Stadtbibliothek Nürnberg (dominio público)."
+   }
+  },
+  {
+   "t": {
+    "de": "Status: museografischer Prototyp in Evaluierung. Inhalte, Bilder und Klassifikationen sind vorläufig und nicht unabhängig zertifiziert.",
+    "en": "Status: museographic prototype under evaluation. Content, images and classifications are preliminary and not independently certified.",
+    "es": "Estado: prototipo museográfico en evaluación. Contenidos, imágenes y clasificaciones son provisionales y no están certificados de forma independiente."
+   }
+  },
+  {
+   "t": {
+    "de": "CORRECTION_REQUIRED · Inschrift: Die KI-Bilder der heutigen Ansicht zeigen die Feldseiten-Inschrift CONCORDIA DOMI FORIS PAX; Ort und Wortlaut der Inschriften sind in diesen Bildern nicht verbindlich (CLM-0032 · CLM-0033). Korrektur ausstehend.",
+    "en": "CORRECTION_REQUIRED · Inscription: the AI images of today's view show the Feldseite inscription CONCORDIA DOMI FORIS PAX; position and wording of the inscriptions in these images are not authoritative (CLM-0032 · CLM-0033). Correction pending.",
+    "es": "CORRECTION_REQUIRED · Inscripción: las imágenes IA de la vista actual muestran la inscripción de la Feldseite CONCORDIA DOMI FORIS PAX; la posición y el texto de las inscripciones en estas imágenes no son vinculantes (CLM-0032 · CLM-0033). Corrección pendiente."
+   }
+  },
+  {
+   "t": {
+    "de": "Ton: Soundeffekte und Atmosphären – angegebene Herkunft Pixabay (Pixabay Content License); Einzelnachweise je Datei werden ergänzt, sobald verfügbar. Bearbeitet (Pegel, Blenden).",
+    "en": "Sound: sound effects and ambiences – declared origin Pixabay (Pixabay Content License); per-file references will be added when available. Edited (levels, fades).",
+    "es": "Sonido: efectos y ambientes – procedencia declarada Pixabay (Pixabay Content License); las referencias individuales por archivo se añadirán cuando estén disponibles. Editados (niveles, fundidos)."
+   }
+  }
+ ],
+ "image_credits": [
+  {
+   "img": "../assets/holstentor/architektur/doc_west.jpg",
+   "title": {
+    "de": "Die Feldseite",
+    "en": "The Feldseite",
+    "es": "La Feldseite"
+   },
+   "text": {
+    "de": "Seit 1871: CONCORDIA DOMI FORIS PAX – Eintracht im Innern, Friede draußen. Foto 2015.",
+    "en": "Since 1871: CONCORDIA DOMI FORIS PAX – concord within, peace without. Photograph 2015.",
+    "es": "Desde 1871: CONCORDIA DOMI FORIS PAX, concordia dentro, paz fuera. Foto de 2015."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0032 · Foto: Christian Wolf · CC BY-SA 3.0 DE",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/intro/cmp_heute_stadtseite_2015.jpg",
+   "title": {
+    "de": "Die Stadtseite",
+    "en": "The Stadtseite",
+    "es": "La Stadtseite"
+   },
+   "text": {
+    "de": "1477 · S.P.Q.L. · 1871 – Senat und Volk von Lübeck; das Museum datiert die Vollendung auf 1478. Foto 2015.",
+    "en": "1477 · S.P.Q.L. · 1871 – Senate and People of Lübeck; the museum dates completion to 1478. Photograph 2015.",
+    "es": "1477 · S.P.Q.L. · 1871: Senado y Pueblo de Lübeck; el museo fecha la terminación en 1478. Foto de 2015."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "ref": "CLM-0033 · CLM-0005 · Foto: Christian Wolf · CC BY-SA 3.0 DE",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/architektur/doc_south.jpg",
+   "title": {
+    "de": "Der Südturm",
+    "en": "The south tower",
+    "es": "La torre sur"
+   },
+   "text": {
+    "de": "Der Südturm von der Seite – Originalfoto 2013.",
+    "en": "The south tower from the side – original photograph 2013.",
+    "es": "La torre sur de lado: fotografía original de 2013."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "Foto: Anaconda74 · CC0",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/architektur/doc_aerial.jpg",
+   "title": {
+    "de": "Von St. Petri",
+    "en": "From St. Petri",
+    "es": "Desde St. Petri"
+   },
+   "text": {
+    "de": "Zwei Kegeldächer und der Mittelbau im Stadtgefüge, vom Turm von St. Petri gesehen; Schiefer ist ab 1616 belegt – Originalfoto 2015.",
+    "en": "Two conical roofs and the central block within the city, seen from the tower of St. Petri; slate is documented from 1616 – original photograph 2015.",
+    "es": "Dos cubiertas cónicas y el cuerpo central en la ciudad, vistos desde la torre de St. Petri; la pizarra está documentada desde 1616. Foto original de 2015."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "CLM-0016 · Foto: Christian Wolf · CC BY-SA 3.0 DE",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/fundamente/doc_lean.jpg",
+   "title": {
+    "de": "Die Schieflage heute",
+    "en": "The lean today",
+    "es": "La inclinación hoy"
+   },
+   "text": {
+    "de": "Die Neigung ist mit bloßem Auge sichtbar – Originalfoto 2013.",
+    "en": "The lean is visible to the naked eye – original photograph 2013.",
+    "es": "La inclinación se ve a simple vista: fotografía original de 2013."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "Foto: Roland.h.bueb · CC BY 3.0",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/innenraeume/doc_stair.jpg",
+   "title": {
+    "de": "Die Treppe heute",
+    "en": "The stairway today",
+    "es": "La escalera hoy"
+   },
+   "text": {
+    "de": "Schmale Stufen im Turm – Originalfoto 2008.",
+    "en": "Narrow steps in the tower – original photograph 2008.",
+    "es": "Escalones estrechos en la torre: fotografía original de 2008."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "Foto: Arne List · CC BY-SA 3.0",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/innenraeume/doc_gunroom.jpg",
+   "title": {
+    "de": "Die Geschützkammer heute",
+    "en": "The gun chamber today",
+    "es": "La cámara de artillería hoy"
+   },
+   "text": {
+    "de": "Ein Raum der Ausstellung im Tor – Originalfoto 2025.",
+    "en": "A room of the exhibition inside the gate – original photograph 2025.",
+    "es": "Una sala de la exposición en la puerta: fotografía original de 2025."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "Foto: Asio otus · CC BY-SA 3.0",
+   "group": "bild"
+  },
+  {
+   "img": "../assets/holstentor/gestern-heute/cmp_archiv_um1900.jpg",
+   "title": {
+    "de": "UM 1890–1905 · Zwei Fotografien",
+    "en": "C. 1890–1905 · Two photographs",
+    "es": "HACIA 1890–1905 · Dos fotografías"
+   },
+   "text": {
+    "de": "Links: Photochrom, um 1890–1905, Library of Congress, gemeinfrei · rechts: Foto Christian Wolf 2015, CC BY-SA 3.0 DE. Zwei echte Aufnahmen; Blickwinkel angenähert, nicht deckungsgleich.",
+    "en": "Left: Photochrom, c. 1890–1905, Library of Congress, public domain · right: photograph Christian Wolf 2015, CC BY-SA 3.0 DE. Two real photographs; viewpoints close, not identical.",
+    "es": "Izquierda: fotocromo, hacia 1890–1905, Library of Congress, dominio público · derecha: foto Christian Wolf 2015, CC BY-SA 3.0 DE. Dos fotos reales; puntos de vista próximos, no idénticos."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "Photochrom, um 1890–1905 · Library of Congress · gemeinfrei",
+   "group": "bild"
+  }
+ ],
+ "craft_credits": [
+  {
+   "img": "../assets/holstentor/handwerk/doc_mason.jpg",
+   "title": {
+    "de": "Ein Maurer, 1428",
+    "en": "A mason, 1428",
+    "es": "Un albañil, 1428"
+   },
+   "text": {
+    "de": "Das Nürnberger Hausbuch zeigt den Maurer Werndlein – ein Zeitgenosse, kein Arbeiter am Holstentor.",
+    "en": "The Nuremberg house book shows the mason Werndlein – a contemporary, not a Holstentor worker.",
+    "es": "El Hausbuch de Núremberg muestra al albañil Werndlein: un contemporáneo, no un obrero del Holstentor."
+   },
+   "ev": [
+    {
+     "de": "Originalfoto",
+     "en": "Original photograph",
+     "es": "Fotografía original"
+    }
+   ],
+   "ref": "CLM-0074 · Mendel I fol. 49v · gemeinfrei",
+   "group": "hand"
+  }
+ ],
+ "groups": {
+  "architektur": {
+   "ids": [
+    "SRC-0002",
+    "SRC-0045"
+   ],
+   "t": {
+    "de": "Architektur",
+    "en": "Architecture",
+    "es": "Arquitectura"
+   },
+   "p": {
+    "de": "Bauforschung, Instandsetzung, Material.",
+    "en": "Building research, repair, material.",
+    "es": "Investigación constructiva, restauración, material."
+   }
+  },
+  "historisch": {
+   "ids": [
+    "SRC-0005",
+    "SRC-0010",
+    "SRC-0023"
+   ],
+   "open": true,
+   "t": {
+    "de": "Historische Quellen",
+    "en": "Historical sources",
+    "es": "Fuentes históricas"
+   },
+   "p": {
+    "de": "Chronik, Restaurierung, offene Widersprüche.",
+    "en": "Chronicle, restoration, open conflicts.",
+    "es": "Crónica, restauración, contradicciones abiertas."
+   }
+  },
+  "bild": {
+   "credits": "image_credits",
+   "t": {
+    "de": "Bildnachweise",
+    "en": "Image credits",
+    "es": "Créditos de imagen"
+   },
+   "p": {
+    "de": "Originalfotografien mit Urheber und Lizenz.",
+    "en": "Original photographs with author and licence.",
+    "es": "Fotografías originales con autor y licencia."
+   }
+  },
+  "handwerk": {
+   "ids": [
+    "SRC-0028",
+    "SRC-0029",
+    "SRC-0030",
+    "SRC-0031",
+    "SRC-0032",
+    "SRC-0033",
+    "SRC-0034",
+    "SRC-0035",
+    "SRC-0036",
+    "SRC-0037",
+    "SRC-0038",
+    "SRC-0039",
+    "SRC-0040",
+    "SRC-0041",
+    "SRC-0042",
+    "SRC-0043",
+    "SRC-0044"
+   ],
+   "credits": "craft_credits",
+   "t": {
+    "de": "Handwerk",
+    "en": "Crafts",
+    "es": "Oficios"
+   },
+   "p": {
+    "de": "Zeitgenössische Bilder von Bauleuten (15. Jh.).",
+    "en": "Contemporary images of builders (15th c.).",
+    "es": "Imágenes contemporáneas de constructores (s. XV)."
+   }
+  },
+  "digital": {
+   "digital": true,
+   "t": {
+    "de": "Digitale Rekonstruktion",
+    "en": "Digital reconstruction",
+    "es": "Reconstrucción digital"
+   },
+   "p": {
+    "de": "K-Frames, Filme und VISUAL MASTER – KI-gestützt, gekennzeichnet.",
+    "en": "K-frames, films and VISUAL MASTER – AI-assisted, labelled.",
+    "es": "K-frames, películas y VISUAL MASTER: asistidos por IA, señalados."
+   }
+  },
+  "institutionen": {
+   "ids": [
+    "SRC-0001",
+    "SRC-0003",
+    "SRC-0004",
+    "SRC-0024"
+   ],
+   "t": {
+    "de": "Institutionen",
+    "en": "Institutions",
+    "es": "Instituciones"
+   },
+   "p": {
+    "de": "Museum, Archiv und Denkmalpflege.",
+    "en": "Museum, archive and heritage office.",
+    "es": "Museo, archivo y patrimonio."
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "intro",
+ "order": 1,
+ "visible": true,
+ "kind": "stage",
+ "anchor": "stage",
+ "nav": {
+  "de": "Monument",
+  "en": "Monument",
+  "es": "Monumento"
+ },
+ "intro": {
+  "eyebrow": "ZEITSPRUNG",
+  "title": {
+   "de": "HOLSTENTOR",
+   "en": "HOLSTENTOR",
+   "es": "HOLSTENTOR"
+  },
+  "city": {
+   "de": "LÜBECK",
+   "en": "LÜBECK",
+   "es": "LÜBECK"
+  },
+  "range": {
+   "de": "1464 → HEUTE",
+   "en": "1464 → TODAY",
+   "es": "1464 → HOY"
+  },
+  "hint": {
+   "de": "Ein Tor zwischen Stadt und Welt",
+   "en": "A gate between city and world",
+   "es": "Una puerta entre la ciudad y el mundo"
+  },
+  "poster": "../assets/holstentor/kframes/KF14.webp",
+  "video": null,
+  "skipGate": true,
+  "cover": {
+   "video": "../assets/holstentor/index/HOL_INDEX_LOOP_WEB_720.mp4",
+   "poster": "../assets/holstentor/index/HOL_INDEX_POSTER_A.webp",
+   "ratio": "9 / 16"
+  }
+ },
+ "states": [
+  {
+   "img": "../assets/holstentor/index/HOL_INDEX_POSTER_A.webp",
+   "year": {
+    "de": "ZEITSPRUNG · LÜBECK",
+    "en": "ZEITSPRUNG · LÜBECK",
+    "es": "ZEITSPRUNG · LÜBECK"
+   },
+   "title": {
+    "de": "Holstentor",
+    "en": "Holstentor",
+    "es": "Holstentor"
+   },
+   "text": {
+    "de": "Monument, Hologramm, Explosionsansicht – und zurück. Ein Tor zwischen Stadt und Welt, 1464 bis heute.",
+    "en": "Monument, hologram, exploded view – and back. A gate between city and world, 1464 to today.",
+    "es": "Monumento, holograma, despiece… y vuelta. Una puerta entre la ciudad y el mundo, de 1464 a hoy."
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    }
+   ],
+   "ref": "",
+   "fit": "contain"
+  }
+ ],
+ "facts": [
+  {
+   "label": {
+    "de": "BAUZEIT",
+    "en": "BUILT",
+    "es": "CONSTRUCCIÓN"
+   },
+   "value": "1464–1478",
+   "note": {
+    "de": "Baubeginn 1464 oder 1466 umstritten",
+    "en": "start 1464 or 1466 disputed",
+    "es": "inicio 1464 o 1466 en discusión"
+   },
+   "status": "derived",
+   "ref": "CLM-0001 · CNF-0010"
+  },
+  {
+   "label": {
+    "de": "GRUNDSTEINE",
+    "en": "FOUNDATION STONES",
+    "es": "PRIMERAS PIEDRAS"
+   },
+   "value": "1469 · 1470",
+   "note": {
+    "de": "Nord- und Südturm",
+    "en": "north and south tower",
+    "es": "torres norte y sur"
+   },
+   "status": "verified",
+   "ref": "CLM-0004"
+  },
+  {
+   "label": {
+    "de": "INSCHRIFTEN",
+    "en": "INSCRIPTIONS",
+    "es": "INSCRIPCIONES"
+   },
+   "value": "1871",
+   "note": {
+    "de": "Feld- und Stadtseite",
+    "en": "Feldseite and Stadtseite",
+    "es": "Feldseite y Stadtseite"
+   },
+   "status": "verified",
+   "ref": "CLM-0032 · CLM-0033"
+  },
+  {
+   "label": {
+    "de": "MUSEUM",
+    "en": "MUSEUM",
+    "es": "MUSEO"
+   },
+   "value": "1950",
+   "note": {
+    "de": "Museum für Stadtgeschichte",
+    "en": "museum of city history",
+    "es": "museo de historia de la ciudad"
+   },
+   "status": "verified",
+   "ref": "CLM-0037"
+  }
+ ],
+ "factsSource": {
+  "de": "BELEGE — Register ZEITSPRUNG Lübeck (CLM / CNF), Museum Holstentor, Oldenburg, Eickhölter",
+  "en": "EVIDENCE — ZEITSPRUNG Lübeck register (CLM / CNF), Museum Holstentor, Oldenburg, Eickhölter",
+  "es": "EVIDENCIAS — Registro ZEITSPRUNG Lübeck (CLM / CNF), Museum Holstentor, Oldenburg, Eickhölter"
+ }
+}

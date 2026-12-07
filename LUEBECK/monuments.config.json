@@ -1,0 +1,173 @@
+{
+  "_readme": "F22 Lübeck. Structure = core/templates/monuments.config.TEMPLATE.json. A monument is activated by enabled + route. site{} holds the INDEX media of this city (hero, thesis) so index-main.js carries no city defaults. F36-P0 candidate: hero KF14, menu film C R2, Museum 2.5D on, 3D viewer off (GLB not shown). F36-P0 candidate: hero KF14, menu film C R2, Museum 2.5D on, 3D viewer off (GLB not shown). F36-P0 candidate: hero KF14, menu film C R2, Museum 2.5D on, 3D viewer off (GLB not shown). F36-P0 candidate: hero KF14, menu film C R2, Museum 2.5D on, 3D viewer off (GLB not shown). F36-PREVIEW: INDEX hero = HOL_INDEX_LOOP_MASTER (A→B→C→B→A, ambient loop, no audio).",
+  "site": {
+    "city": "Lübeck",
+    "hero": {
+      "poster": "assets/holstentor/kframes/KF14.webp",
+      "posterDesktop": "assets/holstentor/kframes/KF14.webp",
+      "video": null,
+      "frames": null
+    },
+    "thesis": [
+      {
+        "poster": "assets/holstentor/kframes/KF01.webp"
+      },
+      {
+        "poster": "assets/holstentor/kframes/KF08.webp"
+      },
+      {
+        "poster": "assets/holstentor/kframes/KF14.webp"
+      }
+    ],
+    "routeMap": {
+      "enabled": false
+    },
+    "guide": {
+      "enabled": false,
+      "name": "",
+      "avatarBase": ""
+    },
+    "audio": {
+      "enabled": true
+    },
+    "analytics": {
+      "provider": "umami",
+      "host": "https://cloud.umami.is",
+      "websiteId": "",
+      "domains": [
+        "jesflovar-maker.github.io"
+      ],
+      "enabled": true,
+      "_note": "ZT_ANALYTICS_CORE · paste the Umami Cloud website ID here to activate; empty = prepared, no data sent"
+    }
+  },
+  "monuments": [
+    {
+      "id": "holstentor",
+      "order": 1,
+      "menu_order": 1,
+      "readiness": {
+        "heute_image": "assets/holstentor/kframes/KF14.webp",
+        "card_hero_image": "assets/holstentor/kframes/KF14.webp",
+        "card_hero_status": "F36P0_PREVIEW",
+        "monument_heute_ready": true,
+        "monument_card_hero_ready": true,
+        "monument_entry_loader_ready": true,
+        "primary_start_cta_ready": true,
+        "back_to_all_monuments_ready": true,
+        "mobile_action_layout_ready": true
+      },
+      "menu_focus": "center 40%",
+      "menu_timeline": {
+        "src": "assets/holstentor/video/HOL_C_CINEMATIC_TRAILER_SND.mp4",
+        "poster": "assets/holstentor/video/seek/ch01.webp",
+        "base": "",
+        "duration_s": 37.25,
+        "burned_text": "",
+        "has_audio": true,
+        "chapters": {
+          "times": [
+            0,
+            2.625,
+            5.6,
+            6.167,
+            8.75,
+            11.75,
+            14.958,
+            17.75,
+            20.3,
+            21.5,
+            24.875,
+            26.875,
+            28.458,
+            30.875,
+            34.042
+          ],
+          "labels_module": "HOLSTENTOR/content/menu-chapters.js?v=41a",
+          "labels_key": "trailer",
+          "stills": [
+            "assets/holstentor/video/seek/ch01.webp",
+            "assets/holstentor/video/seek/ch01.webp",
+            "assets/holstentor/video/seek/ch02.webp",
+            "assets/holstentor/video/seek/ch03.webp",
+            "assets/holstentor/video/seek/ch04.webp",
+            "assets/holstentor/video/seek/ch05.webp",
+            "assets/holstentor/video/seek/ch06.webp",
+            "assets/holstentor/video/seek/ch07.webp",
+            "assets/holstentor/video/seek/ch08.webp",
+            "assets/holstentor/video/seek/ch09.webp",
+            "assets/holstentor/video/seek/ch10.webp",
+            "assets/holstentor/video/seek/ch11.webp",
+            "assets/holstentor/video/seek/ch12.webp",
+            "assets/holstentor/video/seek/ch13.webp",
+            "assets/holstentor/video/seek/ch14.webp"
+          ]
+        },
+        "start_s": 2.625
+      },
+      "name": {
+        "de": "Holstentor",
+        "en": "Holstentor",
+        "es": "Holstentor"
+      },
+      "short_name": "HOLSTENTOR",
+      "subtitle": {
+        "de": "1464 – 1478 · Lübeck",
+        "en": "1464 – 1478 · Lübeck",
+        "es": "1464 – 1478 · Lübeck"
+      },
+      "description": {
+        "de": "Das Stadttor zwischen Trave und Altstadt – Bau, Wandel und Gegenwart.",
+        "en": "The city gate between the Trave and the old town – building, change and the present.",
+        "es": "La puerta de la ciudad entre el Trave y el casco antiguo: construcción, cambios y presente."
+      },
+      "visual": "assets/holstentor/kframes/KF14.webp",
+      "poster": "assets/holstentor/kframes/KF14.webp",
+      "video": "",
+      "video_reverse": "",
+      "video_mode": "poster",
+      "video_mode_previous": "",
+      "interactive_route": {
+        "media_type": "image",
+        "trailer_src": "",
+        "poster_src": "assets/holstentor/kframes/KF14.webp",
+        "base": "",
+        "aspect_ratio": "9:16",
+        "preload": "none",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "playsinline": true
+      },
+      "background": "assets/holstentor/kframes/KF14.webp",
+      "status": "active",
+      "enabled": true,
+      "route": "HOLSTENTOR/index.html",
+      "cta": {
+        "de": "ERLEBNIS STARTEN",
+        "en": "START THE EXPERIENCE",
+        "es": "INICIAR LA EXPERIENCIA"
+      },
+      "languages": [
+        "de",
+        "en",
+        "es"
+      ],
+      "featureFlags": {
+        "_readme": "Flags reflect reality (CORE rule). ORDEN 037: synthesized ambience + subtle SFX (Web Audio, no files), muted by default; guide off.",
+        "intro": true,
+        "facts": true,
+        "historical_story": true,
+        "kframes": true,
+        "timeline": true,
+        "sources": true,
+        "museum25d": true,
+        "threeD": false,
+        "reel": true,
+        "guide": false,
+        "brueckmandl": false,
+        "audio": true
+      }
+    }
+  ]
+}

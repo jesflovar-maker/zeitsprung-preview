@@ -1,0 +1,64 @@
+{
+ "id": "gestern-heute",
+ "order": 5,
+ "visible": true,
+ "kind": "compare",
+ "anchor": "gesternheute",
+ "nav": {
+  "de": "Gestern & Heute",
+  "en": "Then & now",
+  "es": "Ayer y hoy"
+ },
+ "title": {
+  "de": "Gestern und heute",
+  "en": "Then and now",
+  "es": "Ayer y hoy"
+ },
+ "text": {
+  "de": "Die Stadtseite vor 1871 und heute – eine interpretative Rekonstruktion. Ziehen Sie den Regler. Die Fotografien stehen in den Quellen.",
+  "en": "The Stadtseite before 1871 and today – an interpretive reconstruction. Drag the handle. The photographs are listed in the sources.",
+  "es": "La Stadtseite antes de 1871 y hoy: una reconstrucción interpretativa. Arrastra el control. Las fotografías están en las fuentes."
+ },
+ "pairs": [
+  {
+   "title": {
+    "de": "Interpretative Rekonstruktion",
+    "en": "Interpretive reconstruction",
+    "es": "Reconstrucción interpretativa"
+   },
+   "before": {
+    "img": "../assets/holstentor/gestern-heute/HOL_COMPARE_01_PRE1871_MASTER.webp",
+    "label": {
+     "de": "VOR 1871",
+     "en": "BEFORE 1871",
+     "es": "ANTES DE 1871"
+    }
+   },
+   "after": {
+    "img": "../assets/holstentor/gestern-heute/HOL_COMPARE_01_HEUTE_MASTER.webp",
+    "label": {
+     "de": "HEUTE",
+     "en": "TODAY",
+     "es": "HOY"
+    }
+   },
+   "ev": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "KI-Interpretation · kein Beleg",
+     "en": "AI interpretation · not evidence",
+     "es": "Interpretación IA · no evidencia"
+    }
+   ],
+   "note": {
+    "de": "KI-gestützte Rekonstruktion, keine Fotografien. Links: vor der Restaurierung 1863–1871, ohne Inschrift (CLM-0031). Rechts: heute. Hinweis: Das rechte Bild zeigt die Feldseiten-Inschrift CONCORDIA DOMI FORIS PAX; auf der Stadtseite steht 1477 · S.P.Q.L. · 1871 (CLM-0033) – Korrektur ausstehend.",
+    "en": "AI-assisted reconstruction, not photographs. Left: before the 1863–1871 restoration, without inscription (CLM-0031). Right: today. Note: the right image shows the Feldseite inscription CONCORDIA DOMI FORIS PAX; the Stadtseite reads 1477 · S.P.Q.L. · 1871 (CLM-0033) – correction pending.",
+    "es": "Reconstrucción asistida por IA, no son fotografías. Izquierda: antes de la restauración de 1863–1871, sin inscripción (CLM-0031). Derecha: hoy. Aviso: la imagen derecha muestra la inscripción de la Feldseite CONCORDIA DOMI FORIS PAX; en la Stadtseite figura 1477 · S.P.Q.L. · 1871 (CLM-0033); corrección pendiente."
+   }
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "monument": "holstentor",
+ "asset_base": "../assets/holstentor/kframes",
+ "frames": [
+  {
+   "id": "kf01",
+   "code": "KF01",
+   "order": 1,
+   "asset": "KF01.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Der Bauplatz",
+    "en": "The building site",
+    "es": "El solar"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1464 / 1466",
+    "en": "1464 / 1466",
+    "es": "1464 / 1466"
+   },
+   "description": {
+    "de": "Johann Broling vermacht 1464 viertausend Mark für ein neues Tor. Ob der Bau 1464 oder 1466 beginnt, ist umstritten. Gelände und Arbeiter sind frei gestaltet.",
+    "en": "In 1464 Johann Broling bequeaths 4,000 marks for a new gate. Whether building began in 1464 or 1466 is disputed. Site and workers are freely designed.",
+    "es": "En 1464 Johann Broling lega 4.000 marcos para una nueva puerta. Si la obra empieza en 1464 o en 1466 está en discusión. Terreno y obreros son libres."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Quellen widersprechen sich",
+     "en": "Sources conflict",
+     "es": "Conflicto de fuentes"
+    }
+   ],
+   "source_text": "CLM-0002 · CLM-0001 · CNF-0010",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf02",
+   "code": "KF02",
+   "order": 2,
+   "asset": "KF02.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Gründung im Moor",
+    "en": "Founding on soft ground",
+    "es": "Cimentación en suelo blando"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "Datum offen",
+    "en": "Date unknown",
+    "es": "Fecha abierta"
+   },
+   "description": {
+    "de": "Die Türme stehen auf einem Holzrost über Pfählen in weichem Grund. Wann und wie gegründet wurde, ist nicht im Einzelnen überliefert.",
+    "en": "The towers stand on a timber grillage over piles in soft ground. When and how the foundations were laid is not recorded in detail.",
+    "es": "Las torres se apoyan en un emparrillado de madera sobre pilotes en suelo blando. Cuándo y cómo se cimentó no está documentado en detalle."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "source_text": "CLM-0017 · CLM-0054",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf03",
+   "code": "KF03",
+   "order": 3,
+   "asset": "KF03.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Die Grundsteine",
+    "en": "The foundation stones",
+    "es": "Las primeras piedras"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1469 · 1470",
+    "en": "1469 · 1470",
+    "es": "1469 · 1470"
+   },
+   "description": {
+    "de": "Grundsteinlegung von Nord- und Südturm. Gerüste und Arbeitsabläufe im Bild sind Interpretation.",
+    "en": "Foundation stones of the north and south towers. Scaffolds and work processes shown are interpretation.",
+    "es": "Primeras piedras de las torres norte y sur. Andamios y trabajos son interpretación."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    }
+   ],
+   "source_text": "CLM-0004",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf04",
+   "code": "KF04",
+   "order": 4,
+   "asset": "KF04.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Die Mauern wachsen",
+    "en": "The walls rise",
+    "es": "Los muros crecen"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1470er",
+    "en": "1470s",
+    "es": "década de 1470"
+   },
+   "description": {
+    "de": "Rote und schwarz glasierte Ziegel sind belegt; Baufortschritt und Lehrbogen im Bild sind Interpretation.",
+    "en": "Red and black-glazed brick is documented; the progress and the arch centring shown are interpretation.",
+    "es": "El ladrillo rojo y vidriado negro está documentado; el avance y la cimbra son interpretación."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    }
+   ],
+   "source_text": "CLM-0014",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf05",
+   "code": "KF05",
+   "order": 5,
+   "asset": "KF05.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Die Türme im Rohbau",
+    "en": "The towers in shell",
+    "es": "Las torres en obra gruesa"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1470er",
+    "en": "1470s",
+    "es": "década de 1470"
+   },
+   "description": {
+    "de": "Ein Zwischenstand ohne eigene Quelle: eine plausible Abfolge, keine dokumentierte Bauphase.",
+    "en": "An intermediate state without its own source: a plausible sequence, not a documented phase.",
+    "es": "Un estado intermedio sin fuente propia: una secuencia plausible, no una fase documentada."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    }
+   ],
+   "source_text": "—",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf06",
+   "code": "KF06",
+   "order": 6,
+   "asset": "KF06.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Das Dachwerk",
+    "en": "The roof timbers",
+    "es": "La armadura de cubierta"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "ab 1473",
+    "en": "from 1473",
+    "es": "desde 1473"
+   },
+   "description": {
+    "de": "Das Holz der Turmhelme wurde ab 1473 gefällt (Dendrochronologie). Gerüst und Kran sind Interpretation.",
+    "en": "The timber of the tower roofs was felled from 1473 (dendrochronology). Scaffold and crane are interpretation.",
+    "es": "La madera de los chapiteles se taló desde 1473 (dendrocronología). Andamio y grúa son interpretación."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Quellen widersprechen sich",
+     "en": "Sources conflict",
+     "es": "Conflicto de fuentes"
+    }
+   ],
+   "source_text": "CLM-0006 · CNF-0007",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf07",
+   "code": "KF07",
+   "order": 7,
+   "asset": "KF07.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Dächer und Giebel",
+    "en": "Roofs and gables",
+    "es": "Cubiertas y hastiales"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "bis 1477/78",
+    "en": "until 1477/78",
+    "es": "hasta 1477/78"
+   },
+   "description": {
+    "de": "Schiefer ist am Holstentor erst ab 1616 belegt. Deckung und Giebelform der Bauzeit sind hier Hypothese.",
+    "en": "Slate is only documented at the Holstentor from 1616. Roofing and gable form of the building period are hypothesis here.",
+    "es": "La pizarra solo está documentada desde 1616. Cubierta y hastial de la época de obra son hipótesis."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Hypothese",
+     "en": "Hypothesis",
+     "es": "Hipótesis"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "source_text": "CLM-0016 · CLM-0052",
+   "note": null,
+   "fit": "cover"
+  },
+  {
+   "id": "kf08",
+   "code": "KF08",
+   "order": 8,
+   "asset": "KF08.jpg",
+   "focus": {
+    "x": 50,
+    "y": 50
+   },
+   "title": {
+    "de": "Vollendet",
+    "en": "Completed",
+    "es": "Terminada"
+   },
+   "date": "",
+   "date_i18n": {
+    "de": "1477 / 1478",
+    "en": "1477 / 1478",
+    "es": "1477 / 1478"
+   },
+   "description": {
+    "de": "Die Stadtseite nennt 1477, das Museum datiert die Vollendung auf 1478. Die Erstgestalt der Feldseite ist nicht vollständig überliefert.",
+    "en": "The Stadtseite names 1477; the museum dates completion to 1478. The original form of the Feldseite is not fully recorded.",
+    "es": "La Stadtseite indica 1477; el museo fecha la terminación en 1478. La forma original de la Feldseite no está completamente documentada."
+   },
+   "evidence_labels": [
+    {
+     "de": "Interpretative Rekonstruktion · KI-gestützt",
+     "en": "Interpretive reconstruction · AI-assisted",
+     "es": "Reconstrucción interpretativa · asistida por IA"
+    },
+    {
+     "de": "Historisch belegt",
+     "en": "Historically documented",
+     "es": "Documentado"
+    },
+    {
+     "de": "Offen",
+     "en": "Unresolved",
+     "es": "No resuelto"
+    }
+   ],
+   "source_text": "CLM-0005 · CLM-0048 · CLM-0052",
+   "note": null,
+   "fit": "cover"
+  }
+ ]
+}
