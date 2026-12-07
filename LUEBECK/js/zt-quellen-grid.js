@@ -53,7 +53,7 @@ export function mountQuellenGrid(sec, d, { pick, getLang, relabelers }) {
       } else if (e.type === "img") {
         const c = e.c; const im = mk("img", "qg__thumb"); im.src = c.img; im.alt = ""; im.loading = "lazy"; li.append(im);
         body.append(mk("p", "qg__kind", u.photo), mk("p", "qg__it", c.title ? pick(c.title, l) : ""), mk("p", "qg__by", c.text ? pick(c.text, l) : ""), mk("p", "qg__by", c.ref || ""));
-      } else if (e.type === "txt") { body.append(mk("p", "qg__kind", u.recon), mk("p", "qg__by", pick(e.c.t, l)));
+      } else if (e.type === "txt") { body.append(mk("p", "qg__kind", e.c.kind ? pick(e.c.kind, l) : u.recon), mk("p", "qg__by", pick(e.c.t, l))); // ORDEN 042: optional own label (e.g. Datenschutz)
       } else { body.append(mk("p", "qg__kind", "●"), mk("p", "qg__by", pick(e.c.t, l))); }
       li.append(body); list.append(li);
     });

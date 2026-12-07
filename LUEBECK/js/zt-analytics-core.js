@@ -4,7 +4,7 @@
    no IP stored; Do-Not-Track and Global-Privacy-Control are honoured; a visitor opt-out (?zt-optout=1) is kept for the tab only.
    Never runs on local/test hosts (localhost, 127.0.0.1, *.local, file:) nor when site.analytics.websiteId is empty: in that case
    the API is a silent no-op (publication is never blocked).
-   Config: monuments.config.json → site.analytics = { provider:"umami", host, websiteId, domains[], enabled }.
+   Config: monuments.config.json → site.analytics = { provider:"umami", host, websiteId, domains[], enabled, project, city, monument, tag }.
    Events (de-duplicated per page view; time metrics sent once per section on leave/pagehide):
      qr_visit · device · language · section_view · section_time · scroll_depth · media_view (plate/keyframe/image) ·
      hotspot · keyframe (index chapters/epochs) · video_play · video_progress (25/50/75) · video_complete · share · copy_link
@@ -20,7 +20,7 @@ function send(name, data) {
   if (!ready) { if (queue.length < 100) queue.push([name, data]); return; }
   if (!window.umami || typeof window.umami.track !== "function") return;
   const k = name + JSON.stringify(data || {}); const now = Date.now(); if (k === last.k && now - last.t < 1200) return; last = { k, t: now }; // no double fires
-  try { window.umami.track(name, Object.assign({ page: page(), lang: lang() }, data || {})); } catch (e) {}
+  try { window.umami.track(name, Object.assign({ project: cfg.project || "zeitsprung", city: cfg.city || "", monument: cfg.monument || "", page: page(), lang: lang() }, data || {})); } catch (e) {}
 }
 function track(name, data, key) { if (key) { if (once.has(key)) return; once.add(key); } send(name, data); }
 window.ZTA = { track: (n, d) => track(n, d), get active() { return ready; } };
@@ -28,18 +28,26 @@ window.ZTA = { track: (n, d) => track(n, d), get active() { return ready; } };
 function disabled() {
   if (location.protocol === "file:" || LOCAL.test(location.hostname)) return "local";
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return "dnt";
-  try { if (new URLSearchParams(location.search).get("zt-optout") === "1") sessionStorage.setItem("zt:optout", "1"); if (sessionStorage.getItem("zt:optout") === "1") return "optout"; } catch (e) {}
+  try { // ORDEN 042: opt-out persists in this browser (?zt-optout=1), revoked with ?zt-optout=0; Umami's own switch is honoured too
+    const o = new URLSearchParams(location.search).get("zt-optout");
+    if (o === "1") { localStorage.setItem("zt:optout", "1"); localStorage.setItem("umami.disabled", "1"); }
+    if (o === "0") { localStorage.removeItem("zt:optout"); localStorage.removeItem("umami.disabled"); }
+    if (localStorage.getItem("zt:optout") === "1" || sessionStorage.getItem("zt:optout") === "1") return "optout";
+  } catch (e) {}
   return "";
 }
 function load(a) {
   return new Promise((res) => {
+    if (window.umami || document.querySelector("script[data-website-id]")) return res(!!window.umami || "pending"); // never inject the tracker twice
     const s = document.createElement("script"); s.defer = true; s.src = (a.host || "https://cloud.umami.is").replace(/\/$/, "") + "/script.js";
     s.dataset.websiteId = a.websiteId; s.dataset.doNotTrack = "true"; s.dataset.excludeHash = "true";
     if (a.domains && a.domains.length) s.dataset.domains = a.domains.join(",");
+    if (a.tag) s.dataset.tag = a.tag; // ORDEN 042: segments Lübeck/Holstentor from future monuments (e.g. Regensburg) in the Umami panel
     s.onload = () => res(true); s.onerror = () => res(false); document.head.append(s);
   });
 }
 
+const pendingStep = new Map();
 function wire() {
   const qs = new URLSearchParams(location.search);
   if ((qs.get("utm_source") || "").toLowerCase() === "qr" || qs.get("qr")) track("qr_visit", { campaign: qs.get("utm_campaign") || "", content: qs.get("utm_content") || "" }, "qr");
@@ -50,7 +58,7 @@ function wire() {
   // sections: first view + active (visible-tab) time, sent once per section when the visitor leaves it or the page
   const acc = new Map(); let cur = null, since = 0;
   const flush = (id) => { if (!id) return; const s = (acc.get(id) || 0) + (since ? (performance.now() - since) / 1000 : 0); acc.set(id, s); since = 0; };
-  const enter = (id) => { if (id === cur) return; flush(cur); if (cur) report(cur); cur = id; since = document.visibilityState === "visible" ? performance.now() : 0; track("section_view", { section: id }, "sv-" + id); };
+  const enter = (id) => { if (id === cur) return; flush(cur); if (cur) report(cur); cur = id; since = document.visibilityState === "visible" ? performance.now() : 0; track("section_view", { section: id }, "sv-" + id); const ps = pendingStep.get(id); if (ps) { pendingStep.delete(id); track("media_view", { section: ps.section, step: ps.idx + 1, image: ps.image }, "mv-" + ps.section + "-" + ps.idx); } };
   const reported = new Map();
   const report = (id) => { const s = Math.round(acc.get(id) || 0); const prev = reported.get(id) || 0; if (s - prev < 3) return; reported.set(id, s); send("section_time", { section: id, seconds: s, bucket: s < 10 ? "<10s" : s < 30 ? "10-30s" : s < 90 ? "30-90s" : "90s+" }); };
   const secs = () => [...document.querySelectorAll("section[id], #hauptmenu")].filter((s) => s.id);
@@ -64,7 +72,9 @@ function wire() {
   let rq = 0; addEventListener("scroll", () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; const h = document.documentElement.scrollHeight - innerHeight; if (h < 200) return; const p = scrollY / h; [25, 50, 75, 100].forEach((m) => { if (p * 100 >= m - 1) track("scroll_depth", { depth: m }, "sd-" + m); }); }); }, { passive: true });
 
   // images / keyframes shown (sticky scrollytelling steps announce themselves via "zt:step")
-  addEventListener("zt:step", (e) => { const d = e.detail || {}; track("media_view", { section: d.section, step: d.idx + 1, image: d.image }, "mv-" + d.section + "-" + d.idx); });
+  addEventListener("zt:step", (e) => { const d = e.detail || {}; const sec = d.section && document.getElementById(d.section); const r = sec && sec.isConnected ? sec.getBoundingClientRect() : null;
+    if (!r || !r.height || r.bottom <= 0 || r.top >= innerHeight) { if (d.section) pendingStep.set(d.section, d); return; } // off screen: counted when the section is reached
+    pendingStep.delete(d.section); track("media_view", { section: d.section, step: d.idx + 1, image: d.image }, "mv-" + d.section + "-" + d.idx); });
 
   // clicks: hotspots, index keyframes/epochs, language, share / copy
   document.addEventListener("click", (e) => {

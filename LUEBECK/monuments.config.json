@@ -33,12 +33,16 @@
     "analytics": {
       "provider": "umami",
       "host": "https://cloud.umami.is",
-      "websiteId": "",
+      "websiteId": "6b52d982-ac6d-4f2b-b100-afc95c535b1d",
       "domains": [
         "jesflovar-maker.github.io"
       ],
       "enabled": true,
-      "_note": "ZT_ANALYTICS_CORE · paste the Umami Cloud website ID here to activate; empty = prepared, no data sent"
+      "_note": "ZT_ANALYTICS_CORE · ORDEN 042 active. Every event carries project/city/monument; Umami data-tag = tag. For Regensburg reuse the core with its own city/monument/tag (same or separate website ID).",
+      "project": "zeitsprung",
+      "city": "luebeck",
+      "monument": "holstentor",
+      "tag": "luebeck-holstentor"
     }
   },
   "monuments": [
@@ -83,7 +87,7 @@
             30.875,
             34.042
           ],
-          "labels_module": "HOLSTENTOR/content/menu-chapters.js?v=41a",
+          "labels_module": "HOLSTENTOR/content/menu-chapters.js?v=42a",
           "labels_key": "trailer",
           "stills": [
             "assets/holstentor/video/seek/ch01.webp",

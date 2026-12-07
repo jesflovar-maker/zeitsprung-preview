@@ -132,7 +132,7 @@ function wireSoundToggle() {
   const btn = document.getElementById("navSoundToggle");
   if (!btn) return;
   applyMuteUI();
-  import("./zt-ambience.js?v=41a").then((m) => m.mountAmbience({ button: btn })).catch(() => {}); // ORDEN 037: ambience + SFX follow this toggle
+  import("./zt-ambience.js?v=42a").then((m) => m.mountAmbience({ button: btn })).catch(() => {}); // ORDEN 037: ambience + SFX follow this toggle
   btn.addEventListener("click", () => {
     ZT_AUDIO_BUS.unlock(); // real user gesture — the only sanctioned place to resume the AudioContext
     setSoundEnabled(!soundEnabled);

@@ -30,9 +30,9 @@ import { mountSources, goToSources } from "../zt-sources.js?v=20261125d";
 import { mountFilm } from "../zt-film.js?v=20261125h";
 import { openPhoto } from "../zs-media-viewer.js";
 import { activate } from "../video-playback.js";
-import { mountMuse } from "./zt-muse.js?v=41a";
-import { mountQuellenGrid } from "../zt-quellen-grid.js?v=41a";
-import { mountAmbience } from "../zt-ambience.js?v=41a";
+import { mountMuse } from "./zt-muse.js?v=42a";
+import { mountQuellenGrid } from "../zt-quellen-grid.js?v=42a";
+import { mountAmbience } from "../zt-ambience.js?v=42a";
 
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
