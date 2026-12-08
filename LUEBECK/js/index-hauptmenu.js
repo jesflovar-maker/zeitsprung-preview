@@ -127,7 +127,13 @@ async function init() {
   const epochs = mk("div", "hm__epochs", { role: "group" }); const chapterDesc = mk("p", "hm__chapter-desc"); // ORDEN 037: full timeline (epoch + date + text)
   const ctl = mk("div", "hm__ctl"); const bp = mk("button", "hm__btn zs-glass-control", { type: "button" }); const bm = mk("button", "hm__btn zs-glass-control", { type: "button", "aria-pressed": "false" }); ctl.appendChild(bp); ctl.appendChild(bm); /* 07B: FULLSCREEN (stage media + chapter caption), same control for every active monument */ const bf = mk("button", "hm__btn hm__btn--fs zs-glass-control", { type: "button" }); ctl.appendChild(bf); /* 07B.1: visible only at <= 768px (owner rule) */ /* 06G.1: LOCAL sound button restored; shares ONE state with the compact nav ♪ (#navSoundToggle) */
   const note = mk("p", "hm__note");
-  tl.appendChild(tlHead); tl.appendChild(bar); tl.appendChild(epochs); tl.appendChild(chapters); tl.appendChild(chapterNow); tl.appendChild(chapterDesc); tl.appendChild(ctl); tl.appendChild(note);
+  // ORDEN 043 (mobile first, < 820 px): compact icon controls on the film (proxies of play / sound / fullscreen) + collapsible timeline
+  const mctl = mk("div", "hm__mctl"); const mPlay = mk("button", "hm__mbtn hm__mbtn--play", { type: "button" }), mSnd = mk("button", "hm__mbtn hm__mbtn--snd", { type: "button", "aria-pressed": "false" }), mFs = mk("button", "hm__mbtn hm__mbtn--fs", { type: "button" });
+  mctl.append(mPlay, mSnd, mFs); media.appendChild(mctl);
+  [[mPlay, () => bp], [mSnd, () => bm], [mFs, () => bf]].forEach(([b, src]) => b.addEventListener("click", (e) => { e.stopPropagation(); src().click(); }));
+  const tlTog = mk("button", "hm__tl-tog", { type: "button", "aria-expanded": "false" }); tlTog.append(mk("span", "hm__tl-chev", { "aria-hidden": "true" }));
+  tlTog.addEventListener("click", () => { const on = !tl.classList.contains("is-open"); tl.classList.toggle("is-open", on); tlTog.setAttribute("aria-expanded", String(on)); });
+  tlHead.appendChild(tlTog); tl.appendChild(tlHead); tl.appendChild(bar); tl.appendChild(epochs); tl.appendChild(chapters); tl.appendChild(chapterNow); tl.appendChild(chapterDesc); tl.appendChild(ctl); tl.appendChild(note);
   const soonText = mk("p", "hm__soontext");
   const cta = mk("a", "hm__cta zs-glass-cta");
   info.appendChild(count); info.appendChild(sub); info.appendChild(name); info.appendChild(desc); info.appendChild(tl); info.appendChild(soonText); info.appendChild(cta);
@@ -271,6 +277,7 @@ async function init() {
     const bt = tlm ? tlm.burned_text || "" : ""; note.textContent = !bt || bt.split("+").includes(l) ? "" : t(l, bt === "de" ? "hmNoteDe" : "hmNoteDeEn"); note.hidden = !note.textContent;
     soon.textContent = t(l, "hmSoon"); soonText.textContent = t(l, "hmSoonText");
     cta.textContent = pick(sel.cta, l); back.textContent = t(l, "hmBack");
+    mPlay.setAttribute("aria-label", bp.textContent); mPlay.classList.toggle("is-paused", video.paused); mSnd.setAttribute("aria-label", bm.textContent); mSnd.setAttribute("aria-pressed", String(!video.muted)); mSnd.hidden = bm.hidden; mFs.setAttribute("aria-label", bf.textContent); mFs.hidden = bf.hidden; tlTog.setAttribute("aria-label", t(l, "hmTimeline"));
     renderChapters(); renderProgress();
   }
   function select(m, focus, silent) {

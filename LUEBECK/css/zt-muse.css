@@ -221,3 +221,97 @@
   .muse__intro, .muse__box, .zs-glass.muse__intro, .zs-glass.muse__box, .muse__rail, .ztc__card, .ztc__tab{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background: rgba(9,13,22,.92); }
 }
 .muse--sticky .muse__plate:not(.is-active) .muse__hot::before{ animation: none; }
+/* ==========================================================================================
+   ORDEN 043 — MOBILE FIRST PREMIUM (< 900 px). The image is the dominant element: full width, original ratio,
+   as tall as the stable viewport allows; title stays visible (compact caption under the image, centred);
+   description / evidence / references open on tap (sheet over the lower image); hotspot details = one popover;
+   hotspots visually smaller with a 44 px touch target; gentle 0.42 s crossfades; native proximity snap per step.
+   Desktop (>= 900 px) untouched.
+   ========================================================================================== */
+.muse__more{ display:none; }
+.muse__snap{ position:absolute; left:0; width:1px; height:1px; pointer-events:none; }
+@media (max-width: 899px){
+  html.zt-snap{ scroll-snap-type: y proximity; }
+  .muse__snap{ scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--zt-nav-h, 60px); }
+  .muse--sticky{ --mz-x:.42s; --mz-t:.32s; --cap: 66px; }
+  .muse--sticky.muse--fast{ --mz-x:.34s; }
+  .muse--sticky .muse__plates{ margin-top: 10px; }
+  .muse__view{ height: calc(100svh - var(--zt-nav-h, 56px)); }
+  .muse--sticky .muse__plate{ display:block; padding: 0; overflow: hidden; }
+  .muse--sticky .muse__stage{ display:block; position:relative; height:100%; }
+  /* figure = exact image box (hotspots stay registered): full width, ratio kept, bounded by the stable height */
+  .muse--sticky .muse__fig{ position:absolute; left:50%; top: 4px; transform: translateX(-50%); grid-area:auto;
+    height: min(calc(100svh - var(--zt-nav-h, 56px) - var(--cap) - 12px), calc((100vw - 10px) * var(--arh, 16) / var(--arw, 9)));
+    width:auto; max-width: calc(100vw - 10px); aspect-ratio: var(--ar, 9 / 16); }
+  .muse--sticky .muse__img{ border-radius: 4px; box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(212,175,120,.16); }
+  /* compact caption (always visible): count · eyebrow / title — centred, under the image */
+  .muse--sticky .muse__intro{ position:absolute; z-index:4; left: 8px; right: 8px; bottom: 6px; max-width:none; min-height: calc(var(--cap) - 8px);
+    padding: 8px 40px 8px 40px; border-radius: 12px; text-align:center; cursor:pointer; -webkit-tap-highlight-color: transparent;
+    max-height: calc(var(--cap) - 8px); overflow:hidden; transition: max-height .34s ease, opacity var(--mz-t) ease-out, transform var(--mz-t) ease-out, background .2s; }
+  .muse--sticky .muse__count{ display:inline; margin:0; font-size: 9px; }
+  .muse--sticky .muse__eyebrow{ display:inline; margin:0 0 0 8px; font-size: 9px; letter-spacing:.18em; }
+  .muse--sticky .muse__eyebrow[hidden]{ display:none; }
+  .muse--sticky .muse__title{ display:block; margin: 5px 0 0; font-size: 20px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .muse--sticky .muse__more{ display:block; position:absolute; right: 10px; top: 50%; width: 24px; height: 24px; margin-top:-12px; border-radius:50%; border:1px solid rgba(212,175,120,.55); }
+  .muse--sticky .muse__more::before, .muse--sticky .muse__more::after{ content:""; position:absolute; left:50%; top:50%; width:10px; height:1.4px; margin:-.7px 0 0 -5px; background: var(--mz-gold-2); transition: transform .25s; }
+  .muse--sticky .muse__more::after{ transform: rotate(90deg); }
+  .muse--sticky .muse__text, .muse--sticky .muse__ev, .muse--sticky .muse__ref{ display:none; text-align:left; }
+  .muse--sticky .muse__intro.is-open{ max-height: min(62%, 520px); overflow-y:auto; overscroll-behavior: contain; padding-bottom: 12px; background: rgba(8,12,20,.95); }
+  .muse--sticky .muse__intro.is-open .muse__more{ top: 22px; }
+  .muse--sticky .muse__intro.is-open .muse__more::after{ transform: rotate(0deg); }
+  .muse--sticky .muse__intro.is-open .muse__title{ white-space: normal; }
+  .muse--sticky .muse__intro.is-open .muse__text{ display:block; margin: 10px 0 8px; font-size: 14px; line-height:1.5; }
+  .muse--sticky .muse__intro.is-open .muse__ev{ display:flex; }
+  .muse--sticky .muse__intro.is-open .muse__ref:not([hidden]){ display:block; }
+  /* hotspot detail: ONE popover above the caption (only the selected box is shown) */
+  .muse--sticky .muse__col{ display: contents; }
+  .muse--sticky .muse__box{ display:none; position:absolute; z-index:5; left: 12px; right: 12px; bottom: calc(var(--cap) + 4px); width:auto; max-width:none;
+    padding: 10px 14px 12px 44px; border-radius: 12px; background: rgba(8,12,20,.95); border-color: rgba(230,207,159,.6); cursor:pointer; }
+  .muse--sticky .muse__box.is-open{ display:block; animation: mz-pop .26s ease-out both; }
+  .muse--sticky .muse__box-n{ left: 12px; top: 11px; }
+  .muse--sticky .muse__box-t{ font-size: 14px; margin: 1px 0 4px; }
+  .muse--sticky .muse__box.is-open .muse__box-d{ display:block; font-size: 13px; }
+  @keyframes mz-pop{ from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform:none; } }
+  /* hotspots: smaller visual (20 px), comfortable 44 px touch target */
+  .muse--sticky .muse__hot{ width:20px; height:20px; margin:-10px 0 0 -10px; box-shadow: 0 0 0 3px rgba(212,175,120,.24), 0 3px 10px rgba(0,0,0,.5); }
+  .muse--sticky .muse__hot-n{ font-size: 9.5px; }
+  .muse--sticky .muse__hot::before{ inset:-6px; }
+  .muse--sticky .muse__hot::after{ content:""; position:absolute; inset:-12px; border-radius:50%; }
+  .muse--sticky .muse__hot.is-sel{ transform: scale(1.2); background: var(--mz-gold-2); }
+  /* rail: slim, translucent, never covers the caption */
+  .muse__rail{ right: 4px; top: 42%; padding: 8px 5px; gap: 7px; background: rgba(6,9,15,.42); border-color: rgba(212,175,120,.16); }
+  .muse__rail-n{ font-size: 8.5px; }
+  .muse__rail-dot{ width:7px; height:7px; }
+  /* section headings above each sticky scene: compact, centred */
+  .muse{ padding-top: clamp(40px, 7svh, 64px); }
+  .muse .craft__inner{ padding: 0 16px; }
+  /* Quellen: compact two-column cards + bottom sheet panel */
+  .qg{ padding: 0 10px; }
+  .qg__grid{ grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qg__card{ min-height: 0; padding: 13px 12px 12px; gap: 6px; border-radius: 12px; }
+  .qg__n{ font-size: 8.5px; letter-spacing: .14em; }
+  .qg__t{ font-size: 18px; }
+  .qg__p{ font-size: 12px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .qg__more{ font-size: 9px; }
+  .qg__panel{ align-items: flex-end; padding: 0; }
+  .qg__sheet{ width:100%; max-height: 90svh; border-radius: 18px 18px 0 0; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .qg__h{ font-size: 26px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce){ .muse--sticky .muse__box.is-open{ animation:none; } .muse--sticky .muse__intro{ transition:none; } }
+@media (max-width: 899px) and (min-width: 600px){ .muse--sticky{ --cap: 74px; } .muse--sticky .muse__title{ font-size: 24px; } .muse--sticky .muse__intro, .muse--sticky .muse__box{ left: 0; right: 0; margin: 0 auto; width: min(560px, calc(100% - 16px)); } }
+/* ORDEN 043 — monument cover on phones: larger loop (less reserved caption band), caption compact */
+@media (max-width: 899px){
+  .stage__cover{ top: calc(var(--zt-scene-top, 56px) + 2px); height: calc(100% - var(--zt-scene-top, 56px) - 158px); max-width: calc(100vw - 8px); }
+  .stage--cover .stage__caption{ bottom: max(30px, calc(env(safe-area-inset-bottom) + 24px)); padding: 0 14px; }
+  .stage--cover .stage__caption .stage__title{ font-size: clamp(26px, 7vw, 38px); margin: 0 0 2px; }
+  .stage--cover .stage__caption .stage__text{ font-size: 12.5px; line-height: 1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+}
+/* ORDEN 043 · caption docked right under the image (no empty band); opening grows it upward over the image */
+@media (max-width: 899px){
+  .muse--sticky{ --cap: 70px; }
+  .muse--sticky .muse__stage{ --figh: min(calc(100svh - var(--zt-nav-h, 56px) - var(--cap) - 14px), calc((100vw - 10px) * var(--arh, 16) / var(--arw, 9))); }
+  .muse--sticky .muse__fig{ height: var(--figh); }
+  .muse--sticky .muse__intro{ top: calc(var(--figh) + 10px); bottom: auto; min-height: calc(var(--cap) - 8px); max-height: calc(var(--cap) - 8px); }
+  .muse--sticky .muse__intro.is-open{ top: auto; bottom: calc(100% - var(--figh) - var(--cap) - 2px); max-height: min(64%, 520px); }
+  .muse--sticky .muse__box{ top: auto; bottom: calc(100% - var(--figh) + 2px); }
+}

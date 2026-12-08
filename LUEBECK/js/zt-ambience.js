@@ -18,7 +18,7 @@ const bufs = {}; let loading = null, ducked = false;
 const AMB_LEVEL = 0.42, DUCK_LEVEL = 0.06;
 function loadFiles() {
   if (loading || !ctx) return loading;
-  loading = Promise.all(Object.entries(FILES).map(([k, f]) => fetch(AUDIO_BASE + f + "?v=42a").then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+  loading = Promise.all(Object.entries(FILES).map(([k, f]) => fetch(AUDIO_BASE + f + "?v=43a").then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
     .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej))).then((b) => { bufs[k] = b; }).catch(() => {})));
   return loading;
 }
