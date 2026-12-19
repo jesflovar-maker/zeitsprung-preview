@@ -345,11 +345,25 @@ export function createZtTypography({ engine, reducedMotion, desktop }) {
   // =========================================================================
   // INITIAL STATES  (host determinism rule 1)
   // =========================================================================
+  // 2026-12-16: the initial states of one or many beats are collected and written together, grouped by equal
+  // values. Written one by one, every character forced a new style + layout pass of the whole page.
+  let queue = null;
+  function put(node, vars) {
+    if (!node) return;
+    if (!queue) { engine.set(node, vars); return; }
+    const k = JSON.stringify(vars), g = queue.get(k);
+    if (g) g.nodes.push(node); else queue.set(k, { vars, nodes: [node] });
+  }
+  function flush() {
+    const q = queue; queue = null;
+    q.forEach(({ vars, nodes }) => { if (engine.setAll) engine.setAll(nodes, vars); else nodes.forEach((n) => engine.set(n, vars)); });
+  }
+
   function initTitle(h4) {
     const mode = titleMode(h4);
     if (mode === "char") {
       titleTargets(h4).forEach((span) => {
-        engine.set(span, R
+        put(span, R
           ? { opacity: 0 }
           : { opacity: 0, y: `${CHAR.yEm}em`, scale: CHAR.scaleFrom });
       });
@@ -359,25 +373,25 @@ export function createZtTypography({ engine, reducedMotion, desktop }) {
     // (.museum__cap-title{overflow:hidden} + inner block translated by yPercent),
     // which is also the reduced-motion path (opacity only).
     const target = titleTargets(h4)[0];
-    engine.set(target, R ? { opacity: 0, yPercent: 0 } : { opacity: 1, yPercent: 112 });
+    put(target, R ? { opacity: 0, yPercent: 0 } : { opacity: 1, yPercent: 112 });
   }
 
   function initLine(node) {
-    engine.set(node, R ? { opacity: 0 } : { opacity: 0, y: LINE.y });
+    put(node, R ? { opacity: 0 } : { opacity: 0, y: LINE.y });
   }
 
   function initEyebrow(node) {
-    engine.set(node, R ? { opacity: 0 } : { opacity: 0, y: EYE.y });
+    put(node, R ? { opacity: 0 } : { opacity: 0, y: EYE.y });
   }
 
   function initLead(p) {
     const h = leads.get(p);
     if (!h) { initLine(p); return; }
-    engine.set(p, { opacity: 1 }); // the <p> is a static container in this mode
+    put(p, { opacity: 1 }); // the <p> is a static container in this mode
     if (h.cap && !h.cap.hidden) {
-      engine.set(h.cap, R ? { opacity: 0 } : { opacity: 0, y: CAP.y, scale: CAP.scaleFrom });
+      put(h.cap, R ? { opacity: 0 } : { opacity: 0, y: CAP.y, scale: CAP.scaleFrom });
     }
-    engine.set(h.body, R ? { opacity: 0 } : { opacity: 0, y: LINE.y });
+    put(h.body, R ? { opacity: 0 } : { opacity: 0, y: LINE.y });
   }
 
   // =========================================================================
@@ -519,14 +533,16 @@ export function createZtTypography({ engine, reducedMotion, desktop }) {
    * Initialise every animatable part of a beat.
    * The beat container itself stays the host's responsibility.
    */
-  function initBeat(beat) {
-    Array.from(beat.querySelectorAll("[data-reveal]")).forEach((part) => {
+  function initBeat(beats) { // one beat or an array of beats
+    queue = new Map();
+    [].concat(beats).forEach((beat) => Array.from(beat.querySelectorAll("[data-reveal]")).forEach((part) => {
       const kind = part.getAttribute("data-reveal");
       if (kind === "eyebrow") initEyebrow(part);
       else if (kind === "title") initTitle(part);
       else if (kind === "lead") initLead(part);
       else initLine(part);
-    });
+    }));
+    flush();
   }
 
   /**

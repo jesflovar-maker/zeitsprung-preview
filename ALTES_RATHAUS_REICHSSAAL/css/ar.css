@@ -296,3 +296,6 @@ html.is-reduced .adis .alabel,html.is-reduced .adis__cap{position:static}
 .atl2 .aseq__stage .zt-ov{padding-bottom:30px}
 .atl2 .aseq__txt .aseq__k,.atl2 .aseq__txt .aseq__y,.atl2 .aseq__txt .aseq__t{display:none}
 .atl2 .aseq__txt{min-height:0}
+
+/* 2026-12-16: header stays inside a 320 px screen in DE / EN / ES */
+@media (max-width:340px){.an__brand{letter-spacing:.08em}.an__back::after{letter-spacing:.06em}}

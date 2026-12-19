@@ -19,7 +19,7 @@
 
 import { getInitialLang, setLang, applyI18n, t } from "./index-i18n.js?v=20261123a";
 import { ZT_AUDIO_BUS } from "./zt-audio.js";
-import { createZtTypography } from "../STEINERNE_BRUECKE/js/zt-typography.js";
+import { createZtTypography } from "../STEINERNE_BRUECKE/js/zt-typography.js?v=20261216d";
 import { initGallery } from "./gallery.js?v=20260905";
 import { initRouteMap } from "./route-map.js";
 import { activate, deactivate, register, getDebugSnapshot } from "./video-playback.js?v=20260905";
@@ -229,6 +229,7 @@ function wireHeroMedia() {
 const ztPropState = new Map();
 function ztStFor(node) { if (!ztPropState.has(node)) ztPropState.set(node, {}); return ztPropState.get(node); }
 function ztEngineSet(node, vars) { if (!node) return; Object.assign(ztStFor(node), vars); gsap.set(node, vars); }
+function ztEngineSetAll(nodes, vars) { nodes.forEach((n) => Object.assign(ztStFor(n), vars)); gsap.set(nodes, vars); }
 function ztMakeTw(tl) {
   return function (node, at, dur, to, ease) {
     if (!node || !(dur > 0)) return;
@@ -260,7 +261,7 @@ function prepareHeroTypography() {
   if (!beat || !titleEl) return;
   heroTypo = createZtTypography({
     engine: {
-      set: ztEngineSet,
+      set: ztEngineSet, setAll: ztEngineSetAll,
       tw: (n, a, d, to, e) => { if (heroRevealActiveTw) heroRevealActiveTw(n, a, d, to, e); },
       tween: (n, f, to, a, d, e) => { if (heroRevealActiveTween) heroRevealActiveTween(n, f, to, a, d, e); }
     },
@@ -277,12 +278,15 @@ function prepareHeroTypography() {
 // the first time the scrub crosses the title threshold — see
 // initHeroScrub() below. Reuses the existing ZEITSPRUNG typography/motion
 // language rather than inventing a new animation for this new trigger.
-function runHeroTitleReveal() {
+// 2026-12-16: `part` = "title" (from the second screen of scroll) or "rest" (eyebrow + tagline, timing as before).
+function runHeroTitleReveal(part) {
   const beat = document.getElementById("heroRevealGroup");
   if (!heroTypo || !beat || typeof gsap === "undefined") return;
   const tl = gsap.timeline();
-  heroRevealActiveTw = ztMakeTw(tl);
-  heroRevealActiveTween = ztMakeTween(tl);
+  const titleEl = document.getElementById("heroTitle");
+  const only = (fn) => (node, ...a) => { if (node && titleEl.contains(node) === (part === "title")) fn(node, ...a); };
+  heroRevealActiveTw = only(ztMakeTw(tl));
+  heroRevealActiveTween = only(ztMakeTween(tl));
   heroTypo.revealBeat(beat, 0);
 }
 
@@ -310,8 +314,22 @@ function makeHeroTextState(hero) {
   let identityShown = false;
   let titleShown = false;
   let titleRevealFired = false;
+  let nameShown = false;
+  let nameRevealFired = false;
 
   return function applyTextState(progress) {
+    // ZEITSPRUNG wordmark — visible from the second screen of scroll on
+    // (the pin is 2.6 screens long, so one screen = 0.385).
+    const nameVisible = progress >= 0.38;
+    if (nameVisible !== nameShown) {
+      nameShown = nameVisible;
+      hero.classList.toggle("is-name-visible", nameVisible);
+      if (nameVisible && !nameRevealFired) {
+        nameRevealFired = true;
+        runHeroTitleReveal("title");
+      }
+    }
+
     // Scrollhint — only as the initial "start scrolling" invitation.
     const hintVisible = progress < 0.02;
     if (hintVisible !== hintShown) {
@@ -326,7 +344,7 @@ function makeHeroTextState(hero) {
       hero.classList.toggle("is-identity-visible", identityVisible);
     }
 
-    // 85% — full ZEITSPRUNG title + tagline reveal, once, via the shared
+    // 85% — eyebrow + tagline reveal (the title has its own step above), once, via the shared
     // char/line reveal engine (see runHeroTitleReveal()). Scrolling back
     // below 85% hides it again via CSS (class toggle), but the one-shot
     // GSAP reveal itself is never re-fired — re-running a char-by-char
@@ -338,7 +356,7 @@ function makeHeroTextState(hero) {
       hero.classList.toggle("is-title-visible", titleVisible);
       if (titleVisible && !titleRevealFired) {
         titleRevealFired = true;
-        runHeroTitleReveal();
+        runHeroTitleReveal("rest");
       }
     }
   };
@@ -670,7 +688,7 @@ function buildBeatReveal(containerId, titleId, titleText, lineClass) {
   let activeTw = null, activeTween = null;
   const typo = createZtTypography({
     engine: {
-      set: ztEngineSet,
+      set: ztEngineSet, setAll: ztEngineSetAll,
       tw: (n, a, d, to, e) => { if (activeTw) activeTw(n, a, d, to, e); },
       tween: (n, f, to, a, d, e) => { if (activeTween) activeTween(n, f, to, a, d, e); }
     },

@@ -1,0 +1,70 @@
+{
+ "version": "V1",
+ "updated": "2026-12-18",
+ "fields": {
+  "provider.display": {
+   "status": "CONFIRMED",
+   "value": "ZEITSPRUNG — Jesús Flores"
+  },
+  "provider.legal_form": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[Rechtsform – ZU BESTÄTIGEN]",
+    "en": "[legal form – TO BE CONFIRMED]",
+    "es": "[forma jurídica – POR CONFIRMAR]"
+   }
+  },
+  "provider.address": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[Straße, PLZ, Ort – ZU BESTÄTIGEN]",
+    "en": "[street, postcode, city – TO BE CONFIRMED]",
+    "es": "[calle, código postal, ciudad – POR CONFIRMAR]"
+   }
+  },
+  "contact.email": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[geschäftliche E-Mail – ZU BESTÄTIGEN]",
+    "en": "[business e-mail – TO BE CONFIRMED]",
+    "es": "[e-mail profesional – POR CONFIRMAR]"
+   }
+  },
+  "contact.phone": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[Telefon, falls erforderlich – ZU PRÜFEN]",
+    "en": "[phone, if required – TO BE CHECKED]",
+    "es": "[teléfono, si es obligatorio – POR REVISAR]"
+   }
+  },
+  "register.vat": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[USt-IdNr. / Register, falls vorhanden – ZU PRÜFEN]",
+    "en": "[VAT ID / register, if any – TO BE CHECKED]",
+    "es": "[NIF-IVA / registro, si existe – POR REVISAR]"
+   }
+  },
+  "content.responsible": {
+   "status": "CONFIRMED",
+   "value": "Jesús Flores"
+  },
+  "privacy.authority": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[zuständige Aufsichtsbehörde – richtet sich nach der Anschrift – ZU BESTÄTIGEN]",
+    "en": "[competent supervisory authority – depends on the address – TO BE CONFIRMED]",
+    "es": "[autoridad de control competente – depende de la dirección – POR CONFIRMAR]"
+   }
+  },
+  "privacy.date": {
+   "status": "PENDING",
+   "pending": {
+    "de": "[Datum – ZU BESTÄTIGEN]",
+    "en": "[date – TO BE CONFIRMED]",
+    "es": "[fecha – POR CONFIRMAR]"
+   }
+  }
+ }
+}

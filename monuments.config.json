@@ -1,12 +1,28 @@
 {
   "_readme": "2026-11-11 INDEX HAUPTMENÜ: additive fields read by js/index-hauptmenu.js — `menu_focus` (CSS object-position of the identity image inside the PORTRAIT 9:16 card — cards are portrait at every breakpoint, never landscape), `menu_order` (canonical monument order in the main menu: 1 Steinerne, 2 Dom, 3 Porta Praetoria, 4 Altes Rathaus, 5 Neupfarrplatz; the older `order` still drives js/gallery.js) and `menu_timeline` (null = no timeline yet -> compact \"in preparation\" card; else { src, poster, base:\"assets_root\"|\"web_root\", duration_s, burned_text, chapters:null|{ times[], labels_module, labels_key } }). The timeline `src` MUST point at the runtime file the monument page already uses — never a copy. A monument becomes active in the menu when enabled=true + route + menu_timeline are set. 2026-10-09 INTERACTIVE ROUTE TRAILER: optional `interactive_route` {media_type:\"trailer\", trailer_src, poster_src, base:\"assets_root\"|\"web_root\"|\"\" , aspect_ratio, preload, autoplay, muted, loop, playsinline}; null/absent = static poster fallback (index cards stay static posters via video_mode). Resolved by js/gallery.js through zt-paths.js (MASTER vs deploy safe). ZEITSPRUNG V2 — MAIN INDEX monument gallery config (Phase 2.7, extended Phase 2.7C.2). Single source of truth read by js/gallery.js. Fields: id, order, name{de,en,es}, subtitle{de,en,es}, description{de,en,es}, visual, poster, status(active|in_development), enabled(bool), route(relative path from ZEITSPRUNG_V2/index.html, or null), cta{de,en,es} (label shown on the action affordance; for non-enabled monuments this is a status badge, not a link), languages. Image paths are relative to ZEITSPRUNG_V2/ (this file's own folder), mirroring how `route` is also resolved relative to index.html — a deliberate, documented choice distinct from STEINERNE_BRUECKE/js/main.js's own internal absolute-from-server-root WEB_ASSET_BASE convention (that convention is scoped to files living one level deeper, under STEINERNE_BRUECKE/js/). Adding monument #6+ in the future = appending one object here; no HTML/JS template changes required as long as it reuses this same field set. PHASE 2.7C.2 additive fields: `video` (relative path to the primary clip, or null — muted/playsinline/no controls, only plays while this monument is the active one), `video_reverse` (relative path to a companion clip that continues the SAME transformation in reverse, or null — when present, gallery.js chains video<->video_reverse on `ended` for a true ping-pong assembly/disassembly loop instead of a native single-file loop; today only steinerne-bruecke has this), `video_mode` (`assembly_loop` = structural transformation content, native loop=true unless video_reverse is present, in which case it is the ping-pong pair described above | `ambient_loop` = single self-contained reveal clip, native loop=true | `static` = no video, still image only), `poster` now doubles as the `<video poster>` for whichever monument has a `video` (kept equal to `visual` when no dedicated frame grab exists), `background` (path used for the blurred full-bleed backdrop layer — video path when a video exists so the backdrop plays the same clip blurred, else the same value as `visual`; never a separate/different asset, see gallery.js applyBg()). PHASE 2.7C.4 — final index media reconnection: dom-st-peter/altes-rathaus/porta-praetoria/neupfarrplatz now point `video`/`poster`/`background` at the new monument-specific derivatives under `assets/video/index/monument_presentation/<id>/card_loop_01_web.mp4` (+ `card_poster_01.jpg`), all audio-stripped/+faststart web copies of 03_ASSETS/VIDEO/INDEX/MONUMENT_PRESENTATION masters. neupfarrplatz is the ONE exception to the `visual`-stays-a-curated-hero-shot rule noted above: it has no separate curated hero PNG, so `visual` is set equal to the new `poster` (not just `poster` alone) — gallery.js's tab-thumbnail empty-state check (`renderTabs()`) keys off `visual` specifically, so leaving `visual: null` would still render this monument's tab as the empty/placeholder swatch even with a real video wired. steinerne-bruecke's `video`/`video_reverse` pair (the bespoke pier/arch assembly<->disassembly transformation) was deliberately NOT replaced by the new `assets/video/index/monument_presentation/steinerne_bruecke/card_loop_01_web.mp4` file — that new file is a generic materials-cube presentation loop (same template as the other 4 monuments' new clips), not a bridge-specific structural transformation, and is judged lower-value than the already-working bespoke pair for this specific monument; the new file stays on disk, unreferenced, for a possible future Bau&Materialien use. dom-st-peter/altes-rathaus's PRIOR `*_gallery_loop_01_web.mp4` files (Phase 2.7C.2B, GLOBAL_INBOX-derived) remain on disk untouched (LEGACY_REFERENCE_ONLY, superseded by the MASTER-derived MONUMENT_PRESENTATION files). PHASE 3.0B — `01_ARCHITECTURE/scripts/zeitsprung-health.py`'s new Case Sensitivity check found dom-st-peter/altes-rathaus/porta-praetoria/neupfarrplatz's `video`/`poster`/`visual`/`background` paths pointing at lowercase `assets/video/index/monument_presentation/...` while the on-disk folder was then named `assets/VIDEO/` (uppercase) — an ALREADY-EXISTING mismatch (these fields were written this way back in Phase 2.7C.4, unrelated to anything Phase 3.0B did), working only because macOS's filesystem is case-insensitive. An initial Phase 3.0B pass fixed this by repointing these 4 monuments' fields at the uppercase folder — WRONG DIRECTION: `js/index-main.js`'s own already-live, working intro/vision-mission-objective code (and this file's own original lowercase fields) had already established lowercase `assets/video/index/...` as the one real WEB-runtime convention; repointing config at the accidentally-uppercase folder would have left that established convention permanently inconsistent instead of fixed. PHASE 3.0B-R — reconciled correctly: the on-disk folder itself was case-renamed `VIDEO` → `video` (a WEB-RUNTIME-layer rename, not a MASTER path, not git-tracked — `*.mp4`/`*.jpg` are gitignored) to match the established lowercase convention, and these 4 monuments' fields were reverted back to lowercase to match both `index-main.js` and their own original Phase 2.7C.4 values. See `PLATFORM_ARCHITECTURE_V3.md` Section E.1 for the full reconciliation. VIDEO DECODE PERFORMANCE HOTFIX — confirmed runtime diagnostic (repeated A/B/C/D toggle tests) found the gallery's blurred `background` layer was decoding a SECOND independent video stream of the exact same file as `video`, roughly doubling per-frame decode cost versus pausing/hiding it (measured ~33ms/frame with two streams vs ~16.6ms with one). First attempted fix (lightweight 360x640 `*_bg_web.mp4` derivatives per monument) FAILED its own local performance gate — re-measured at ~32ms/frame, essentially unchanged, proving the cost was tied to having a SECOND PLAYING VIDEO ELEMENT at all, not its resolution/bitrate. Those derivative files were generated (03_ASSETS + WEB copies) but never wired into `background`/`background_reverse` for this reason, and remain on disk unreferenced pending an explicit future decision. CANVAS MIRROR (current architecture) — `background`/`background_reverse` fields are consequently UNUSED again: js/gallery.js now draws the blurred backdrop from the SAME single authoritative `panelVideo` element via a throttled `<canvas>` mirror (see gallery.js's canvas draw loop), so there is no second decoder and no second source file to resolve at all. Fields kept at their pre-hotfix value (same file as `video`/`video_reverse`) only for schema stability / possible future reuse, not because anything currently reads them for the background layer. CONTENT POLISH 01 (2026-09-10) — steinerne-bruecke's `poster` field changed from the static hero PNG (assets/steinerne-bruecke/hero/sb_hero_current_9x16_v01.png, still used unchanged for `visual`/tab thumbnails and for STEINERNE_BRUECKE/js/main.js's own #stage \"today-open\" state) to a frame grab taken directly from the already-approved `video` asset itself (bridge_overview_card_poster_01.jpg, extracted from bridge_overview_assembly_v02_web.mp4 at t=2s) — the static hero photo was staying visibly layered under/instead of the video on the big INDEX card (see js/gallery.js's playClip()/reveal() fix in the same task), so the card's own fallback image needed to be a frame OF the same video, not an unrelated static hero shot.",
+  "site": {
+    "analytics": { "engine": "ZT_UNIVERSAL_ANALYTICS_V1", "data_region": "EU (Frankfurt) · confirmed by owner 2026-12-18", "provider": "umami", "host": "https://cloud.umami.is", "websiteId": "6b52d982-ac6d-4f2b-b100-afc95c535b1d", "domains": ["jesflovar-maker.github.io"], "enabled": false, "project": "zeitsprung", "city": "regensburg", "monument": "", "tag": "regensburg",
+      "budget": { "max_units_per_view": 30, "max_per_name": 3, "sample_rate": 1, "detail_events": false, "billing": "each pageview, custom event and stored property = 1 event (umami.is/pricing, 2026-12-18)" },
+      "kinds": { "timeline": "timeline|zeitleiste|chronolog|cronolog", "hologram": "holo", "trailer": "trailer", "kframe": "kframe|k_frame|evolution" },
+      "exclude_paths": ["_LAB", "LAB/", "/05_REPORTS/", "_PREVIEW", "/qa/", "/QA_"],
+      "monuments": { "steinerne-bruecke": { "enabled": true }, "dom-st-peter": { "enabled": true }, "porta-praetoria": { "enabled": true }, "altes-rathaus": { "enabled": true }, "neupfarrplatz": { "enabled": true } },
+      "_note": "ZT_UNIVERSAL_ANALYTICS_V1 (2026-12-18). One Umami website (free plan) shared by every city; cities are separated by data-tag and by the city/monument fields of every event. Loads only on https://jesflovar-maker.github.io (never localhost, LAN, previews, labs). Standard: 01_ARCHITECTURE/ZEITSPRUNG_UNIVERSAL_ANALYTICS_STANDARD_V1.md. Switch: 01_ARCHITECTURE/scripts/analytics/zt_analytics.py." },
+    "cover_fx": { "enabled": true, "status": "APPROVED_CONDITIONAL_FREEZE", "real_phone_test": "PENDING", "_note": "ZEITSPRUNG DESIGN REVISION · COVER FX V1 (2026-12-18). Owner selection: Steinerne B, Dom A, Porta A, Rathaus A, Neupfarrplatz B. Only the selected (front) orbit card of the INDEX. The photo stays underneath as fallback. enabled:false removes it completely. See 01_ARCHITECTURE/ZEITSPRUNG_DESIGN_REVISION_COVER_FX_V1.md.", "values_order": ["light", "mist", "dust", "grade", "cam"],
+      "monuments": {
+        "steinerne-bruecke": { "proposal": "B", "v": [0.3, 0.6, 0, 0.3, 0.35], "sun": [0.5, 0.3], "hz": 0.55 },
+        "dom-st-peter": { "proposal": "A", "v": [0.5, 0.2, 0.3, 0.35, 0.35], "sun": [0.35, 0.15], "hz": 0.45 },
+        "porta-praetoria": { "proposal": "A", "v": [0.4, 0.35, 0.35, 0.35, 0.4], "sun": [0.85, 0.45], "hz": 0.35 },
+        "altes-rathaus": { "proposal": "A", "v": [0.45, 0.1, 0.4, 0.3, 0.3], "sun": [0.75, 0.15], "hz": 0.3 },
+        "neupfarrplatz": { "proposal": "B", "v": [0.2, 0.15, 0, 0.25, 0.2], "sun": [0.75, 0.2], "hz": 0.5 }
+      } }
+  },
   "monuments": [
     {
       "id": "steinerne-bruecke",
       "order": 1,
       "menu_order": 1,
-      "readiness": { "heute_image": "assets/steinerne-bruecke/hero/sb_hero_current_9x16_v01.webp", "card_hero_image": "assets/steinerne-bruecke/hero/sb_hero_current_9x16_v01.webp", "card_hero_status": "HEUTE", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
-      "menu_focus": "50% 50%",
+      "readiness": { "heute_image": "assets/steinerne-bruecke/hero/sb_hero_current_9x16_v01.webp", "card_hero_image": "assets/steinerne-bruecke/hero/sb_cover_barge_720.webp", "card_hero_status": "COVER_COLLECTION_V1_OWNER_APPROVED_2026-12-16", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
+      "menu_focus": "50% 55%",
       "menu_timeline": { "src": "Steinerne_Bruecke/VIDEO/WEB4/sb_timeline_clean_v1_720.mp4", "poster": "Steinerne_Bruecke/VIDEO/WEB4/sb_timeline_clean_poster_v1.jpg", "base": "assets_root", "duration_s": 154.2, "burned_text": "", "has_audio": true, "chapters": { "times": [20.5, 33.25, 42.0, 54.75, 67.75, 80.75, 93.5, 106.5, 119.25, 132.0, 145.0, 149.5], "labels_module": "STEINERNE_BRUECKE/js/sb-index-chapters.js?v=20261119g", "labels_key": "tlv" } },
       "name": { "de": "Steinerne Brücke", "en": "Steinerne Brücke", "es": "Steinerne Brücke" },
       "subtitle": { "de": "1135 → HEUTE", "en": "1135 → TODAY", "es": "1135 → HOY" },
@@ -15,7 +31,7 @@
         "en": "Over 300 meters, 16 arches, almost 900 years old — Regensburg's medieval Danube bridge, from its foundations to today.",
         "es": "Más de 300 metros, 16 arcos, casi 900 años de historia — el puente medieval de Regensburg sobre el Danubio, desde sus cimientos hasta hoy."
       },
-      "visual": "assets/steinerne-bruecke/hero/sb_hero_current_9x16_v01.webp",
+      "visual": "assets/steinerne-bruecke/hero/sb_cover_barge_720.webp",
       "poster": "assets/steinerne-bruecke/loops/overview/bridge_overview_card_poster_01.jpg",
       "video": "assets/steinerne-bruecke/loops/overview/bridge_overview_assembly_v02_web.mp4",
       "video_reverse": "assets/steinerne-bruecke/loops/overview/bridge_overview_disassembly_v02_web.mp4",
@@ -58,8 +74,8 @@
       "id": "dom-st-peter",
       "order": 2,
       "menu_order": 2,
-      "readiness": { "heute_image": "assets/dom-st-peter/img/dsp_heute_1080.webp", "card_hero_image": "assets/dom-st-peter/img/dsp_heute_1080.webp", "card_hero_status": "HEUTE_AI_VISUALISATION", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
-      "menu_focus": "50% 42%",
+      "readiness": { "heute_image": "assets/dom-st-peter/img/dsp_heute_1080.webp", "card_hero_image": "assets/dom-st-peter/img/dsp_cover_choir_720.webp", "card_hero_status": "COVER_COLLECTION_V1_OWNER_APPROVED_2026-12-16", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
+      "menu_focus": "55% 60%",
       "menu_timeline": { "src": "dom-st-peter/video/dsp_timeline_clean_720.mp4", "poster": "dom-st-peter/poster/dsp_timeline_clean_poster.webp", "base": "web_root", "duration_s": 88.0, "burned_text": "", "has_audio": true, "chapters": { "times": [0, 0.75, 11.75, 20.5, 30.75, 38.75, 58.5, 66.5, 82.5], "labels_module": "DOM_ST_PETER/js/dom-i18n.js?v=20261119k", "labels_key": "tlv" } },
       "name": { "de": "Dom St. Peter", "en": "Dom St. Peter", "es": "Dom St. Peter" },
       "subtitle": { "de": "KATHEDRALE", "en": "CATHEDRAL", "es": "CATEDRAL" },
@@ -68,7 +84,7 @@
         "en": "Regensburg's Gothic cathedral in the heart of the old town.",
         "es": "La catedral gótica de Regensburg, en el corazón del casco antiguo."
       },
-      "visual": "assets/dom-st-peter/img/dsp_heute_1080.webp",
+      "visual": "assets/dom-st-peter/img/dsp_cover_choir_720.webp",
       "poster": "assets/dom-st-peter/img/dsp_heute_1080.webp",
       "video": "assets/video/index/monument_presentation/dom_st_peter/card_loop_01_web.mp4",
       "video_reverse": null,
@@ -92,8 +108,8 @@
       "id": "altes-rathaus",
       "order": 3,
       "menu_order": 4,
-      "readiness": { "heute_image": "assets/altes-rathaus/img/ar_heute_v1_720.webp", "card_hero_image": "assets/altes-rathaus/img/ar_heute_v1_720.webp", "card_hero_status": "HEUTE_OWNER_ANCHOR_VISUALIZATION", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
-      "menu_focus": "50% 58%",
+      "readiness": { "heute_image": "assets/altes-rathaus/img/ar_heute_v1_720.webp", "card_hero_image": "assets/altes-rathaus/img/ar_cover_reichstag_720.webp", "card_hero_status": "COVER_COLLECTION_V1_OWNER_APPROVED_2026-12-16", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
+      "menu_focus": "50% 60%",
       "menu_timeline": { "src": "altes-rathaus/video/ar_timeline_scrub_v3_540.mp4", "poster": "altes-rathaus/poster/ar_timeline_scrub_v1_poster.webp", "base": "web_root", "duration_s": 61.8, "burned_text": "", "has_audio": true, "chapters": { "times": [0, 13.75, 31, 37.75, 44.5, 51.5, 55.5], "labels_module": "ALTES_RATHAUS_REICHSSAAL/js/ar-i18n.js?v=20261119e", "labels_key": "tlv" } },
       "name": { "de": "Altes Rathaus · Reichssaal", "en": "Altes Rathaus · Reichssaal", "es": "Altes Rathaus · Reichssaal" },
       "subtitle": { "de": "REICHSSTADT", "en": "IMPERIAL CITY", "es": "CIUDAD IMPERIAL" },
@@ -102,7 +118,7 @@
         "en": "Town hall and Reichssaal of the Free Imperial City of Regensburg.",
         "es": "Ayuntamiento y Reichssaal de la Ciudad Imperial Libre de Regensburg."
       },
-      "visual": "assets/altes-rathaus/img/ar_heute_v1_720.webp",
+      "visual": "assets/altes-rathaus/img/ar_cover_reichstag_720.webp",
       "poster": "assets/altes-rathaus/img/ar_heute_v1_720.webp",
       "video": "assets/video/index/monument_presentation/altes_rathaus/card_loop_01_web.mp4",
       "video_reverse": null,
@@ -126,8 +142,8 @@
       "id": "porta-praetoria",
       "order": 4,
       "menu_order": 3,
-      "readiness": { "heute_image": "assets/porta-praetoria/img/pp_heute_720.webp", "card_hero_image": "assets/porta-praetoria/img/pp_heute_720.webp", "card_hero_status": "HEUTE_OWNER_ANCHOR", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
-      "menu_focus": "47% 50%",
+      "readiness": { "heute_image": "assets/porta-praetoria/img/pp_heute_720.webp", "card_hero_image": "assets/porta-praetoria/img/pp_cover_guard_720.webp", "card_hero_status": "COVER_COLLECTION_V1_OWNER_APPROVED_2026-12-16", "monument_heute_ready": true, "monument_card_hero_ready": true, "monument_entry_loader_ready": true, "primary_start_cta_ready": true, "back_to_all_monuments_ready": true, "mobile_action_layout_ready": true },
+      "menu_focus": "45% 60%",
       "menu_timeline": {
         "src": "porta-praetoria/video/pp_timeline_v2_540.mp4",
         "poster": "porta-praetoria/poster/pp_timeline_v2_poster.webp",
@@ -148,7 +164,7 @@
         "en": "From the surviving gate to the lost Roman legionary fortress Castra Regina.",
         "es": "De la puerta conservada al campamento legionario romano perdido, Castra Regina."
       },
-      "visual": "assets/porta-praetoria/img/pp_heute_720.webp",
+      "visual": "assets/porta-praetoria/img/pp_cover_guard_720.webp",
       "poster": "assets/porta-praetoria/img/pp_heute_720.webp",
       "video": "assets/video/index/monument_presentation/porta_praetoria/card_loop_01_web.mp4",
       "video_reverse": null,
@@ -174,8 +190,8 @@
       "menu_order": 5,
       "readiness": {
         "heute_image": "assets/neupfarrplatz/img/np_anchor_720.webp",
-        "card_hero_image": "assets/neupfarrplatz/img/np_anchor_720.webp",
-        "card_hero_status": "OWNER_APPROVED_PROVISIONAL_ANCHOR_HEUTE (NP_ASSET_001, 1:1 replaceable)",
+        "card_hero_image": "assets/neupfarrplatz/img/np_q_lane_720.webp",
+        "card_hero_status": "COVER_COLLECTION_V1_OWNER_APPROVED_2026-12-16",
         "monument_heute_ready": true,
         "monument_card_hero_ready": true,
         "monument_entry_loader_ready": true,
@@ -226,7 +242,7 @@
         "en": "Former Jewish quarter in the heart of Regensburg's old town.",
         "es": "Antiguo barrio judío en el corazón del casco antiguo de Regensburg."
       },
-      "visual": "assets/neupfarrplatz/img/np_anchor_720.webp",
+      "visual": "assets/neupfarrplatz/img/np_q_lane_720.webp",
       "poster": "assets/neupfarrplatz/img/np_anchor_720.webp",
       "video": "assets/video/index/monument_presentation/neupfarrplatz/card_loop_01_web.mp4",
       "video_reverse": null,

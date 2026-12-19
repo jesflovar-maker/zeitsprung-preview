@@ -8,18 +8,16 @@
 <meta name="description" content="ZEITSPRUNG V2 — experimental GSAP + ScrollTrigger + Lenis prototype, Steinerne Brücke Regensburg.">
 <meta name="robots" content="noindex, nofollow">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/zt-fonts.css?v=20261217a">
 
-<link rel="stylesheet" href="css/style.css?v=20261124a">
+<link rel="stylesheet" href="css/style.css?v=20261217a">
 <link rel="stylesheet" href="../css/zt-assistant.css?v=20261125e">
 <link rel="stylesheet" href="../css/zt-typography.css?v=20261124a">
 <link rel="stylesheet" href="../css/zt-film.css?v=20261125e">
-<link rel="stylesheet" href="../css/zt-sources.css?v=20261125d">
+<link rel="stylesheet" href="../css/zt-sources.css?v=20261216b">
 <link rel="stylesheet" href="../css/zt-kinetic.css?v=20261125a">
 </head>
-<body>
+<body data-zt-page="steinerne-bruecke" data-zt-monument="steinerne-bruecke">
 
 <!-- PHASE 2.6B — INTRO ENTRY RELIABILITY MICRO-FIX.
      Root cause (confirmed, not guessed): js/main.js is loaded as
@@ -492,11 +490,11 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- Motion stack — GSAP + ScrollTrigger + Lenis via CDN (UMD)     -->
+<!-- Motion stack — GSAP + ScrollTrigger + Lenis, local (../vendor)-->
 <!-- ============================================================ -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="../vendor/gsap/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"></script>
+<script src="../vendor/lenis/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV"></script>
 
 <!-- Import map required: three.js example modules (GLTFLoader, OrbitControls) use the
      bare specifier "from 'three'" internally, which native ES modules cannot resolve
@@ -504,20 +502,27 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    "three": "../vendor/three/build/three.module.js",
+    "three/addons/": "../vendor/three/examples/jsm/"
+  },
+  "integrity": {
+    "../vendor/three/build/three.module.js": "sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ",
+    "../vendor/three/examples/jsm/loaders/GLTFLoader.js": "sha384-oxY9vSeh7Mrt5WmhN8xfWoDRnmoW9krEiRBY7vJKaK90jMUidM0fhbUwcblpBgTu",
+    "../vendor/three/examples/jsm/controls/OrbitControls.js": "sha384-qlO/ZugKPxAQUAvTlQoo0QECzxJIJySZmCF/DHdb2Xn/hHndFwX/vfUAC9Hbk6LP",
+    "../vendor/three/examples/jsm/utils/BufferGeometryUtils.js": "sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf"
   }
 }
 </script>
 
-<script type="module" src="js/main.js?v=20261125h"></script>
+<script type="module" src="js/main.js?v=20261218t"></script>
 <script type="module">
   // BRUCKMANDL_ASSISTANT_PATTERN_V1 — small floating contextual help icon (shared module).
   // Pure consumer of the canonical knowledge provider; the #bruckmandl module, its 8 hotspots
   // and its lifecycle are untouched.
   // 07B.1: global entry point — Steinerne keeps its canonical bridge knowledge ("bridge" engine in js/zt-guide-config.js)
-  import { initGuide } from "../js/zt-guide.js?v=20261125g";
+  import { initGuide } from "../js/zt-guide.js?v=20261216b";
   initGuide({ monument: "steinerne-bruecke" });
 </script>
+<script type="module" src="../js/zt-analytics-core.js?v=20261218v"></script>
 </body>
 </html>

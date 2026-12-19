@@ -1,0 +1,5 @@
+ZEITSPRUNG vendored libraries, 2026-12-18. Unmodified files, same versions the pages loaded before from a CDN.
+gsap 3.12.5 (gsap, ScrollTrigger) - GreenSock standard license - gsap/LICENSE.txt
+lenis 1.1.14 - MIT - lenis/LICENSE.txt
+three 0.160.0 (three.module, GLTFLoader, OrbitControls, BufferGeometryUtils) - MIT - three/LICENSE.txt
+Origin: npm packages. Hashes (sha384) are checked by 01_ARCHITECTURE/scripts/vendor/vendor_libs.py check.

@@ -1,0 +1,17 @@
+/* ZEITSPRUNG — css/zt-transparency.css · UNIVERSAL HISTORICAL TRANSPARENCY V1 (2026-12-18) — discreet closing notice; tokens from zt-typography.css */
+.zt-tr{ position: relative; z-index: 2; background: #060708; color: rgba(241,235,225,.66); border-top: 1px solid rgba(201,169,110,.28); padding: clamp(34px, 7vw, 56px) clamp(18px, 5vw, 48px) calc(clamp(30px, 6vw, 48px) + env(safe-area-inset-bottom, 0px)); }
+.zt-tr__in{ max-width: 980px; margin: 0 auto; }
+.zt-tr__eye{ margin: 0; font: 500 10.5px/1 var(--zt-ty-mono, monospace); letter-spacing: .32em; color: var(--zt-ty-gold, #c9a96e); }
+.zt-tr__lead{ margin: 12px 0 0; max-width: 46em; font: italic 400 clamp(16px, 4.2vw, 19px)/1.4 var(--zt-ty-serif, Georgia, serif); color: rgba(241,235,225,.82); }
+.zt-tr__lv{ margin: 18px 0 0; display: grid; gap: 10px; }
+.zt-tr__l{ display: grid; gap: 2px; padding-left: 12px; border-left: 1px solid rgba(201,169,110,.35); }
+.zt-tr__l[data-level="interpretive"]{ border-left-style: dashed; } .zt-tr__l[data-level="hypothetical"]{ border-left-style: dotted; }
+.zt-tr__l dt{ font: 500 10.5px/1.4 var(--zt-ty-mono, monospace); letter-spacing: .18em; text-transform: uppercase; color: rgba(233,220,192,.9); }
+.zt-tr__l dd{ margin: 0; font: 400 13px/1.5 var(--zt-ty-sans, Inter, sans-serif); }
+.zt-tr__p{ margin: 16px 0 0; max-width: 64em; font: 400 13px/1.55 var(--zt-ty-sans, Inter, sans-serif); }
+.zt-tr__nav ul{ list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 18px; }
+.zt-tr__a{ display: inline-flex; align-items: center; min-height: 44px; font: 500 10.5px/1 var(--zt-ty-mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: var(--zt-ty-gold, #c9a96e); text-decoration: none; }
+.zt-tr__a:hover{ text-decoration: underline; text-underline-offset: 5px; }
+.zt-tr__a:focus-visible{ outline: 2px solid var(--zt-ty-gold, #c9a96e); outline-offset: 3px; }
+@media (min-width: 900px){ .zt-tr__lv{ grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+html.is-gated .zt-tr{ display: none; } /* never under a closed entry gate: it belongs to the end of the visit */

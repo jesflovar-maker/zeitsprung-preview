@@ -1,0 +1,7 @@
+/* ZEITSPRUNG V2 — css/zt-cover-fx.css — DESIGN REVISION · COVER FX V1 (2026-12-18, LOCAL OWNER REVIEW)
+   The effect canvas sits exactly over the selected orbit card's photo (same box, same hover zoom), under the card's
+   gradient and glass plate. Hidden until its first frame is drawn, so the photo never flashes. */
+.hm__card-thumb .zt-cover-fx{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .9s cubic-bezier(.22,.61,.36,1); }
+.hm__card-thumb .zt-cover-fx.is-on{ opacity: 1; }
+@media (hover: hover){ .hm__card:hover .hm__card-thumb .zt-cover-fx{ transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce){ .hm__card-thumb .zt-cover-fx{ transition: none; } .hm__card:hover .hm__card-thumb .zt-cover-fx{ transform: none; } }

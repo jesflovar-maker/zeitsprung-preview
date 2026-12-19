@@ -2,13 +2,13 @@
 // The DOM is built ONCE; a language switch only re-runs text refreshers (no rebuild, no new listeners / observers / timers).
 // Media: runtime derivatives only (../assets/porta-praetoria/). One video plays at a time; every video loads lazily (preload none + poster).
 import { STR, LANGS, STORAGE_KEY, PP_TL_TIMES } from "./porta-i18n.js?v=20261126a";
-import { initGuide } from "../../js/zt-guide.js?v=20261126a"; // 07B.1: global Brückmandl guide (one engine, data from ZEITSPRUNG_GLOBAL_GUIDE_V1)
+import { initGuide } from "../../js/zt-guide.js?v=20261216b"; // 07B.1: global Brückmandl guide (one engine, data from ZEITSPRUNG_GLOBAL_GUIDE_V1)
 import { mountKinetic } from "../../js/zt-kinetic.js?v=20261125a"; // 08A: KINETIC_VIDEO_TYPE_V1 on the K-frame evolution (never on the timeline)
 import { openPhoto } from "../../js/zs-media-viewer.js"; // 08A: shared fullscreen image viewer
 import { mountDestinations } from "../../js/zt-destinations.js?v=20261123c"; // 07B.1: direct links to every other active monument (monuments.config.json)
 
 import { ztSound } from "../../js/zt-sound.js?v=20261124a";
-import { mountSources, goToSources } from "../../js/zt-sources.js?v=20261125d"; // 07D: one bibliography per page
+import { mountSources, goToSources } from "../../js/zt-sources.js?v=20261218t"; // 07D: one bibliography per page
 import { mountFilm, ztSoundAdapter } from "../../js/zt-film.js?v=20261125h"; // 07C-H: shared film player (trailer slot)
 /* 07C-H TRAILER SLOT → 08A ACTIVE: final owner trailer OWNER_ALL_INBOX/VIDEO/TRAILER/Trailer.mp4 (15 s, 1080x1920, no audio
    stream, no burned text) → runtime pp_trailer_v1_720.mp4 (+ 540 lite). Silent → no sound control. Section #trailer sits
@@ -341,7 +341,8 @@ function buildBau() {
 /* ---------- 08A: K-frame evolution — the 9 owner transition clips K01–K09 (one fixed camera, continuous chain) ----------
    Step 0 = the empty site (k01 state image); steps 1–9 = one clip each, played ONCE per visit (muted, last frame held).
    Kinetic title (KINETIC_VIDEO_TYPE_V1) from the page's own DE/EN/ES strings; ⤢ opens the matching owner state image. */
-const KF_IMG = ["k01", "k02", "k03", "k04", "k05", "k07", "k08", null, null, null]; // state reached by each step (viewer)
+const KF_IMG = ["k01", "k02", "k03", "k04", "k05", "k07", "k08", null, null, "k09"]; // state reached by each step (viewer) · 08B.3E: k09 end-state still
+const KF_ZW = (n) => (n === "k09" ? 720 : 941); // k09 exists only at 720 (frame-native, never upscaled)
 const KF_FX = ["reveal", "letter", "scale", "change", "reveal", "letter", "change", "scale", "change", "letter"];
 function buildKframes() {
   const s = $("#kframes"); const w = el("div", "pwrap pr pgal__head"); head(w, "kf"); w.append(lead("kf", "p")); s.append(w);
@@ -355,7 +356,7 @@ function buildKframes() {
     once: true,
     kin: (i) => ({ k: "K" + String(i + 1).padStart(2, "0"), t: step(i)[0], s: step(i)[1] }),
     fx: (i) => KF_FX[i] || "reveal",
-    zoom: (i) => (KF_IMG[i] ? { src: img("pp_kf_" + KF_IMG[i], 941), alt: step(i)[0] + " — " + step(i)[1] } : null),
+    zoom: (i) => (KF_IMG[i] ? { src: img("pp_kf_" + KF_IMG[i], KF_ZW(KF_IMG[i])), alt: step(i)[0] + " — " + step(i)[1] } : null),
     cap: (t) => t.kf.cap,
   });
 }

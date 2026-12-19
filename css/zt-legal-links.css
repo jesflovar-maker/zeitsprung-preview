@@ -1,0 +1,8 @@
+/* ZEITSPRUNG — css/zt-legal-links.css · INDEX LEGAL LINKS V1 (2026-12-18) — discreet, additive; changes no existing element */
+.hm__gate{ position: relative; }
+.zt-legal{ display: flex; justify-content: center; column-gap: 22px; }
+.zt-legal--gate{ position: absolute; left: 50%; bottom: env(safe-area-inset-bottom, 0px); transform: translateX(-50%); z-index: 3; }
+.zt-legal--footer{ margin-top: 14px; }
+.zt-legal__a{ display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; justify-content: center; font-family: var(--font-mono, monospace); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: rgba(241,235,225,.62); text-decoration: none; }
+.zt-legal__a:hover{ color: var(--zt-ty-gold, #c9a96e); text-decoration: underline; text-underline-offset: 5px; }
+.zt-legal__a:focus-visible{ outline: 2px solid var(--zt-ty-gold, #c9a96e); outline-offset: -4px; }

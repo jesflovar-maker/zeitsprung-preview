@@ -127,7 +127,7 @@
    describe the earlier implementation and are kept for history only.
    ============================================================================ */
 
-import { goToSources } from "../../js/zt-sources.js?v=20261125d";
+import { goToSources } from "../../js/zt-sources.js?v=20261218t";
 import { STEINERNE_BRUCKMANDL_ASSET_BASE, STEINERNE_SOURCES_URL } from "../../js/zt-paths.js";
 import { openPhoto } from "../../js/zs-media-viewer.js"; // 06G.2B.2: the ONE shared viewer (same URL as main.js / craft-gallery.js)
 import {

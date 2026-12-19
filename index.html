@@ -22,17 +22,16 @@
      STEINERNE_BRUECKE/js/zt-typography.js (the SAME reusable typography
      module, via its own real-time engine adapter in js/index-main.js). -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zt-fonts.css?v=20261217a">
 
-<link rel="stylesheet" href="css/index.css?v=20260905">
+<link rel="stylesheet" href="css/index.css?v=20261216c">
 <link rel="stylesheet" href="css/zt-assistant.css">
-<link rel="stylesheet" href="css/index-hauptmenu.css?v=20261123c">
+<link rel="stylesheet" href="css/index-hauptmenu.css?v=20261218c5">
+<link rel="stylesheet" href="css/zt-cover-fx.css?v=20261218a"><!-- DESIGN REVISION COVER FX V1 (local owner review) -->
 <link rel="stylesheet" href="css/zs-glass.css">
 <link rel="stylesheet" href="css/zt-typography.css?v=20261124a">
 </head>
-<body>
+<body data-zt-page="index">
 
 <nav class="navbar">
   <span class="navbar__brand" data-i18n="navBrand">ZEITSPRUNG</span>
@@ -232,7 +231,7 @@
 <!-- 2026-11-11 BRUCKMANDL_ASSISTANT_PATTERN_V1: the former fixed input bar (#bruckmandlBar) is no longer
      rendered; the assistant is now the small floating icon built by js/zt-assistant-fab.js (see below). -->
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="vendor/gsap/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"></script>
 <!-- PHASE — HERO BUILD SCROLL EXPERIENCE (ZEITSPRUNG DESIGN REVISION +
      ZEITSPRUNG MOTION REVISION, owner-approved). ScrollTrigger added to
      THIS page for the first time — same version/CDN as
@@ -241,13 +240,16 @@
      page. Lenis (also used by Steinerne) is deliberately NOT added here —
      this page has no other pinned/scrubbed section, so native scroll is
      sufficient and stays within "no new animation libraries." -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script type="module" src="js/index-main.js?v=20261123a"></script>
-<script type="module" src="js/index-hauptmenu.js?v=20261123c"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"></script>
+<script type="module" src="js/index-main.js?v=20261216d"></script>
+<script type="module" src="js/index-hauptmenu.js?v=20261218c5"></script>
+<script type="module" src="js/zt-cover-fx.js?v=20261218b"></script>
 <script type="module">
   // BRUCKMANDL_ASSISTANT_PATTERN_V1 — small floating contextual help icon.
   import { initAssistantFab } from "./js/zt-assistant-fab.js";
   initAssistantFab({ link: { href: "STEINERNE_BRUECKE/index.html#bruckmandl", label: { de: "Zur Steinernen Brücke →", en: "To the Stone Bridge →", es: "Al Puente de Piedra →" } }, moreLink: { href: "STEINERNE_BRUECKE/index.html", label: { de: "Zur Steinernen Brücke →", en: "To the Stone Bridge →", es: "Al Puente de Piedra →" } } });
 </script>
+<script type="module" src="js/zt-legal-links.js?v=20261218a"></script>
+<script type="module" src="js/zt-analytics-core.js?v=20261218v"></script>
 </body>
 </html>

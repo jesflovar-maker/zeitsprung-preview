@@ -40,7 +40,7 @@
    touching this file.
    ============================================================================ */
 
-import { CHAPTER_SCRIPT, buildMuseumScrollExperience, buildTimingMap } from "./museum2d-scroll.js?v=20261125e";
+import { CHAPTER_SCRIPT, buildMuseumScrollExperience, buildTimingMap } from "./museum2d-scroll.js?v=20261217a";
 import { ZT_AUDIO_BUS } from "../../js/zt-audio.js";
 import { releaseWhenFar, whenQuiet, filmBusy } from "../../js/zt-media-priority.js?v=20261125h"; // 07D
 import { STEINERNE_WEB_ASSET_BASE, ASSET_SWAP_MANIFEST_URL, MUSEUM_CONTENT_MAP_URL as CONTENT_MAP_URL_RESOLVED } from "../../js/zt-paths.js";
@@ -327,7 +327,10 @@ function handleTransitionSettleAudio(key) {
 // ---------------------------------------------------------------------
 // Registry loading + slot resolution
 // ---------------------------------------------------------------------
+const early = new Map(); // 2026-12-17: the two small files are asked for while the visitor reads the entry screen
+export function warmMuseum() { [MANIFEST_URL, CONTENT_MAP_URL].forEach((u) => { if (!early.has(u)) early.set(u, loadJson(u)); }); }
 async function loadJson(url) {
+  if (early.has(url)) { const j = await early.get(url); if (j) return j; early.delete(url); } // early request failed: ask again
   try {
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) return null;
@@ -1467,10 +1470,14 @@ export async function initMuseum25D({ section, t, getLang, lenis }) {
   function ensureAssets(fromProximity) {
     if (!assetsRequested) {
       assetsRequested = true;
+      const heightBefore = document.documentElement.scrollHeight;
       let n = 0;
       const lane = async () => { while (n < preloadQueue.length) { while (filmBusy() || section.__ztNear === false) await new Promise((r) => setTimeout(r, 250)); const i = n++; if (preloadQueue[i]) await loadPicture(preloadQueue[i]); } };
+      // 2026-12-16: the pictures sit in fixed boxes; measuring the whole page again (0.8 s on a slow phone, in the middle
+      // of the scroll) is only needed when its height really changed while they arrived,
+      // and then as soon as the scroll rests. (The last "refresh" event is no reference: it precedes the pinned sections.)
       Promise.all([lane(), lane()]).then(() => {
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        if (window.ScrollTrigger && document.documentElement.scrollHeight !== heightBefore) ScrollTrigger.refresh(true);
       });
     }
     if (fromProximity === true) ensureVideos(); // 07D: no idle warm-up of ~30 MB
@@ -1588,7 +1595,7 @@ export async function initMuseum25D({ section, t, getLang, lenis }) {
   // -------------------------------------------------------------------
   // Hand off to the choreography module.
   // -------------------------------------------------------------------
-  const experience = buildMuseumScrollExperience({
+  const experience = await buildMuseumScrollExperience({
     sticky,
     captionHost,
     dotsWrap,

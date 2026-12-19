@@ -79,7 +79,7 @@
    still obeys rules 1-5 above.
    ============================================================================ */
 
-import { createZtTypography, ztVisualLength, ZT_TYPO } from "./zt-typography.js";
+import { createZtTypography, ztVisualLength, ZT_TYPO } from "./zt-typography.js?v=20261216d";
 
 // ---------------------------------------------------------------------------
 // TIMING MODEL
@@ -510,7 +510,7 @@ function fillCaptions(refs, typo, content, t, lang) {
 // ---------------------------------------------------------------------------
 // PUBLIC BUILDER
 // ---------------------------------------------------------------------------
-export function buildMuseumScrollExperience({
+export async function buildMuseumScrollExperience({
   sticky, captionHost, dotsWrap,
   primaryOuter, layerFor, content,
   t, getLang, lenis, reducedMotion,
@@ -557,7 +557,7 @@ export function buildMuseumScrollExperience({
   // (engineSet/engineTw/engineTween are hoisted function declarations defined
   // further down; they are never CALLED before `states`/`tl` exist.)
   const typo = createZtTypography({
-    engine: { set: engineSet, tw: engineTw, tween: engineTween },
+    engine: { set: engineSet, setAll: engineSetAll, tw: engineTw, tween: engineTween },
     reducedMotion: R,
     desktop: window.matchMedia(`(min-width: ${ZT_TYPO.desktopMinWidth}px)`).matches
   });
@@ -643,6 +643,7 @@ export function buildMuseumScrollExperience({
     gsap.set(node, vars);
     Object.assign(st(node, {}), vars);
   }
+  function engineSetAll(nodes, vars) { gsap.set(nodes, vars); nodes.forEach((n) => Object.assign(st(n, {}), vars)); }
   function engineTw(node, at, dur, to, ease) {
     tw(node, at, dur, to, ease);
   }
@@ -669,14 +670,14 @@ export function buildMuseumScrollExperience({
     st(chapterEls[0]).opacity = 1;
   }
 
+  typo.initBeat(refs.flatMap((ref) => ref.beats)); // all beats in one write, see zt-typography.js
   refs.forEach((ref) => {
     ref.beats.forEach((beat) => {
       gsap.set(beat, { force3D: true });
       engineSet(beat, { opacity: 1, y: 0 });
       // Every [data-reveal] part (eyebrow / title / lead / spec slot / chips) —
       // including the split characters and the drop cap — is initialised by the
-      // typography module from ZT_TYPO, not from numbers in this file.
-      typo.initBeat(beat);
+      // typography module from ZT_TYPO, not from numbers in this file (above).
       beat.querySelectorAll(".museum__cap-chip").forEach((chip) => {
         engineSet(chip, { color: CHIP_IDLE_COLOR });
       });
@@ -945,6 +946,15 @@ export function buildMuseumScrollExperience({
   let stInstance = null;
 
   if (window.ScrollTrigger && sticky) {
+    // 2026-12-17: the several hundred tweens read their start values the first time they are rendered, and ScrollTrigger
+    // rendered them all in one go (0.5-1.8 s on a slow phone). The same work is done here in short portions, a frame apart.
+    const nextFrame = () => new Promise((r) => { if (document.hidden) { setTimeout(r, 0); return; } let d = 0; const go = () => { if (d) return; d = 1; r(); }; requestAnimationFrame(go); setTimeout(go, 80); });
+    let t0 = performance.now();
+    for (let i = 1; i <= 160; i++) { tl.time(total * i / 160, true); if (performance.now() - t0 > 10) { await nextFrame(); t0 = performance.now(); } }
+    tl.time(0, true);
+    // Every tween has explicit start and end values: they only need to be read again when the window size changed (em sizes).
+    let size = innerWidth + "x" + innerHeight;
+    ScrollTrigger.addEventListener("refreshInit", () => { const now = innerWidth + "x" + innerHeight; if (now === size) return; size = now; tl.revert({ kill: false }).invalidate(); });
     stInstance = ScrollTrigger.create({
       // trigger is the sticky stage itself (NOT the outer section): the section
       // also contains .museum__inner in normal flow above it, and pinning on
@@ -956,7 +966,6 @@ export function buildMuseumScrollExperience({
       scrub: 0.85,
       pin: sticky,
       anticipatePin: 1,
-      invalidateOnRefresh: true,
       animation: tl,
       onUpdate: (self) => {
         syncChapter(self.progress, self.direction);

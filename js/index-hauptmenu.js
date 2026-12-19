@@ -32,10 +32,15 @@
    ORBIT (ZEITSPRUNG_ORBIT_SELECTOR_V1, 2026-11-12, INDEX ONLY) — the five
    portrait cards sit on a flattened ellipse around the editorial line. Cards
    only TRAVEL (translate3d + scale + opacity); they never rotate and stay
-   upright. The selected card is always the front-most. Ambient motion is a slow
-   sweep (one cycle = ORBIT_CYCLE_S) around the selected card; it pauses on
-   hover, keyboard focus, drag/touch and timeline interaction (play, seek,
-   chapter, mute), and resumes gently. prefers-reduced-motion: static orbit, no rAF, no ambient, no easing.
+   upright. ZEITSPRUNG MOTION REVISION · ORBIT ENGINE V2 (2026-12-18, owner): the ring
+   turns continuously and endlessly (one revolution = ORBIT_REV_S) on every device; the
+   front-most card carries the highlight. It eases to rest on hover, keyboard focus,
+   touch / drag (both directions) and timeline interaction, and eases back in after
+   RESUME_MS while no monument is chosen. An explicit choice (click / tap / Enter /
+   Space on an active card) brings that card to the front and STOPS the ring while the
+   decision screen is open; BACK resumes it. Speed changes are always eased (no jumps,
+   no visible reset: the phase is unbounded and only re-based by whole turns).
+   prefers-reduced-motion: static orbit, no rAF, no rotation, no easing.
    Selecting a card never navigates — it only updates the stage below.
 
    DECISION GATE (2026-11-12) — the selector is a gate, not a scroll section. html.zt-gate-locked
@@ -71,8 +76,7 @@ const langNow = () => { const l = (document.documentElement.lang || "de").slice(
 const pick = (o, l) => (o ? (o[l] !== undefined ? o[l] : o.de || "") : "");
 const mk = (tag, cls, attrs) => { const e = document.createElement(tag); if (cls) e.className = cls; if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-const ORBIT_CYCLE_S = 48;     // one ambient cycle (target 35–60 s)
-const ORBIT_SWEEP_DEG = 12;   // ambient sweep either side of the selected card (< 36° so the selected card stays front-most and near the centre)
+const ORBIT_REV_S = 60;       // MOTION REVISION 2026-12-18: one full revolution of the ring (12 s per card), continuous
 const RESUME_MS = 2500;       // quiet time before the ambient orbit resumes
 const resolve = (tl, p) => (tl.base === "assets_root" ? ZT_PATHS.assetsRoot : tl.base === "web_root" ? ZT_PATHS.webRoot : "") + p;
 
@@ -149,13 +153,14 @@ async function init() {
   hm.classList.add("hm--orbit");
   const wrap = (d) => ((((d + N / 2) % N) + N) % N) - N / 2;   // -> [-N/2, N/2)
   const geo = { rx: 0, ry: 0, w: 0, h: 0, s0: 0.72, px: 1 };
+  let drag = null; // declared before the engine uses it (re-basing)
   let phase = 0, tgt = 0, drift = 0, gain = 0, tAcc = 0, last = 0, raf = 0, orbitInView = false, resumeAt = 0, dragSuppress = false, rtimer = 0;
   const holds = new Set();
   const ambientOK = () => !reduced() && holds.size === 0 && performance.now() >= resumeAt && orbitInView && document.visibilityState === "visible";
   function measure() {
     const cw = cardsHost.clientWidth, w = cards[0].b.offsetWidth; if (!cw || !w) return;
     const narrow = cw < 640;
-    geo.w = w; geo.h = (w * 16) / 9; geo.s0 = narrow ? 0.76 : 0.7; geo.rx = narrow ? 0.4 * cw : Math.min(0.41 * cw, 2.7 * w); geo.ry = 0.1 * geo.h; geo.px = Math.max(40, w * 0.75);
+    geo.w = w; geo.h = (w * 16) / 9; geo.s0 = narrow ? 0.76 : 0.7; geo.rx = narrow ? Math.min(0.46 * cw, 1.2 * w) : Math.min(0.41 * cw, 2.7 * w); // ORBIT RESPONSIVE SCALE V1: neighbours peek out on both sides geo.ry = 0.1 * geo.h; geo.px = Math.max(40, w * 0.75);
     cardsHost.style.setProperty("--hm-orbit-h", Math.round(geo.h + 24) + "px");
     cardsHost.style.setProperty("--hm-rx", Math.round(geo.rx) + "px"); cardsHost.style.setProperty("--hm-ry", Math.round(geo.ry * 2) + "px");
   }
@@ -171,23 +176,26 @@ async function init() {
     raf = 0; const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016); last = ts;
     if (reduced()) phase = tgt; else phase += (tgt - phase) * (1 - Math.exp(-dt / 0.3));
     if (Math.abs(tgt - phase) < 0.0006) phase = tgt;
-    const want = ambientOK(); gain += ((want ? 1 : 0) - gain) * (1 - Math.exp(-dt / (want ? 1.2 : 0.45))); if (!want && gain < 0.002) gain = 0;
-    tAcc += dt * gain;
-    drift = reduced() ? 0 : (ORBIT_SWEEP_DEG / (360 / N)) * Math.sin((2 * Math.PI * tAcc) / ORBIT_CYCLE_S); render(phase + drift);
+    const want = ambientOK(); gain += ((want ? 1 : 0) - gain) * (1 - Math.exp(-dt / (want ? 0.7 : 0.35))); if (!want && gain < 0.002) gain = 0;
+    if (!reduced() && gain > 0) { const adv = (dt * gain * N) / ORBIT_REV_S; phase += adv; tgt += adv; } // continuous turn, eased in/out by gain
+    if (Math.abs(phase) > 1e4) { const k = N * Math.round(phase / N); phase -= k; tgt -= k; if (drag) drag.p0 -= k; } // re-base by whole turns: invisible
+    drift = 0; render(phase); markFront();
     if (orbitInView && document.visibilityState === "visible" && (phase !== tgt || gain > 0 || ambientOK())) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  let frontIdx = -1; // the highlight follows the front-most card (visual + roving tabindex only: no stage, poster or video work, no history)
+  function markFront() { if (stageOpen) return; const f = ((Math.round(phase) % N) + N) % N; if (f === frontIdx) return; frontIdx = f; cards.forEach(({ b }, i) => { const on = i === f; b.classList.toggle("is-selected", on); b.setAttribute("aria-selected", String(on)); if (document.activeElement && cardsHost.contains(document.activeElement)) return; b.tabIndex = on ? 0 : -1; }); }
   function orbitTo(idx, instant) { if (idx < 0) return; tgt = (instant && !geo.w ? idx : phase + wrap(idx - phase)); if (instant) { phase = tgt = idx; } if (!geo.w) return; if (instant || reduced()) { phase = tgt; render(phase + drift); } else kick(); }
   function nudgeOrbit() { resumeAt = performance.now() + RESUME_MS; clearTimeout(rtimer); rtimer = setTimeout(kick, RESUME_MS + 80); } // timeline interaction: ambient motion rests, then resumes
-  function holdOrbit(k, on) { if (on) holds.add(k); else { holds.delete(k); resumeAt = performance.now() + RESUME_MS; clearTimeout(rtimer); rtimer = setTimeout(kick, RESUME_MS + 80); } }
+  function holdOrbit(k, on, ms) { if (on) { holds.add(k); kick(); return; } holds.delete(k); const w = ms == null ? RESUME_MS : ms; resumeAt = Math.max(performance.now() + w, holds.size ? resumeAt : 0); clearTimeout(rtimer); if (w <= 0) kick(); else rtimer = setTimeout(kick, w + 80); }
   new ResizeObserver(() => { measure(); render(phase + drift); }).observe(cardsHost);
   new IntersectionObserver((es) => { es.forEach((e) => { orbitInView = e.isIntersecting; }); if (orbitInView) kick(); }, { threshold: 0 }).observe(cardsHost);
   cardsHost.addEventListener("pointerenter", () => holdOrbit("hover", true));
-  cardsHost.addEventListener("pointerleave", () => holdOrbit("hover", false));
+  cardsHost.addEventListener("pointerleave", () => holdOrbit("hover", false, 0)); // HOVER RESUME FIX: resumes at once from where it rested
+  addEventListener("blur", () => holdOrbit("hover", false, 0)); // cursor left the window without a pointerleave
   cardsHost.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches(":focus-visible")) holdOrbit("focus", true); });
   cardsHost.addEventListener("focusout", () => holdOrbit("focus", false));
-  // gentle drag / swipe — horizontal only (touch-action: pan-y keeps vertical page scroll), snaps to the nearest card
-  let drag = null;
+  // gentle drag / swipe — horizontal only (touch-action: pan-y keeps vertical page scroll), both directions, snaps to the nearest card
   cardsHost.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; drag = { id: e.pointerId, x: e.clientX, p0: tgt, moved: false }; });
   cardsHost.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
@@ -198,7 +206,7 @@ async function init() {
     if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.moved) return;
     try { cardsHost.releasePointerCapture(e.pointerId); } catch (er) {}
     dragSuppress = true; setTimeout(() => { dragSuppress = false; }, 60);
-    const idx = ((Math.round(tgt) % N) + N) % N; select(cards[idx].m); tgt = Math.round(tgt); orbitTo(idx); holdOrbit("drag", false);
+    const idx = ((Math.round(tgt) % N) + N) % N; select(cards[idx].m); tgt = Math.round(tgt); orbitTo(idx); holdOrbit("drag", false, 0); // end of touch: snaps and carries on turning
   };
   cardsHost.addEventListener("pointerup", endDrag); cardsHost.addEventListener("pointercancel", endDrag);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") kick(); });
@@ -230,6 +238,7 @@ async function init() {
     const cur = pos.get(sel.id) || 0; let k = 0; times.forEach((x, i) => { if (cur >= x) k = i; });
     if (k === chIdx && !force) return; chIdx = k;
     [...chapters.children].forEach((b) => b.setAttribute("aria-current", String(+b.dataset.i === k)));
+    { const cb = [...chapters.children].find((b) => +b.dataset.i === k); if (cb && chapters.scrollWidth > chapters.clientWidth + 1) { const x = cb.offsetLeft - (chapters.clientWidth - cb.offsetWidth) / 2; chapters.scrollTo({ left: Math.max(0, x), behavior: reduced() ? "auto" : "smooth" }); } } // date row: keep the current date in view (row only, never the page)
     const L = lab[langNow()] || lab.de || []; const c = L[k]; chapterNow.textContent = c && c.y ? c.y + " — " + c.h : "";
     const tlm = tlOf(sel); const burned = !!(tlm && tlm.burned_text);
     if (burned || !c || !c.y) { ov.hidden = true; } else {
@@ -257,7 +266,10 @@ async function init() {
     bp.textContent = video.paused ? t(l, "hmPlay") : t(l, "hmPause"); bigPlay.setAttribute("aria-label", t(l, "hmPlay"));
     bm.textContent = video.muted ? t(l, "hmSoundOn") : t(l, "hmSoundOff"); bm.setAttribute("aria-pressed", String(!video.muted));
     bm.hidden = !(tlm && tlm.has_audio === true);
-    bf.textContent = t(l, fsEl() === media || media.classList.contains("is-pfs") ? "hmFullExit" : "hmFull"); bf.hidden = !act; fsX.setAttribute("aria-label", t(l, "hmFullExit")); // 06G.1: local sound only for films with real audio (no fake control)
+    bf.textContent = t(l, fsEl() === media || media.classList.contains("is-pfs") ? "hmFullExit" : "hmFull"); bf.hidden = !act;
+    /* CINEMATIC VIDEO PRIORITY V1 (DESIGN REVISION 2026-12-18): compact icon bar — the label stays the accessible name + tooltip */
+    bp.dataset.ic = video.paused ? "play" : "pause"; bm.dataset.ic = video.muted ? "muted" : "sound"; bf.dataset.ic = fsEl() === media || media.classList.contains("is-pfs") ? "exit" : "fs";
+    [bp, bm, bf].forEach((b) => { b.setAttribute("aria-label", b.textContent); b.title = b.textContent; }); fsX.setAttribute("aria-label", t(l, "hmFullExit")); // 06G.1: local sound only for films with real audio (no fake control)
     // burned-in caption disclosure — only when the film's language is not the visitor's
     const bt = tlm ? tlm.burned_text || "" : ""; note.textContent = !bt || bt.split("+").includes(l) ? "" : t(l, bt === "de" ? "hmNoteDe" : "hmNoteDeEn"); note.hidden = !note.textContent;
     soon.textContent = t(l, "hmSoon"); soonText.textContent = t(l, "hmSoonText");
@@ -309,7 +321,7 @@ async function init() {
 
   /* ---------- wiring (once) ---------- */
   cards.forEach(({ m, b }, i) => {
-    b.addEventListener("click", () => { if (dragSuppress) return; select(m); if (isActive(m)) openStage(); });
+    b.addEventListener("click", () => { if (dragSuppress) return; gain = 0; select(m); orbitTo(i); if (isActive(m)) openStage(); }); // explicit choice: card to the front, ring stops (stage hold)
     b.addEventListener("keydown", (e) => { let j = -1; if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % cards.length; else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + cards.length) % cards.length; else if (e.key === "Home") j = 0; else if (e.key === "End") j = cards.length - 1; if (j >= 0) { e.preventDefault(); select(cards[j].m, true); } });
   });
   back.addEventListener("click", closeStage);

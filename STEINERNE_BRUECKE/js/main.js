@@ -14,18 +14,18 @@
    requested — only the delivery mechanism (CDN vs. bundler) differs. */
 
 import { DICT, getInitialLang, setLang, applyI18n, t } from "./i18n.js?v=20261125d";
-import { buildPortal } from "./portal.js";
-import { initMuseum25D } from "./museum25d.js?v=20261125h";
-import { initKframesGallery } from "./kframes-gallery.js?v=20261125h";
+import { buildPortal } from "./portal.js?v=20261217a";
+import { initMuseum25D, warmMuseum } from "./museum25d.js?v=20261217a";
+import { initKframesGallery, warmKframes } from "./kframes-gallery.js?v=20261218t";
 import { initCraftGallery } from "./craft-gallery.js?v=20261125d";
 let craftApi = null; // museum photo gallery (#craftGallery); declared here so it exists before any wiring runs
 import { initMediaFeatures } from "../../js/media-feature.js?v=20261119m";
-import { mountSources, goToSources } from "../../js/zt-sources.js?v=20261125d"; // 07D: one bibliography per page
+import { mountSources, goToSources } from "../../js/zt-sources.js?v=20261218t"; // 07D: one bibliography per page
 import { filmBusy, viewBusy } from "../../js/zt-media-priority.js?v=20261125h"; // 07D
 import { mountFilm } from "../../js/zt-film.js?v=20261125h"; // 07C-H: shared documentary film player (timeline + trailer)
 import { openPhoto, openElement } from "../../js/zs-media-viewer.js"; // same URL as craft-gallery.js -> one shared viewer instance
 import { STEINERNE_VIDEO_WEB4_BASE, KFRAMES_4K_WEB_BASE } from "../../js/zt-paths.js";
-import { initBruckmandl } from "./bruckmandl.js?v=20261125g";
+import { initBruckmandl } from "./bruckmandl.js?v=20261218t";
 import { TIMES as SB_CH_T, STR as SB_CH } from "./sb-index-chapters.js"; // 06G.2B: language-neutral clean timeline + DE/EN/ES chapter overlay
 import { initBruckmandlHotspotBridge } from "./bruckmandl-hotspot-bridge.js";
 // Technical DOM event name only (not QA/provider data) — reused verbatim
@@ -50,7 +50,7 @@ import { getFeatureFlags } from "../../js/zt-feature-flags.js";
 // the two one-shot beats that do not belong to any existing pinned timeline:
 // the #intro-gate title (revealed once on page load) and the historical
 // reel's title (revealed once on scroll-into-view).
-import { createZtTypography, ztVisualLength } from "./zt-typography.js";
+import { createZtTypography, ztVisualLength } from "./zt-typography.js?v=20261216d";
 // viewer3d.js (and the three.js/GLTFLoader/OrbitControls modules it imports)
 // is loaded via dynamic import() inside wireThreeDChapter() only, and only
 // when THREE_D_ENABLED is true — while disabled, none of those module files
@@ -365,6 +365,7 @@ function ztEngineSet(node, vars) {
   Object.assign(ztStFor(node), vars);
   gsap.set(node, vars);
 }
+function ztEngineSetAll(nodes, vars) { nodes.forEach((n) => Object.assign(ztStFor(n), vars)); gsap.set(nodes, vars); }
 function ztMakeTw(tl) {
   return function (node, at, dur, to, ease) {
     if (!node || !(dur > 0)) return;
@@ -394,7 +395,7 @@ function getZtTypo() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   ztTypoSingleton = createZtTypography({
     engine: {
-      set: ztEngineSet,
+      set: ztEngineSet, setAll: ztEngineSetAll,
       tw: (n, a, d, to, e) => { if (ztActiveTw) ztActiveTw(n, a, d, to, e); },
       tween: (n, f, to, a, d, e) => { if (ztActiveTween) ztActiveTween(n, f, to, a, d, e); }
     },
@@ -602,6 +603,7 @@ function wireIntroGate() {
   }
 
   startBtn.addEventListener("click", enterExperience);
+  setTimeout(() => { warmMuseum(); warmKframes(); }, 1800); // 2026-12-17: small JSON files only, after the entry screen is up
 
   // PHASE 2.6B — INTRO ENTRY RELIABILITY MICRO-FIX. See the inline script at
   // the top of index.html's <body> for the full root-cause explanation: a
@@ -894,7 +896,9 @@ function initLenisAndScroll() {
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
   });
 
-  lenis.on("scroll", ScrollTrigger.update);
+  // 2026-12-17: only while Lenis itself moves the page (wheel, jumps). With a finger ScrollTrigger already updates once per
+  // frame by its own listener; doing it twice made the browser calculate styles twice.
+  lenis.on("scroll", (l) => { if (l.isScrolling !== "native") ScrollTrigger.update(); });
   let rT = 0; window.__ztRefreshSoon = () => { clearTimeout(rT); rT = setTimeout(() => ScrollTrigger.refresh(), 140); }; // 07D: coalesces the language-switch refreshes
   if (/[?&]qa\b/.test(location.search)) window.__ztLenis = lenis; // QA-only handle (no effect on normal visits)
 
@@ -966,6 +970,11 @@ function initLenisAndScroll() {
     }
   });
 
+  // 2026-12-17: the endless CSS animations of the museum dust and of the Bruckmandl points rest while nobody can see them
+  // (they made the browser recalculate styles on every frame of the whole page).
+  const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("zt-rest", !e.isIntersecting)), { rootMargin: "25% 0px" });
+  ["museum25d", "bruckmandl"].forEach((id) => { const s = document.getElementById(id); if (s) rest.observe(s); });
+
   ScrollTrigger.refresh();
 }
 
@@ -1026,6 +1035,11 @@ function buildStageScrollTrigger() {
   new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) bgBack(); }, { rootMargin: "60% 0px" }).observe(stage);
 
   const segmentCount = STATES.length - 1; // transitions between states
+  const painted = new Map();
+  const paint = (layer, opacity, scale) => {
+    const k = opacity + "|" + scale; if (painted.get(layer) === k) return; painted.set(layer, k);
+    layer.style.opacity = opacity; layer.style.transform = `scale(${scale})`;
+  };
 
   const st = ScrollTrigger.create({
     trigger: stage,
@@ -1052,12 +1066,10 @@ function buildStageScrollTrigger() {
         if (toIsLayerA) layerAStateIndex = nextIdx; else layerBStateIndex = nextIdx;
       }
 
-      gsap.set(fromLayer, { opacity: 1 - localT });
-      gsap.set(toLayer, { opacity: localT });
-
-      // Subtle parallax scale so the crossfade never feels like a flat cut
-      gsap.set(fromLayer, { scale: 1 + localT * 0.04 });
-      gsap.set(toLayer, { scale: 1.04 - localT * 0.04 });
+      // Subtle parallax scale so the crossfade never feels like a flat cut.
+      // 2026-12-17: written directly. gsap.set() built four throw-away tweens per frame for the same two values.
+      paint(fromLayer, 1 - localT, 1 + localT * 0.04);
+      paint(toLayer, localT, 1.04 - localT * 0.04);
 
       const displayIdx = localT > 0.5 ? nextIdx : idx;
       updateStageCaption(displayIdx);
@@ -1085,21 +1097,35 @@ function buildStageScrollTrigger() {
   return st;
 }
 
+let portalOrigin = false, portalIdx = -1, portalOpen = -1, portalTurn = null; // 2026-12-16: write only what changed; the origins are set once
 function animatePortal(globalProgress, localT, idx) {
   if (!portalRefs) return;
-  const { ringOuter, ringMid, aperture, ticksGroup, svg } = portalRefs;
+  const { ringOuter, ringMid, aperture, dial, svg } = portalRefs;
 
   // The portal "opens" over the first ~30% of the journey, then holds open,
   // and its rings rotate continuously to suggest the passage of time.
   const openAmount = Math.min(1, globalProgress / 0.3);
   const apertureScale = 0.55 + openAmount * 0.45;
-  gsap.set(aperture, { attr: { r: 40 + apertureScale * 52 }, opacity: 0.12 + openAmount * 0.1 });
-  gsap.set(ringOuter, { attr: { r: 150 + openAmount * 20 } });
-  gsap.set(ringMid, { attr: { r: 110 + openAmount * 20 } });
+  if (openAmount !== portalOpen) {
+  portalOpen = openAmount;
+  aperture.setAttribute("r", 40 + apertureScale * 52); aperture.style.opacity = 0.12 + openAmount * 0.1;
+  ringOuter.setAttribute("r", 150 + openAmount * 20);
+  ringMid.setAttribute("r", 110 + openAmount * 20);
+  }
 
   const rotation = globalProgress * 220;
-  gsap.set(svg, { rotate: rotation, transformOrigin: "50% 50%" });
-  gsap.set(ticksGroup, { rotate: -rotation * 0.4, transformOrigin: "200px 200px" });
+  if (!portalOrigin) {
+    portalOrigin = true;
+    svg.style.transformOrigin = dial.style.transformOrigin = "50% 50%";
+  }
+  if (rotation !== portalTurn) { // 2026-12-17: direct, same geometry (the dial marks turn 0.6 times as fast as the rings)
+    portalTurn = rotation;
+    svg.style.transform = `rotate(${rotation}deg)`;
+    dial.style.transform = `rotate(${rotation * 0.6}deg)`;
+  }
+
+  if (idx === portalIdx) return;
+  portalIdx = idx;
 
   // Era-tinted stroke: cool stone-grey pre-construction -> warm limestone during
   // build -> present-day neutral gold.

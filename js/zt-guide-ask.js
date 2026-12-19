@@ -55,7 +55,7 @@ export function mountAsk(o) {
   form.addEventListener("submit", (e) => { e.preventDefault(); const q = inp.value; inp.value = ""; ask(q); });
   o.answer.addEventListener("click", async (e) => {
     const c = e.target.closest("[data-ask]"); if (c) { const m = await unitsById(lang()); const x = m.get(c.dataset.ask); if (x) { last = { q: x.t, l: lang(), unit: x.id, rel: [] }; prev = { words: [], id: x.id }; const ix = await index(lang()); const r = ix.search(x.t); prev.words = r.words; show(x, r.hits.map((y) => y.u).filter((y) => y.id !== x.id).slice(0, 3)); } return; }
-    const s = e.target.closest("[data-src]"); if (s && s.tagName === "A") { e.preventDefault(); o.close(); const { goToSources } = await import("./zt-sources.js?v=20261125d"); goToSources(s.dataset.src); }
+    const s = e.target.closest("[data-src]"); if (s && s.tagName === "A") { e.preventDefault(); o.close(); const { goToSources } = await import("./zt-sources.js?v=20261218t"); goToSources(s.dataset.src); }
   });
   const relabel = async () => { const u = UI[lang()]; lb.textContent = u.label; inp.placeholder = u.ph; btn.textContent = u.send;
     if (last && last.l !== lang() && o.answer.querySelector(".zt-ask__res")) { const m = await unitsById(lang()); const q = last.q; last = Object.assign({}, last, { l: lang() }); if (last.unit && m.get(last.unit)) show(m.get(last.unit), (last.rel || []).map((i) => m.get(i)).filter(Boolean), last.year ? UI[lang()].year(last.year) : ""); else if (last.none) show(null, (last.rel || []).map((i) => m.get(i)).filter(Boolean), UI[lang()].none); void q; } };
@@ -88,7 +88,7 @@ export function keepClear(fab, isOpen) {
     for (const [side, up] of SLOTS) { const top = innerHeight - m - h - up, left = side === "r" ? innerWidth - m - w : m; const r = { left, top, right: left + w, bottom: top + h, width: w, height: h }; if (!busy(r)) { fab.style.setProperty("--fab-x", side === "r" ? "0px" : -(innerWidth - 2 * m - w) + "px"); fab.style.setProperty("--fab-y", -up + "px"); fab.classList.remove("is-tucked"); return; } }
     fab.classList.add("is-tucked");
   };
-  const poke = () => { if (M.matches && !isOpen()) fab.classList.add("is-moving"); clearTimeout(t); t = setTimeout(place, 260); };
+  const poke = () => { if (!fab.classList.contains("is-moving") && M.matches && !isOpen()) fab.classList.add("is-moving"); clearTimeout(t); t = setTimeout(place, 260); };
   addEventListener("scroll", poke, { passive: true }); addEventListener("resize", poke); document.addEventListener("click", () => { clearTimeout(t); t = setTimeout(place, 420); }, true);
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(place, 420); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "class"] });
   setInterval(() => { if (document.hidden || isOpen() || t || fab.classList.contains("is-moving")) return; const r = fab.getBoundingClientRect(); if (fab.classList.contains("is-tucked") || busy(r)) place(); }, 3000); // captions can change by themselves (films)

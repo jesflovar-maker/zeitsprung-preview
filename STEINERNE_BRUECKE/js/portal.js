@@ -75,17 +75,25 @@ export function buildPortal(container) {
 
   svg.appendChild(defs);
   svg.appendChild(ringOuter);
-  svg.appendChild(ticksGroup);
   svg.appendChild(ringMid);
   svg.appendChild(aperture);
 
   container.appendChild(svg);
+
+  // 2026-12-17: the dial marks turn at their own speed. Inside the same drawing, every step made the browser lay out all
+  // 24 marks again; in a drawing of their own (same box, same geometry) only the finished layer turns.
+  const dial = document.createElementNS(svgNS, "svg");
+  dial.setAttribute("viewBox", "0 0 400 400");
+  dial.setAttribute("class", "portal__svg portal__svg--dial");
+  dial.setAttribute("aria-hidden", "true");
+  dial.appendChild(ticksGroup);
+  container.appendChild(dial);
 
   return {
     svg,
     ringOuter,
     ringMid,
     aperture,
-    ticksGroup
+    dial
   };
 }

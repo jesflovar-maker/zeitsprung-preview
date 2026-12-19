@@ -19,7 +19,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 let fontAsked = false;
 function askFont() { // one weight, requested only when a kinetic stage comes near
   if (fontAsked) return; fontAsked = true;
-  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap"; document.head.append(l);
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = new URL("../css/zt-font-montserrat.css", import.meta.url).href; /* local file, no request to Google (2026-12-18) */ document.head.append(l);
 }
 const mk = (c, tag) => { const e = document.createElement(tag || "span"); if (c) e.className = c; return e; };
 

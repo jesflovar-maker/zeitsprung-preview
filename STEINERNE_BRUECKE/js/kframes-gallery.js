@@ -44,8 +44,8 @@
        convention as ASSET_SWAP_MAP.json's hotspots_registry.bruckmandl
    ============================================================================ */
 
-import { createZtTypography, ztVisualLength } from "./zt-typography.js";
-import { goToSources } from "../../js/zt-sources.js?v=20261125d";
+import { createZtTypography, ztVisualLength } from "./zt-typography.js?v=20261216d";
+import { goToSources } from "../../js/zt-sources.js?v=20261218t";
 import { releaseWhenFar, filmBusy, slowNet } from "../../js/zt-media-priority.js?v=20261125h"; // 07D
 import { mountKinetic } from "../../js/zt-kinetic.js?v=20261125a"; // 07C.0: ZEITSPRUNG_KINETIC_VIDEO_TYPE_V1
 import { KFRAMES_MANIFEST_URL, KFRAMES_DEFAULT_ASSET_BASE, KFRAMES_4K_WEB_BASE, STEINERNE_SOURCES_URL } from "../../js/zt-paths.js";
@@ -79,6 +79,10 @@ function pick(obj, lang) {
   if (!obj) return "";
   return obj[lang] || obj.de || "";
 }
+
+// 2026-12-17: the two small files are asked for while the visitor reads the entry screen, so that the gallery is built at once
+let warm = null;
+export function warmKframes() { if (!warm) warm = Promise.all([loadManifest(), loadSources()]); }
 
 async function loadManifest() {
   try {
@@ -153,6 +157,8 @@ function engineSet(node, vars) {
   gsap.set(node, vars);
 }
 
+function engineSetAll(nodes, vars) { nodes.forEach((n) => Object.assign(stFor(n), vars)); gsap.set(nodes, vars); }
+
 // Tracked fromTo — reads "from" out of the shared state map, writes "to"
 // back into it. `tl` is whichever short-lived timeline is currently being
 // authored by revealFrameCaption()/hideFrameCaption() below.
@@ -193,7 +199,8 @@ export async function initKframesGallery({ section, t, getLang, lenis, reducedMo
   // Phase 2.7C.3 — fetched in parallel; a slow/failed sources fetch must
   // never delay or block the gallery itself (the "no orphans" empty-manifest
   // rule below only applies to the frames manifest, not the sources lookup).
-  const [manifest, sourcesMap] = await Promise.all([loadManifest(), loadSources()]);
+  let [manifest, sourcesMap] = await (warm || Promise.all([loadManifest(), loadSources()]));
+  if (!manifest && warm) [manifest, sourcesMap] = await Promise.all([loadManifest(), loadSources()]); // early request failed: ask again
   const frames = (manifest && Array.isArray(manifest.frames)) ? manifest.frames.slice().sort((a, b) => a.order - b.order) : [];
   if (!frames.length) {
     // "No orphans" rule — never render an empty pinned section. Hide it
@@ -330,7 +337,7 @@ export async function initKframesGallery({ section, t, getLang, lenis, reducedMo
   let activeTween = null;
   const typo = createZtTypography({
     engine: {
-      set: engineSet,
+      set: engineSet, setAll: engineSetAll,
       tw: (node, at, dur, to, ease) => { if (activeTw) activeTw(node, at, dur, to, ease); },
       tween: (node, from, to, at, dur, ease) => { if (activeTween) activeTween(node, from, to, at, dur, ease); }
     },
@@ -453,10 +460,8 @@ export async function initKframesGallery({ section, t, getLang, lenis, reducedMo
 
   // Initial hidden state for every beat's animatable parts (rule 1 —
   // explicit initial state before any tween exists).
-  capRefs.forEach((ref) => {
-    typo.initBeat(ref.cap);
-    gsap.set(ref.cap, { autoAlpha: 0 });
-  });
+  typo.initBeat(capRefs.map((ref) => ref.cap));
+  gsap.set(capRefs.map((ref) => ref.cap), { autoAlpha: 0 });
 
   // -------------------------------------------------------------------
   // Secondary dots + counter (mirrors .museum__chapter-dots)
@@ -647,8 +652,8 @@ export async function initKframesGallery({ section, t, getLang, lenis, reducedMo
           if (fromIsA) layerAIdx = idx; else layerBIdx = idx;
         }
 
-        gsap.set(fromLayer, { opacity: 1 - localT });
-        gsap.set(toLayer, { opacity: localT });
+        fromLayer.style.opacity = 1 - localT; // 2026-12-17: direct, no throw-away tweens per frame
+        toLayer.style.opacity = localT;
 
         const displayIdx = localT > 0.5 ? nextIdx : idx;
         goToFrame(displayIdx);

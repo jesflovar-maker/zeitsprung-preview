@@ -298,3 +298,6 @@ html.is-reduced .pbau__lite{display:grid}
 .zs-viewer__photo{display:block;max-inline-size:calc(100vw - 24px);max-block-size:calc(100svh - 24px);object-fit:contain;touch-action:pinch-zoom;background:#000}
 .zs-viewer__close{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));inline-size:48px;block-size:48px;border-radius:50%;z-index:2;font-size:30px;line-height:1;color:var(--z-ink);background:rgba(8,7,6,.7);border:1px solid rgba(241,235,225,.3);cursor:pointer}
 .pend .pstage.pvert__media{width:min(100%,calc(min(78svh,860px)*9/16));margin:28px auto 0}
+
+/* 2026-12-16: header stays inside a 320 px screen in DE / EN / ES */
+@media (max-width:340px){.pn__brand{letter-spacing:.08em}.pn__back::after{letter-spacing:.06em}}
