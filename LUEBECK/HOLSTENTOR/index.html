@@ -10,9 +10,7 @@
 <!-- F22: page = the CORE monument page pattern (intro gate, preloader, navbar, pinned stage, facts,
      departments, trailer, Quellen, ending). Every monument value lives in content/ (one JSON per
      department). Engines: ../js/engines/. GSAP and three.js are the CORE's vendored copies (no CDN). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/zt-fonts.css?v=20261218a">
 <link rel="stylesheet" href="../css/zt-monument-page.css?v=43a">
 <link rel="stylesheet" href="../css/zt-typography.css?v=43a">
 <link rel="stylesheet" href="../css/zt-film.css?v=43a">
@@ -115,6 +113,7 @@
       </div>
     </div>
   </footer>
+  <div data-zt-legal></div>
 </div>
 
 <script src="../vendor/gsap/gsap.js"></script>
@@ -123,6 +122,7 @@
 { "imports": { "three": "../vendor/three/build/three.module.js", "three/addons/": "../vendor/three/examples/jsm/" } }
 </script>
 <script type="module" src="js/main.js?v=43a"></script>
-<script type="module" src="../js/zt-analytics-core.js?v=43a"></script>
+<script type="module" src="../js/zt-legal-links.js?v=20261219b"></script>
+<script type="module" src="../js/zt-consent.js?v=20261219c" data-after-consent="zt-analytics-core.js?v=20261218v"></script>
 </body>
 </html>

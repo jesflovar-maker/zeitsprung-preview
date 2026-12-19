@@ -22,9 +22,7 @@
      STEINERNE_BRUECKE/js/zt-typography.js (the SAME reusable typography
      module, via its own real-time engine adapter in js/index-main.js). -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zt-fonts.css?v=20261218a">
 
 <link rel="stylesheet" href="css/index.css?v=43a">
 <link rel="stylesheet" href="css/zt-assistant.css">
@@ -224,6 +222,7 @@
 <script type="module" src="js/index-main.js?v=43a"></script>
 <script type="module" src="js/index-hauptmenu.js?v=43a"></script>
 <!-- F22: floating assistant (zt-assistant-fab.js) disabled — guide off, no AI worker. -->
-<script type="module" src="js/zt-analytics-core.js?v=43a"></script>
+<script type="module" src="js/zt-legal-links.js?v=20261219b"></script>
+<script type="module" src="js/zt-consent.js?v=20261219c" data-after-consent="zt-analytics-core.js?v=20261218v"></script>
 </body>
 </html>

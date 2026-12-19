@@ -1,69 +1,49 @@
 {
  "version": "V1",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "fields": {
   "provider.display": {
    "status": "CONFIRMED",
    "value": "ZEITSPRUNG — Jesús Flores"
   },
   "provider.legal_form": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[Rechtsform – ZU BESTÄTIGEN]",
-    "en": "[legal form – TO BE CONFIRMED]",
-    "es": "[forma jurídica – POR CONFIRMAR]"
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Natürliche Person",
+    "en": "Natural person",
+    "es": "Persona física"
    }
   },
   "provider.address": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[Straße, PLZ, Ort – ZU BESTÄTIGEN]",
-    "en": "[street, postcode, city – TO BE CONFIRMED]",
-    "es": "[calle, código postal, ciudad – POR CONFIRMAR]"
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Deutschland",
+    "en": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Germany",
+    "es": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Alemania"
    }
   },
   "contact.email": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[geschäftliche E-Mail – ZU BESTÄTIGEN]",
-    "en": "[business e-mail – TO BE CONFIRMED]",
-    "es": "[e-mail profesional – POR CONFIRMAR]"
-   }
-  },
-  "contact.phone": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[Telefon, falls erforderlich – ZU PRÜFEN]",
-    "en": "[phone, if required – TO BE CHECKED]",
-    "es": "[teléfono, si es obligatorio – POR REVISAR]"
-   }
-  },
-  "register.vat": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[USt-IdNr. / Register, falls vorhanden – ZU PRÜFEN]",
-    "en": "[VAT ID / register, if any – TO BE CHECKED]",
-    "es": "[NIF-IVA / registro, si existe – POR REVISAR]"
-   }
+   "status": "CONFIRMED",
+   "value": "jesflovar@gmail.com"
   },
   "content.responsible": {
    "status": "CONFIRMED",
    "value": "Jesús Flores"
   },
   "privacy.authority": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[zuständige Aufsichtsbehörde – richtet sich nach der Anschrift – ZU BESTÄTIGEN]",
-    "en": "[competent supervisory authority – depends on the address – TO BE CONFIRMED]",
-    "es": "[autoridad de control competente – depende de la dirección – POR CONFIRMAR]"
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.",
+    "en": "The competent authority is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.",
+    "es": "La autoridad competente es la Oficina Bávara de Supervisión de Protección de Datos (BayLDA), Promenade 18, 91522 Ansbach, Alemania."
    }
   },
   "privacy.date": {
-   "status": "PENDING",
-   "pending": {
-    "de": "[Datum – ZU BESTÄTIGEN]",
-    "en": "[date – TO BE CONFIRMED]",
-    "es": "[fecha – POR CONFIRMAR]"
+   "status": "CONFIRMED",
+   "value": {
+    "de": "19. Dezember 2026",
+    "en": "19 December 2026",
+    "es": "19 de diciembre de 2026"
    }
   }
  }

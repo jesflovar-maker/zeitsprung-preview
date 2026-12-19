@@ -47,7 +47,7 @@
 import { createZtTypography, ztVisualLength } from "./zt-typography.js";
 import { goToSources } from "../zt-sources.js?v=20261125d";
 import { releaseWhenFar, filmBusy, slowNet } from "../zt-media-priority.js?v=20261125h"; // 07D
-import { mountKinetic } from "../zt-kinetic.js?v=20261125a"; // 07C.0: ZEITSPRUNG_KINETIC_VIDEO_TYPE_V1
+import { mountKinetic } from "../zt-kinetic.js?v=20261219b"; // 07C.0: ZEITSPRUNG_KINETIC_VIDEO_TYPE_V1
 import { KFRAMES_MANIFEST_URL, KFRAMES_DEFAULT_ASSET_BASE, KFRAMES_4K_WEB_BASE, MONUMENT_SOURCES_URL } from "../zt-paths.js";
 // F22: extracted from the Steinerne Brücke page into the universal core (WARNING 2). Manifest, sources and DOM are per instance:
 // initKframesGallery({ section, manifestUrl, ... }) — several galleries per page, elements found inside `section` via [data-kf="..."].

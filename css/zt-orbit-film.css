@@ -1,0 +1,26 @@
+/* ZEITSPRUNG V2 — css/zt-orbit-film.css — ORBIT FILMS V2 (2026-12-19)
+   The entry film lies exactly over its own first picture (same box, same hover zoom), under the card's gradient and plate. */
+.hm__card-thumb .zt-orbit-film{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: transparent; pointer-events: none; opacity: 0; transition: opacity .6s ease, transform .9s cubic-bezier(.22,.61,.36,1); }
+.hm__card-thumb.is-film .zt-orbit-film{ opacity: 1; }
+.hm__card-thumb.is-film .zt-cover-fx{ visibility: hidden; transition: visibility 0s .6s; } /* the photo effect rests while the film is shown */
+@media (hover: hover){ .hm__card:hover .hm__card-thumb .zt-orbit-film{ transform: scale(1.04); } }
+.hm__card-thumb .zt-orbit-source{ position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; } /* decoded here, drawn on the canvas (Chromium) */
+
+/* ======================================================================
+   ORBIT TITLES (2026-12-19, owner "CINEMATIC ORBIT FINAL MASTER REVISION") — INDEX only.
+   Larger cinematic heading, limited by width AND height, so the cards keep their size and everything still fits one screen.
+   ====================================================================== */
+.hm__l1{ font-size: clamp(25px, min(7.6vw, 6.2svh), 60px); }
+.hm__l2{ font-size: clamp(31px, min(11vw, 9svh), 92px); line-height: 1; padding-bottom: .24em; margin-bottom: -.18em; } /* room for the long f: the gold is clipped to this box */
+@media (max-width: 699px){ .hm__l1{ font-size: clamp(25px, min(8.8vw, 4.3svh), 60px); } .hm__l2{ font-size: clamp(31px, min(13vw, 6.2svh), 92px); } }
+.hm__card-plate{ text-align: center; padding: .8em .6em .95em; }
+.hm__card-name{ font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 600; line-height: 1.04; letter-spacing: .01em; font-size: calc(var(--hm-card-w) * .118); hyphens: manual; overflow-wrap: normal; text-wrap: balance; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.hm__n1{ display: block; }
+.hm__n2{ display: block; margin-top: .14em; font-style: italic; font-weight: 500; font-size: .74em; color: #ecd6a6; }
+.hm__nsep{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: pre; }
+.hm__card-status{ margin-top: .7em; font-size: clamp(9px, calc(var(--hm-card-w) * .042), 14px); letter-spacing: .16em; }
+.hm__card-no{ font-size: clamp(10.5px, calc(var(--hm-card-w) * .05), 17px); }
+@media (min-width: 1100px){ .hm__card-plate{ padding: .8em .6em .95em; } }
+@media (min-width: 2200px){ .hm__l1{ font-size: min(6.2svh, 84px); } .hm__l2{ font-size: min(9svh, 128px); } }
+@media (max-height: 560px) and (orientation: landscape){ .hm__card-status{ display: none; } }
+.hm .hm__card--film .hm__card-plate{ background: linear-gradient(to bottom, rgba(8,9,11,.5), rgba(8,9,11,.84)); } /* titles stay readable on bright film pictures */

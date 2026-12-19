@@ -1,0 +1,10 @@
+/* ZEITSPRUNG — css/zt-consent.css · PRIOR CONSENT V1 (2026-12-19): small card, bottom left; the assistant icon (bottom right) stays free. */
+.zt-consent{ position: fixed; z-index: 149; left: calc(12px + env(safe-area-inset-left, 0px)); right: calc(76px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 400px; box-sizing: border-box; padding: 14px 16px 12px;
+  background: rgba(12,14,18,.97); color: #f4efe6; border: 1px solid rgba(212,175,120,.45); border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.55); font: 400 13px/1.45 Inter, system-ui, sans-serif; }
+.zt-consent[hidden]{ display: none; }
+.zt-consent p{ margin: 0; } .zt-consent__t{ font-weight: 600; font-size: 14px; } .zt-consent p.zt-consent__p{ margin-top: 4px; color: rgba(244,239,230,.76); }
+.zt-consent__more{ color: #d9b980; text-underline-offset: 3px; }
+.zt-consent__b{ display: flex; gap: 10px; margin-top: 12px; max-width: 400px; }
+.zt-consent__btn{ flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 1px solid rgba(212,175,120,.6); border-radius: 6px; background: transparent; color: #f4efe6; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.zt-consent__btn:hover, .zt-consent__btn[aria-pressed="true"]{ background: rgba(212,175,120,.18); }
+.zt-consent__btn:focus-visible, .zt-consent__more:focus-visible{ outline: 2px solid #d4af78; outline-offset: 2px; }

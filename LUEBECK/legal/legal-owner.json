@@ -1,0 +1,50 @@
+{
+ "version": "V1",
+ "updated": "2026-12-19",
+ "fields": {
+  "provider.display": {
+   "status": "CONFIRMED",
+   "value": "ZEITSPRUNG — Jesús Flores"
+  },
+  "provider.legal_form": {
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Natürliche Person",
+    "en": "Natural person",
+    "es": "Persona física"
+   }
+  },
+  "provider.address": {
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Deutschland",
+    "en": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Germany",
+    "es": "Kurt-Schumacher-Straße 19 B, 93049 Regensburg, Alemania"
+   }
+  },
+  "contact.email": {
+   "status": "CONFIRMED",
+   "value": "jesflovar@gmail.com"
+  },
+  "content.responsible": {
+   "status": "CONFIRMED",
+   "value": "Jesús Flores"
+  },
+  "privacy.authority": {
+   "status": "CONFIRMED",
+   "value": {
+    "de": "Zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.",
+    "en": "The competent authority is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.",
+    "es": "La autoridad competente es la Oficina Bávara de Supervisión de Protección de Datos (BayLDA), Promenade 18, 91522 Ansbach, Alemania."
+   }
+  },
+  "privacy.date": {
+   "status": "CONFIRMED",
+   "value": {
+    "de": "19. Dezember 2026",
+    "en": "19 December 2026",
+    "es": "19 de diciembre de 2026"
+   }
+  }
+ }
+}

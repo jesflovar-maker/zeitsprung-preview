@@ -1,0 +1,37 @@
+/* ZEITSPRUNG V2 — css/zt-entry-film.css — ENTRY FILM ALIGNMENT V1 (2026-12-19, owner order "FINAL CINEMATIC POLISH")
+   One rule for the entry film of every monument (Steinerne .intro-gate · Dom .dhero · Rathaus / Neupfarrplatz .ahero · Porta .phero).
+   Below 900 px the film is the LARGEST COMPLETE 9:16 frame that fits the real screen, centred on both axes, never stretched
+   and never enlarged past its frame. What remains around it is the hero's own blurred still / dark ground with a soft edge.
+   Screens that are almost 9:16 (within about 6 %) stay full-bleed, so no thin side or top lines appear.
+   From 900 px the approved framed stage of each page stays as it is. */
+@media (max-width: 899px){
+  .ahero, .phero, .dhero, .intro-gate{ --ef-vh: 100vh; --ef-w: min(100vw, calc(var(--ef-vh) * 9 / 16)); --ef-h: min(var(--ef-vh), calc(100vw * 16 / 9)); }
+  @supports (height: 100dvh){ .ahero, .phero, .dhero, .intro-gate{ --ef-vh: 100dvh; } }
+  .ahero__stage, .phero__stage, .intro-gate__media{ inset: 0; margin: auto; width: var(--ef-w); height: var(--ef-h); }
+  .dhero__stage{ align-items: center; }
+  .dhero__stage .stage{ width: var(--ef-w); height: var(--ef-h); flex: none; }
+  .ahero__stage > img, .ahero__film, .phero__stage > img, .phero__film{ object-position: 50% 50%; }
+  /* the legibility gradient covers the whole hero (text also stands below the film), not only the film */
+  .ahero__stage::after, .phero__stage::after{ content: none; }
+  .ahero::after{ content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(11,10,9,.97) 0%, rgba(11,10,9,.82) 26%, rgba(11,10,9,.15) 55%, rgba(11,10,9,.3) 100%); }
+  .phero::after{ content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(8,9,11,.96) 0%, rgba(8,9,11,.82) 28%, rgba(8,9,11,.2) 56%, rgba(8,9,11,.35) 100%); }
+}
+/* tall phones: soft top and bottom edge */
+@media (max-width: 899px) and (max-aspect-ratio: 530/1000){
+  .ahero__stage, .phero__stage, .intro-gate__media, .dhero__stage .stage{ -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+}
+/* tablets and phones held sideways: soft left and right edge */
+@media (max-width: 899px) and (min-aspect-ratio: 600/1000){
+  .ahero__stage, .phero__stage, .intro-gate__media, .dhero__stage .stage{ -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+}
+/* almost 9:16: full-bleed */
+@media (max-width: 899px) and (min-aspect-ratio: 530/1000) and (max-aspect-ratio: 600/1000){
+  .ahero, .phero, .dhero, .intro-gate{ --ef-w: 100%; --ef-h: 100%; }
+  .dhero__stage .stage{ aspect-ratio: auto; }
+}
+/* phones held sideways: the hero is exactly as high as the screen, so the START button is always reachable */
+@media (max-height: 519px){
+  .ahero, .phero{ min-height: 0; }
+  .ahero__title, .phero__title{ font-size: 30px; }
+}
+@media (max-height: 519px) and (min-width: 900px){ .ahero__copy, .phero__copy{ width: min(560px, 90vw); bottom: 14px; } }

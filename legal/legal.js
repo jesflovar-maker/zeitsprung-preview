@@ -15,7 +15,7 @@ fetch("legal-owner.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : 
   if (!cfg || !cfg.fields) return;
   document.querySelectorAll("[data-legal]").forEach((el) => {
     const f = cfg.fields[el.dataset.legal]; if (!f) return; const sec = el.closest("[data-l]"); const lang = sec ? sec.dataset.l : "de";
-    if (f.status === "CONFIRMED" && f.value) { el.textContent = f.value; }
+    if (f.status === "CONFIRMED" && f.value) { el.textContent = typeof f.value === "object" ? f.value[lang] || f.value.de : f.value; }
     else if (f.pending) { const m = document.createElement("mark"); m.textContent = f.pending[lang] || f.pending.de; el.replaceChildren(m); }
   });
 }).catch(() => {});

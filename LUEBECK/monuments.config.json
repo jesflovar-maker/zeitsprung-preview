@@ -38,11 +38,39 @@
         "jesflovar-maker.github.io"
       ],
       "enabled": true,
-      "_note": "ZT_ANALYTICS_CORE · ORDEN 042 active. Every event carries project/city/monument; Umami data-tag = tag. For Regensburg reuse the core with its own city/monument/tag (same or separate website ID).",
+      "_note": "ZT_UNIVERSAL_ANALYTICS_V1 (2026-12-18). Same Umami website as Regensburg (free plan, one site); Luebeck = city 'luebeck', tag 'luebeck-holstentor'. Standard: ZEITSPRUNG_MASTER/01_ARCHITECTURE/ZEITSPRUNG_UNIVERSAL_ANALYTICS_STANDARD_V1.md.",
       "project": "zeitsprung",
       "city": "luebeck",
       "monument": "holstentor",
-      "tag": "luebeck-holstentor"
+      "tag": "luebeck-holstentor",
+      "engine": "ZT_UNIVERSAL_ANALYTICS_V1",
+      "budget": {
+        "max_units_per_view": 30,
+        "max_per_name": 3,
+        "sample_rate": 1,
+        "detail_events": false,
+        "billing": "each pageview, custom event and stored property = 1 event (umami.is/pricing, 2026-12-18)"
+      },
+      "kinds": {
+        "timeline": "timeline|zeitleiste|chronolog|cronolog",
+        "hologram": "holo",
+        "trailer": "trailer",
+        "kframe": "kframe|k_frame|evolution"
+      },
+      "exclude_paths": [
+        "_LAB",
+        "LAB/",
+        "/05_REPORTS/",
+        "_PREVIEW",
+        "/qa/",
+        "/QA_"
+      ],
+      "monuments": {
+        "holstentor": {
+          "enabled": true
+        }
+      },
+      "data_region": "EU (Frankfurt) · confirmed by owner 2026-12-18"
     }
   },
   "monuments": [

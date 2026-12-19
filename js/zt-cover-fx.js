@@ -51,7 +51,7 @@ async function start() {
   function parseFocus(img) { const m = (img.style.objectPosition || "").match(/(-?[\d.]+)%\s+(-?[\d.]+)%/); return m ? [Math.min(1, Math.max(0, +m[1] / 100)), Math.min(1, Math.max(0, +m[2] / 100))] : [0.5, 0.5]; }
   function attach(card) {
     const id = card.id.replace(/^hmTab-/, ""), c = cfg.monuments[id], thumb = card.querySelector(".hm__card-thumb"), img = thumb && thumb.querySelector("img");
-    if (!c || !img || card.classList.contains("hm__card--future")) { cur = null; ready = false; io.disconnect(); cv.remove(); return; }
+    if (!c || !img || card.classList.contains("hm__card--future") || card.classList.contains("hm__card--film") /* 2026-12-19: film cards show only their film */) { cur = null; ready = false; io.disconnect(); cv.remove(); return; }
     cur = c; ready = false; k = 0; focus = parseFocus(img);
     if (cv.parentNode !== thumb) { io.disconnect(); thumb.insertBefore(cv, img.nextSibling); io.observe(cv); }
     cv.classList.remove("is-on");
@@ -67,7 +67,7 @@ async function start() {
     KEYS.forEach((key, i) => g.uniform1f(U[key], (cur.v[i] || 0) * e));
     g.drawArrays(g.TRIANGLES, 0, 3);
   }
-  const running = () => vis && !document.hidden && !still.matches && !slow && !root.classList.contains("zt-stage-open") && ready && !dead;
+  const running = () => vis && !document.hidden && !still.matches && !slow && !root.classList.contains("zt-stage-open") && ready && !dead && !(cv.parentNode && cv.parentNode.classList.contains("is-film")); // ORBIT FILMS V1: rests while the film covers the photo
   function tick(t) {
     raf = 0; if (!running()) { last = 0; return; }
     const dt = last ? Math.min(t - last, 50) : 16; last = t; clock += dt / 1000; if (k < 1) k = Math.min(1, k + dt / 1000 / FADE_S);
@@ -80,7 +80,7 @@ async function start() {
   new ResizeObserver(() => { if (ready) draw(); }).observe(hm);
 
   const pick = () => { const s = hm.querySelector(".hm__card.is-selected"); if (s && (!cv.parentNode || !s.contains(cv) || !cur)) attach(s); };
-  new MutationObserver(pick).observe(hm, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(() => { pick(); if (!raf && running()) go(); }).observe(hm, { subtree: true, attributes: true, attributeFilter: ["class"] });
   pick();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true }); else start();

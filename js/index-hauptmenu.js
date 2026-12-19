@@ -78,13 +78,19 @@ const mk = (tag, cls, attrs) => { const e = document.createElement(tag); if (cls
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const ORBIT_REV_S = 60;       // MOTION REVISION 2026-12-18: one full revolution of the ring (12 s per card), continuous
 const RESUME_MS = 2500;       // quiet time before the ambient orbit resumes
+/* ORBIT SLOW INTERACTION V1 (2026-12-19, owner "CINEMATIC ORBIT FINAL MASTER REVISION") */
+const HOVER_GAIN = 0.25;      // cursor inside the orbit: quarter speed; over a card: rest, so a card can be chosen precisely
+const TAU_BRAKE = 0.45, TAU_PRESS = 0.14, TAU_RESUME = 1.1; // seconds: slowing down · finger on the orbit · picking up speed again
+const REST_AFTER_TOUCH = 900; // ms of calm after the finger is lifted
+const SPRING_W = 7;           // critically damped spring (no overshoot of its own, carries the finger's speed)
+const SWIPE_PX = 34;          // projected travel that counts as a swipe; one swipe = one card, never more
 const resolve = (tl, p) => (tl.base === "assets_root" ? ZT_PATHS.assetsRoot : tl.base === "web_root" ? ZT_PATHS.webRoot : "") + p;
 
 async function init() {
   const cardsHost = document.getElementById("hmCards"), stageHost = document.getElementById("hmStage"), hm = document.getElementById("hauptmenu"), root = document.documentElement;
   if (!cardsHost || !stageHost) return;
-  let monuments = [];
-  try { monuments = ((await (await fetch(CONFIG_URL, { cache: "no-store" })).json()).monuments || []).slice(); }
+  let monuments = [], films = false;
+  try { let cfg; for (let k = 0; !cfg; k++) { try { cfg = await (await fetch(CONFIG_URL, { cache: "no-store" })).json(); } catch (e) { if (k > 1) throw e; await new Promise((r) => setTimeout(r, 600 * (k + 1))); } } /* a dropped connection is tried again: without this file there is no orbit */ monuments = (cfg.monuments || []).slice(); films = !!(cfg.site && cfg.site.orbit_film && cfg.site.orbit_film.enabled === true); }
   catch (err) { console.error("ZEITSPRUNG Hauptmenü: could not load monuments.config.json", err); root.classList.remove("zt-gate-locked"); return; }
   monuments.sort((a, b) => (a.menu_order ?? a.order) - (b.menu_order ?? b.order));
   if (!monuments.length) { root.classList.remove("zt-gate-locked"); return; }
@@ -95,7 +101,7 @@ async function init() {
   /* ---------- cards ---------- */
   const cards = monuments.map((m, i) => {
     const b = mk("button", "hm__card " + (isActive(m) ? "hm__card--active" : "hm__card--future"), { type: "button", role: "tab", id: "hmTab-" + m.id, "aria-controls": "hmStage", "aria-selected": "false", tabindex: "-1" });
-    const th = mk("span", "hm__card-thumb"); const im = mk("img", "", { alt: "", loading: "lazy", decoding: "async", draggable: "false" }); im.src = m.visual || m.poster || ""; if (m.menu_focus) im.style.objectPosition = m.menu_focus; th.appendChild(im);
+    const th = mk("span", "hm__card-thumb"); const im = mk("img", "", { alt: "", loading: "lazy", decoding: "async", draggable: "false" }); const film = films && isActive(m) && m.orbit_film && m.orbit_film.poster ? m.orbit_film : null; if (film) b.classList.add("hm__card--film"); /* the card starts with a frame of its own film, never with the old cover photo */ im.src = film ? ZT_PATHS.webRoot + film.poster : m.visual || m.poster || ""; if (m.menu_focus && !film) im.style.objectPosition = m.menu_focus; th.appendChild(im);
     const tx = mk("span", "hm__card-text"); const no = mk("span", "hm__card-no"); no.textContent = String(i + 1).padStart(2, "0"); const nm = mk("span", "hm__card-name"); const st = mk("span", "hm__card-status");
     const plate = mk("span", "hm__card-plate zs-glass zs-glass--plate zs-glass--still"); plate.appendChild(nm); plate.appendChild(st);
     tx.appendChild(no); tx.appendChild(plate); b.appendChild(th); b.appendChild(tx); cardsHost.appendChild(b);
@@ -156,11 +162,13 @@ async function init() {
   let drag = null; // declared before the engine uses it (re-basing)
   let phase = 0, tgt = 0, drift = 0, gain = 0, tAcc = 0, last = 0, raf = 0, orbitInView = false, resumeAt = 0, dragSuppress = false, rtimer = 0;
   const holds = new Set();
-  const ambientOK = () => !reduced() && holds.size === 0 && performance.now() >= resumeAt && orbitInView && document.visibilityState === "visible";
+  let vel = 0; // cards per second of the spring
+  const pace = () => { if (reduced() || !orbitInView || document.visibilityState !== "visible") return 0; for (const h of holds) if (h !== "hover") return 0; return performance.now() < resumeAt ? 0 : holds.size ? HOVER_GAIN : 1; }; // wanted speed of the ambient turn (0..1)
   function measure() {
     const cw = cardsHost.clientWidth, w = cards[0].b.offsetWidth; if (!cw || !w) return;
     const narrow = cw < 640;
-    geo.w = w; geo.h = (w * 16) / 9; geo.s0 = narrow ? 0.76 : 0.7; geo.rx = narrow ? Math.min(0.46 * cw, 1.2 * w) : Math.min(0.41 * cw, 2.7 * w); // ORBIT RESPONSIVE SCALE V1: neighbours peek out on both sides geo.ry = 0.1 * geo.h; geo.px = Math.max(40, w * 0.75);
+    geo.w = w; geo.h = (w * 16) / 9; geo.s0 = narrow ? 0.76 : 0.7; geo.rx = narrow ? Math.min(0.46 * cw, 1.2 * w) : Math.min(0.41 * cw, 2.7 * w); // ORBIT RESPONSIVE SCALE V1: neighbours peek out on both sides
+    geo.px = Math.max(40, geo.rx * SLOT); // drag: px per card = what the front card really travels, so it stays under the finger. geo.ry stays 0 = the level ring approved by the owner
     cardsHost.style.setProperty("--hm-orbit-h", Math.round(geo.h + 24) + "px");
     cardsHost.style.setProperty("--hm-rx", Math.round(geo.rx) + "px"); cardsHost.style.setProperty("--hm-ry", Math.round(geo.ry * 2) + "px");
   }
@@ -174,41 +182,58 @@ async function init() {
   }
   function frame(ts) {
     raf = 0; const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016); last = ts;
-    if (reduced()) phase = tgt; else phase += (tgt - phase) * (1 - Math.exp(-dt / 0.3));
-    if (Math.abs(tgt - phase) < 0.0006) phase = tgt;
-    const want = ambientOK(); gain += ((want ? 1 : 0) - gain) * (1 - Math.exp(-dt / (want ? 0.7 : 0.35))); if (!want && gain < 0.002) gain = 0;
-    if (!reduced() && gain > 0) { const adv = (dt * gain * N) / ORBIT_REV_S; phase += adv; tgt += adv; } // continuous turn, eased in/out by gain
+    if (drag && drag.moved) vel = 0; else if (reduced()) { phase = tgt; vel = 0; } else if (phase !== tgt || vel) { // spring from where the card IS, with the speed it HAS
+      const x = phase - tgt, c = vel + SPRING_W * x, e = Math.exp(-SPRING_W * dt); phase = tgt + (x + c * dt) * e; vel = (vel - SPRING_W * c * dt) * e;
+      if (Math.abs(tgt - phase) < 0.0006 && Math.abs(vel) < 0.004) { phase = tgt; vel = 0; }
+    }
+    const want = pace(); gain += (want - gain) * (1 - Math.exp(-dt / (want > gain ? TAU_RESUME : holds.has("press") ? TAU_PRESS : TAU_BRAKE))); if (!want && gain < 0.002) gain = 0;
+    if (!reduced() && gain > 0 && !(drag && drag.moved)) { const adv = (dt * gain * N) / ORBIT_REV_S; phase += adv; tgt += adv; } // continuous turn, eased in/out by gain
     if (Math.abs(phase) > 1e4) { const k = N * Math.round(phase / N); phase -= k; tgt -= k; if (drag) drag.p0 -= k; } // re-base by whole turns: invisible
     drift = 0; render(phase); markFront();
-    if (orbitInView && document.visibilityState === "visible" && (phase !== tgt || gain > 0 || ambientOK())) raf = requestAnimationFrame(frame); else last = 0;
+    if (orbitInView && document.visibilityState === "visible" && (phase !== tgt || vel || gain > 0 || pace() > 0)) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   let frontIdx = -1; // the highlight follows the front-most card (visual + roving tabindex only: no stage, poster or video work, no history)
   function markFront() { if (stageOpen) return; const f = ((Math.round(phase) % N) + N) % N; if (f === frontIdx) return; frontIdx = f; cards.forEach(({ b }, i) => { const on = i === f; b.classList.toggle("is-selected", on); b.setAttribute("aria-selected", String(on)); if (document.activeElement && cardsHost.contains(document.activeElement)) return; b.tabIndex = on ? 0 : -1; }); }
   function orbitTo(idx, instant) { if (idx < 0) return; tgt = (instant && !geo.w ? idx : phase + wrap(idx - phase)); if (instant) { phase = tgt = idx; } if (!geo.w) return; if (instant || reduced()) { phase = tgt; render(phase + drift); } else kick(); }
   function nudgeOrbit() { resumeAt = performance.now() + RESUME_MS; clearTimeout(rtimer); rtimer = setTimeout(kick, RESUME_MS + 80); } // timeline interaction: ambient motion rests, then resumes
-  function holdOrbit(k, on, ms) { if (on) { holds.add(k); kick(); return; } holds.delete(k); const w = ms == null ? RESUME_MS : ms; resumeAt = Math.max(performance.now() + w, holds.size ? resumeAt : 0); clearTimeout(rtimer); if (w <= 0) kick(); else rtimer = setTimeout(kick, w + 80); }
+  function holdOrbit(k, on, ms) { if (on) { holds.add(k); kick(); return; } holds.delete(k); const w = ms == null ? RESUME_MS : ms; resumeAt = Math.max(performance.now() + w, resumeAt); clearTimeout(rtimer); kick(); rtimer = setTimeout(kick, Math.max(0, resumeAt - performance.now()) + 80); }
   new ResizeObserver(() => { measure(); render(phase + drift); }).observe(cardsHost);
   new IntersectionObserver((es) => { es.forEach((e) => { orbitInView = e.isIntersecting; }); if (orbitInView) kick(); }, { threshold: 0 }).observe(cardsHost);
   cardsHost.addEventListener("pointerenter", () => holdOrbit("hover", true));
-  cardsHost.addEventListener("pointerleave", () => holdOrbit("hover", false, 0)); // HOVER RESUME FIX: resumes at once from where it rested
-  addEventListener("blur", () => holdOrbit("hover", false, 0)); // cursor left the window without a pointerleave
+  cardsHost.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const on = !!e.target.closest(".hm__card"); if (on !== holds.has("card")) { if (on) holds.add("card"); else holds.delete("card"); kick(); } });
+  cardsHost.addEventListener("pointerleave", (e) => { holds.delete("card"); if (drag && !drag.moved && e.pointerId === drag.id) { drag = null; holds.delete("press"); } holdOrbit("hover", false, 0); }); // HOVER RESUME FIX: resumes at once from where it rested
+  addEventListener("blur", () => { holds.delete("card"); holdOrbit("hover", false, 0); }); // cursor left the window without a pointerleave
   cardsHost.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches(":focus-visible")) holdOrbit("focus", true); });
   cardsHost.addEventListener("focusout", () => holdOrbit("focus", false));
-  // gentle drag / swipe — horizontal only (touch-action: pan-y keeps vertical page scroll), both directions, snaps to the nearest card
-  cardsHost.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; drag = { id: e.pointerId, x: e.clientX, p0: tgt, moved: false }; });
+  // drag / swipe — horizontal only (touch-action: pan-y keeps vertical page scroll). The front card follows the finger 1:1,
+  // resists after one card, and on release goes to the next / previous card (or back) with the finger's own speed.
+  let pressed = -1;
+  cardsHost.addEventListener("pointerdown", (e) => {
+    if (drag || (e.pointerType === "mouse" && e.button !== 0)) return; const c = e.target.closest(".hm__card"); pressed = c ? cards.findIndex((x) => x.b === c) : -1;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: phase, moved: false, off: false, h: [] }; holdOrbit("press", true); // the ring slows down under the finger at once
+  });
   cardsHost.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 8) { drag.moved = true; try { cardsHost.setPointerCapture(e.pointerId); } catch (er) {} holdOrbit("drag", true); }
-    if (drag.moved) { tgt = drag.p0 - dx / geo.px; phase = tgt; render(phase + drift); }
+    if (!drag || e.pointerId !== drag.id || drag.off) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag.off = true; return; } // vertical intention: the page scrolls, the ring stays out of it
+      if (Math.abs(dx) <= 8) return;
+      drag.moved = true; drag.x = e.clientX; drag.p0 = phase; tgt = phase; vel = 0; drag.h = [[e.timeStamp, phase]]; try { cardsHost.setPointerCapture(e.pointerId); } catch (er) {} return; // starts exactly where the card is: no jump
+    }
+    const r = -dx / geo.px, a = Math.abs(r); phase = tgt = drag.p0 + Math.sign(r) * (a <= 1 ? a : 1 + 0.22 * (1 - Math.exp((1 - a) / 0.22)));
+    drag.h.push([e.timeStamp, phase]); while (drag.h.length > 2 && e.timeStamp - drag.h[0][0] > 90) drag.h.shift(); kick();
   });
   const endDrag = (e) => {
-    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.moved) return;
-    try { cardsHost.releasePointerCapture(e.pointerId); } catch (er) {}
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; holds.delete("press"); resumeAt = performance.now() + REST_AFTER_TOUCH;
+    if (!d.moved) { holdOrbit("press", false, REST_AFTER_TOUCH); return; }
+    pressed = -1; try { cardsHost.releasePointerCapture(e.pointerId); } catch (er) {}
     dragSuppress = true; setTimeout(() => { dragSuppress = false; }, 60);
-    const idx = ((Math.round(tgt) % N) + N) % N; select(cards[idx].m); tgt = Math.round(tgt); orbitTo(idx); holdOrbit("drag", false, 0); // end of touch: snaps and carries on turning
+    const h0 = d.h[0], h1 = d.h[d.h.length - 1], live = e.type === "pointerup" && e.timeStamp - h1[0] < 80 && h1[0] > h0[0]; vel = live ? Math.max(-3.5, Math.min(3.5, ((h1[1] - h0[1]) / (h1[0] - h0[0])) * 1000)) : 0;
+    const go = (phase - d.p0 + vel * 0.12) * geo.px, dir = Math.abs(go) > SWIPE_PX ? Math.sign(go) : 0, to = Math.round(d.p0) + dir, idx = ((to % N) + N) % N;
+    select(cards[idx].m); tgt = to; if (reduced()) { phase = tgt; vel = 0; render(phase); markFront(); } holdOrbit("press", false, REST_AFTER_TOUCH); // settles on ONE card, rests, then turns on gently
   };
   cardsHost.addEventListener("pointerup", endDrag); cardsHost.addEventListener("pointercancel", endDrag);
+  cardsHost.addEventListener("click", (e) => { if (e.target === cardsHost && !dragSuppress && pressed >= 0) choose(pressed); pressed = -1; }); // the card moved a little under a still finger: the pressed card counts
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") kick(); });
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (reduced()) { phase = tgt; drift = 0; render(phase); } else kick(); });
 
@@ -255,7 +280,7 @@ async function init() {
     const l = langNow();
     cardsHost.setAttribute("aria-label", t(l, "hmMenuAria"));
     prompt.hidden = false; { const fut = sel && !isActive(sel); prompt.dataset.future = fut ? "1" : "0"; prompt.textContent = fut ? pick(sel.name, l) + " — " + t(l, "hmSoon") : t(l, "hmPrompt"); }
-    cards.forEach(({ m, nm, st }) => { nm.textContent = pick(m.name, l); st.textContent = isActive(m) ? pick(m.subtitle, l) : t(l, "hmSoon"); });
+    cards.forEach(({ m, nm, st }) => { const [n1, ...n2] = pick(m.name, l).split(" · "); const a = mk("span", "hm__n1"); a.textContent = n1; nm.replaceChildren(a); if (n2.length) { const sp = mk("span", "hm__nsep"); sp.textContent = " · "; const b2 = mk("span", "hm__n2"); b2.textContent = n2.join(" · "); nm.append(sp, b2); } st.textContent = isActive(m) ? pick(m.subtitle, l) : t(l, "hmSoon"); });
     if (!sel) return;
     const act = isActive(sel), tlm = tlOf(sel);
     count.textContent = String(monuments.indexOf(sel) + 1).padStart(2, "0") + " / " + String(monuments.length).padStart(2, "0");
@@ -320,8 +345,9 @@ async function init() {
   }
 
   /* ---------- wiring (once) ---------- */
+  function choose(i) { const m = cards[i].m; select(m); frontIdx = i; cards.forEach(({ b }, j) => { b.classList.toggle("is-selected", j === i); b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; }); /* also when this monument was the last one chosen and the ring has turned on since */ orbitTo(i); if (isActive(m)) openStage(); }
   cards.forEach(({ m, b }, i) => {
-    b.addEventListener("click", () => { if (dragSuppress) return; gain = 0; select(m); orbitTo(i); if (isActive(m)) openStage(); }); // explicit choice: card to the front, ring stops (stage hold)
+    b.addEventListener("click", () => { if (!dragSuppress) choose(i); }); // explicit choice: card to the front, ring stops (stage hold)
     b.addEventListener("keydown", (e) => { let j = -1; if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % cards.length; else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + cards.length) % cards.length; else if (e.key === "Home") j = 0; else if (e.key === "End") j = cards.length - 1; if (j >= 0) { e.preventDefault(); select(cards[j].m, true); } });
   });
   back.addEventListener("click", closeStage);
